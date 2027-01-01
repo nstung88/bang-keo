@@ -69,13 +69,14 @@ async function lay(){if(!NGOAI||!d||dangLay||document.hidden)return;dangLay=true
    for(const k of t.keo){if(t.tt==="cho"){k.kq="";k.lai=null;continue}[k.kq,k.chac]=t.tt==="hoan"?["huy",true]:cham(k.keo,t.tran,t.h,t.a);if(t.tt==="xong")k.chac=true;k.lai=k.kq?Math.round(HS[k.kq](k.gia)*k.tien*100)/100:null}});
   x.tam=0;const D=x.dem={tong:x.dem.tong,thang:0,thua:0,khac:0,cuoc:0};x.von=2000;
   for(const t of x.tran)for(const k of t.keo)if(k.lai!=null){if(t.tt==="xong"||t.tt==="hoan"){x.von+=k.lai;D[k.lai>0?"thang":k.lai<0?"thua":"khac"]++;if(k.kq!=="huy")D.cuoc+=k.tien}else x.tam+=k.lai}
-  if(!can.length){$("es").textContent=""}if(can.length||song){x.luc=new Date().toISOString();d=x;tat=0;$("es").textContent="";$("es").className="";if(can.length&&!song){song=true;$("ft").textContent="Chỉ gồm kèo bạn đã chốt. Tiền là giả định, đơn vị đô. Giờ Moscow. Trang tự đọc ESPN 10 giây một lần khi đang mở. Bản 4. Kèo mới được thêm mỗi ngày."}ve()}
+  if(!can.length){$("es").textContent=""}if(can.length||song){x.luc=new Date().toISOString();d=x;tat=0;$("es").textContent="";$("es").className="";if(can.length&&!song){song=true;$("ft").textContent="Chỉ gồm kèo bạn đã chốt. Tiền là giả định, đơn vị đô. Giờ Moscow. Trang tự đọc ESPN 10 giây một lần khi đang mở. Bản 5. Kèo mới được thêm mỗi ngày."}ve()}
  }catch(e){tat++;song=false;$("es").className="x";$("es").textContent="Điện thoại chưa nối được ESPN, đang thử lại (lần "+tat+"). Lỗi: "+(e&&e.message||e)+". Tạm hiện tỷ số Claude chép vào.";ve()}dangLay=false}
 if(NGOAI)$("es").textContent="Đang nối ESPN…";else $("lk").hidden=false;
 setInterval(lay,1e4);document.addEventListener("visibilitychange",lay);
 const nhan=x=>{if(x&&x.tran&&(!d||new Date(x.luc)>=new Date(d.luc)))d=x};
-const docTep=()=>{if(!document.hidden)fetch("bang.json?t="+(NGOAI?Date.now():0),{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(x=>{if(!song)nhan(x);if(d)loi="";ve();lay()}).catch(()=>{})};
-docTep();if(NGOAI)setInterval(()=>{if(!song)docTep()},2e4);
+const ds=x=>JSON.stringify(x.tran.map(t=>[t.tran,t.gio,t.nguon,t.keo.map(k=>[k.keo,k.gia,k.tien])]));let tep="";
+const docTep=()=>{if(!document.hidden)fetch("bang.json?t="+(NGOAI?Date.now():0),{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(x=>{if(!x||!x.tran)return;const doi=song&&d&&x.luc>tep&&ds(x)!==ds(d);if(x.luc>tep)tep=x.luc;if(doi)d=x;else if(!song)nhan(x);if(d)loi="";if(!doi)ve();lay()}).catch(()=>{})};
+docTep();if(NGOAI){setInterval(()=>{if(!song)docTep()},2e4);setInterval(docTep,3e5);document.addEventListener("visibilitychange",docTep)}
 (async()=>{const cham=setTimeout(()=>{if(!d)loi="Chưa kết nối được dữ liệu, đang thử lại.";ve()},10000);
  const db=await window.claude?.use("db");if(!db){clearTimeout(cham);if(!d)loi="Chưa tải được dữ liệu. Hãy mở lại trang.";return ve()}
  db.doc("bang/hien-tai").onSnapshot(s=>{if(s.exists)nhan(s.data());if(!s.metadata.fromCache){clearTimeout(cham);loi=s.exists||d?"":"Chưa có dữ liệu."}ve();},()=>{clearTimeout(cham);if(!d)loi="Mất kết nối dữ liệu. Hãy mở lại trang.";ve()})})();
