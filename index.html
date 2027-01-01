@@ -60,21 +60,28 @@ async function layMot(t){const id=(String(t.nguon||"").match(/gameId\/(\d+)/)||[
  let e,L=[];for(const m of MAY){const c=new AbortController(),h=setTimeout(()=>c.abort(),8000);
   try{const r=await fetch("https://"+m+"/apis/site/v2/sports/soccer/all/scoreboard/"+id,{signal:c.signal,cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);e=await r.json();if(m!==MAY[0])MAY.reverse();break}
   catch(x){L.push(c.signal.aborted?"quá 8 giây không trả lời":x.message||x.name)}finally{clearTimeout(h)}}
- if(!e)throw Error(L.join("; "));const s=e.status.type,q={};for(const c of e.competitions[0].competitors)q[c.homeAway]=+c.score;
+ if(!e)throw Object.assign(Error(L.join("; ")),{mang:true});const s=e.status.type,q={};for(const c of e.competitions[0].competitors)q[c.homeAway]=+c.score;
  return{h:q.home,a:q.away,phut:e.status.displayClock,luc:new Date().toISOString(),tt:/POSTPON|CANCEL|ABANDON/.test(s.name)?"hoan":s.completed?"xong":/HALFTIME/.test(s.name)?"nghi":s.state==="pre"?"cho":"dang"}}
-async function lay(){if(!NGOAI||!d||dangLay||document.hidden)return;dangLay=true;
- const can=d.tran.filter(t=>t.tt!=="xong"&&t.tt!=="hoan"&&!t.keo.every(k=>k.chac)&&Date.now()>new Date(t.gio)-6e4||t.keo.some(k=>k.chac)&&dang(t));
- try{const kq=await Promise.all(can.map(layMot));const x=structuredClone(d);
-  kq.forEach((m,i)=>{if(!m)return;const t=x.tran[d.tran.indexOf(can[i])];Object.assign(t,m);
-   for(const k of t.keo){if(t.tt==="cho"){k.kq="";k.lai=null;continue}[k.kq,k.chac]=t.tt==="hoan"?["huy",true]:cham(k.keo,t.tran,t.h,t.a);if(t.tt==="xong")k.chac=true;k.lai=k.kq?Math.round(HS[k.kq](k.gia)*k.tien*100)/100:null}});
-  x.tam=0;const D=x.dem={tong:x.dem.tong,thang:0,thua:0,khac:0,cuoc:0};x.von=2000;
-  for(const t of x.tran)for(const k of t.keo)if(k.lai!=null){if(t.tt==="xong"||t.tt==="hoan"){x.von+=k.lai;D[k.lai>0?"thang":k.lai<0?"thua":"khac"]++;if(k.kq!=="huy")D.cuoc+=k.tien}else x.tam+=k.lai}
-  if(!can.length){$("es").textContent=""}if(can.length||song){x.luc=new Date().toISOString();d=x;tat=0;$("es").textContent="";$("es").className="";if(can.length&&!song){song=true;$("ft").textContent="Chỉ gồm kèo bạn đã chốt. Tiền là giả định, đơn vị đô. Giờ Moscow. Trang tự đọc ESPN 10 giây một lần khi đang mở. Bản 6. Kèo mới được thêm mỗi ngày."}ve()}
- }catch(e){tat++;song=false;$("es").className="x";$("es").textContent="Điện thoại chưa nối được ESPN, đang thử lại (lần "+tat+"). Lỗi: "+(e&&e.message||e)+". Tạm hiện tỷ số Claude chép vào.";ve()}dangLay=false}
+// d luôn dựng lại từ hai nguồn tách riêng: goc (bang.json mới nhất) và LV (tỷ số ESPN theo từng trận), nên bên nào về trước cũng không ghi đè sai bên kia
+let goc=null,lucLay=0;const LV=new Map,khoaT=t=>t.tran+"|"+new Date(t.gio).getTime(),lucS=s=>+new Date(s||0)||0;
+function dung(){if(!goc)return;const x=ghep(structuredClone(goc));
+ for(const t of x.tran){const m=LV.get(khoaT(t));if(!m||!song&&lucS(m.luc)<=lucS(t.luc)||t.tt==="xong"&&m.tt!=="xong")continue;Object.assign(t,m);
+  for(const k of t.keo){if(t.tt==="cho"){k.kq="";k.lai=null;continue}[k.kq,k.chac]=t.tt==="hoan"?["huy",true]:cham(k.keo,t.tran,t.h,t.a);if(t.tt==="xong")k.chac=true;k.lai=k.kq?Math.round(HS[k.kq](k.gia)*k.tien*100)/100:null}}
+ x.von=2000;x.tam=0;const D=x.dem={tong:0,thang:0,thua:0,khac:0,cuoc:0};
+ for(const t of x.tran)for(const k of t.keo){D.tong++;if(k.lai==null)continue;if(t.tt==="xong"||t.tt==="hoan"){x.von+=k.lai;D[k.lai>0?"thang":k.lai<0?"thua":"khac"]++;if(k.kq!=="huy")D.cuoc+=k.tien}else x.tam+=k.lai}
+ if(lucLay>lucS(x.luc))x.luc=new Date(lucLay).toISOString();d=x}
+async function lay(){if(!NGOAI||!d||dangLay||document.hidden)return;dangLay=true;let e=null;
+ try{const can=d.tran.filter(t=>t.tt!=="xong"&&t.tt!=="hoan"&&Date.now()>new Date(t.gio)-6e4);
+  const kq=await Promise.allSettled(can.map(layMot));let ok=0;
+  kq.forEach((r,i)=>{if(r.status==="rejected")e=e||r.reason;else if(r.value){LV.set(khoaT(can[i]),r.value);ok++}});
+  if(ok||!can.length&&!e){lucLay=Date.now();song=ok>0}if(ok)$("ft").textContent="Chỉ gồm kèo bạn đã chốt. Tiền là giả định, đơn vị đô. Giờ Moscow. Trang tự đọc ESPN 10 giây một lần khi đang mở. Bản 7. Kèo mới được thêm mỗi ngày.";
+  dung()}catch(x){e=x}
+ if(e){tat++;song=false;console.error(e)}else tat=0;
+ $("es").className=e?"x":"";$("es").textContent=!e?"":e.mang?"Chưa nối được ESPN, đang thử lại (lần "+tat+"). Lỗi: "+e.message+". Tạm hiện tỷ số gần nhất.":"Trang gặp lỗi khi xử lý tỷ số, đang thử lại (lần "+tat+"). Lỗi: "+(e&&e.message||e);
+ ve();dangLay=false}
 if(NGOAI){$("es").textContent="Đang nối ESPN…";$("ck").hidden=false}else $("lk").hidden=false;
 setInterval(lay,1e4);document.addEventListener("visibilitychange",lay);
-const nhan=x=>{if(x&&x.tran&&(!d||new Date(x.luc)>=new Date(d.luc)))d=x};
-const ds=x=>JSON.stringify(x.tran.map(t=>[t.tran,t.gio,t.nguon,t.keo.map(k=>[k.keo,k.gia,k.tien])]));let tep=0;
+const nhan=x=>{if(x&&x.tran&&(!goc||lucS(x.luc)>=lucS(goc.luc)))goc=x;dung()};
 let G=null,K=null,lucG=0; // ghép các lựa chọn vừa gửi mà Claude chưa nạp vào sổ
 async function docChon(){if(!NGOAI||typeof docIssue!=="function"||Date.now()-lucG<12e4)return;lucG=Date.now();
  try{const r=await fetch("keo.json?t="+Date.now(),{cache:"no-cache"});if(!r.ok)return;const k=await r.json(),g=await docIssue(k);if(g){K=k;G=g}}catch{}}
@@ -83,7 +90,9 @@ function ghep(x){if(!G)return x;for(const k of K.ds){if(!(k.id in G))continue;
   if(G[k.id]==="chot"&&!co){if(!t){t={tran:k.tran,giai:k.giai,gio:k.gio,tt:"cho",nguon:k.espn,keo:[]};x.tran.push(t)}t.keo.push({keo:k.keo,gia:k.gia,tien:k.tien,kq:"",chac:false,lai:null});x.dem.tong++}
   if(G[k.id]!=="chot"&&co){t.keo=t.keo.filter(q=>q.keo!==k.keo);x.dem.tong--;if(!t.keo.length)x.tran=x.tran.filter(q=>q!==t)}}
  x.tran.sort((a,b)=>new Date(a.gio)-new Date(b.gio));return x}
-const docTep=()=>{if(!document.hidden)Promise.all([fetch("bang.json?t="+(NGOAI?Date.now():0),{cache:"no-cache"}).then(r=>r.ok?r.json():null),d?docChon():0]).then(([x])=>{if(!x||!x.tran)return;x=ghep(x);if(!G&&NGOAI)docChon().then(()=>{if(G&&Object.keys(G).length)docTep()});const L=+new Date(x.luc),doi=song&&d&&L>=tep&&ds(x)!==ds(d);if(L>tep)tep=L;if(doi)d=x;else if(!song)nhan(x);if(d)loi="";if(!doi)ve();lay()}).catch(()=>{})};
+const docTep=()=>{if(document.hidden)return;
+ fetch("bang.json?t="+(NGOAI?Date.now():0),{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(x=>{if(!x||!x.tran)return;nhan(x);loi="";ve();lay()}).catch(()=>{});
+ docChon().then(()=>{if(G&&goc){dung();ve();lay()}})};
 docTep();if(NGOAI){setInterval(()=>{if(!song)docTep()},2e4);setInterval(docTep,3e5);document.addEventListener("visibilitychange",()=>{if(Date.now()-lucG>15000)lucG=0;docTep()})}
 (async()=>{const cham=setTimeout(()=>{if(!d)loi="Chưa kết nối được dữ liệu, đang thử lại.";ve()},10000);
  const db=await window.claude?.use("db");if(!db){clearTimeout(cham);if(!d)loi="Chưa tải được dữ liệu. Hãy mở lại trang.";return ve()}
