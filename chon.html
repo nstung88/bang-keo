@@ -17,6 +17,7 @@ h2{font:700 24px/1.1 "Barlow Condensed",sans-serif;margin:26px 0 6px}article{bor
 button[aria-pressed=true].y{background:var(--win);border-color:var(--win);color:#fff}button[aria-pressed=true].b{background:var(--mut);border-color:var(--mut);color:var(--bg)}button:disabled{opacity:.55}button:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
 footer{color:var(--mut);font-size:14px;padding:22px 0 40px}
 .ra{margin:8px 0;padding:10px 12px;border-radius:8px;font-size:15px}.ra b{display:block}.ra.tot{background:light-dark(#e3f5ea,#12351f);color:light-dark(#075c2e,#9be8b8)}.ra.xau{background:light-dark(#fdeaea,#471a1a);color:light-dark(#9c1414,#ffb9b4)}
+.gt{margin-top:12px}.gt label{display:block;font-size:15px;margin-bottom:4px}.gt input{width:100%;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:600 18px Barlow,system-ui,sans-serif}.gt input:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}.gt .cg:empty{display:none}
 #gui{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}#gui a{display:block;text-align:center;padding:14px;border-radius:10px;background:var(--top);color:#fff;font-weight:600;font-size:18px;text-decoration:none}#gui p{margin:6px 0 0;font-size:14px;color:var(--mut)}.cg{color:var(--warn);font-size:14px;margin:8px 0 0}
 </style></head><body>
 <header><div class="in"><h1>Chọn kèo hằng ngày</h1><p id="tt" role="status">Đang tải kèo…</p><p id="tg"></p><a href="./">Xem bảng tỷ số trực tiếp</a></div></header>
@@ -27,31 +28,40 @@ footer{color:var(--mut);font-size:14px;padding:22px 0 40px}
 const $=i=>document.getElementById(i),E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const F=(o,s)=>new Date(s).toLocaleString("vi-VN",{timeZone:"Europe/Moscow",...o}),gio=s=>F({hour:"2-digit",minute:"2-digit"},s),ngay=s=>F({day:"2-digit",month:"2-digit"},s);
 const so=(n,c=2)=>Number(n).toLocaleString("vi-VN",{minimumFractionDigits:c,maximumFractionDigits:c});
-let d=null,G={},loi="",N={};try{N=JSON.parse(localStorage.nhap||"{}")}catch{}
-const luu=()=>{try{localStorage.nhap=JSON.stringify(N)}catch{}};
+let d=null,G={},loi="",N={},P={};try{N=JSON.parse(localStorage.nhap||"{}");P=JSON.parse(localStorage.gia||"{}")}catch{}
+const luu=()=>{try{localStorage.nhap=JSON.stringify(N);localStorage.gia=JSON.stringify(P)}catch{}};
 const daGui=k=>k.id in G?G[k.id]:k.so||"",khoa=k=>Date.now()>=+new Date(k.gio),chon=k=>k.id in N&&!khoa(k)?N[k.id]:daGui(k);
-function bam(k,v){if(khoa(k))return ve();N[k.id]=chon(k)===v?"":v;if(N[k.id]===daGui(k))delete N[k.id];luu();ve()}
+// Giá thật (không bắt buộc): giaGui là giá đã gửi, chuGia là chữ trong ô, docGia trả số, null nếu trống, NaN nếu gõ sai
+const giaGui=k=>k.id in G?GIA[k.id]??null:k.nhap?k.gia:null,chuGia=k=>P[k.id]??(giaGui(k)?so(giaGui(k)):"");
+const docGia=k=>{const s=chuGia(k).trim().replace(",",".");if(!s)return null;const v=/^\d{1,2}(\.\d{1,2})?$/.test(s)?+s:NaN;return v>1&&v<=50?v:NaN};
+const giaCho=k=>chon(k)==="chot"&&!Number.isNaN(docGia(k))&&docGia(k)!==giaGui(k),choGui=k=>!khoa(k)&&(k.id in N||giaCho(k));
+const loiGia=k=>{const g=docGia(k)||(k.nhap&&docGia(k)===null?null:k.gia);if(!g)return"";const v=Math.round((1-g*k.xs)*1000)/10;return g>=k.toi_thieu?"Giá này đạt mức tối thiểu.":v>0?"Với giá "+so(g)+", tính trung bình về lâu dài mất khoảng "+so(v,1)+" đô trên mỗi 100 đô đặt. Chưa đáng đánh tiền thật.":"Giá thấp hơn mức tối thiểu, chưa đáng đánh tiền thật."};
+function bam(k,v){if(khoa(k))return ve();N[k.id]=chon(k)===v?"":v;if(N[k.id]===daGui(k))delete N[k.id];if(chon(k)!=="chot")delete P[k.id];luu();ve()}
 function the(k){const a=E("article"),s=E("div","s"),n=E("div","n"),v=chon(k),x=khoa(k);
  a.append(E("p","g",gio(k.gio)+" ngày "+ngay(k.gio)+" · "+k.giai),E("p","k",k.keo),E("p","t",k.tran));const ra=!khoa(k)&&nhanRa(k.ra,daGui(k)==="chot");if(ra)a.append(ra);
  for(const[t,u]of[[so(k.gia),"Giá"],[so(k.toi_thieu),"Giá tối thiểu"],[so(k.xs*100,1)+"%","Xác suất"]]){const q=E("div");q.append(E("b","",t),E("span","",u));s.append(q)}a.append(s);
- if(k.gia<k.toi_thieu){const v=Math.round((1-k.gia*k.xs)*1000)/10;a.append(E("p","c",v>0?"Với giá này, tính trung bình về lâu dài mất khoảng "+so(v,1)+" đô trên mỗi 100 đô đặt. Chưa đáng đánh tiền thật.":"Giá thấp hơn mức tối thiểu, chưa đáng đánh tiền thật."))}
+ const canh=E("p","c",loiGia(k));a.append(canh);
  for(const[t,u]of[["Lý do",k.ly_do],["Rủi ro",k.rui_ro],["Chuyên gia",k.chuyen_gia]])if(u)a.append(E("p","d",t+": "+u));
- const moi=k.id in N&&!x;
+ const moi=choGui(k);
  for(const[w,t,c]of[["chot","Chốt","y"],["bo","Bỏ","b"]]){const b=E("button",c,v===w&&!moi?(w==="chot"?"Đã chốt":"Đã bỏ"):t);b.type="button";b.disabled=x;b.setAttribute("aria-pressed",v===w);b.setAttribute("aria-label",t+" "+k.keo+", "+k.tran);b.dataset.f=k.id+w;b.onclick=()=>bam(k,w);n.append(b)}
- a.append(n);if(x)a.append(E("p","g","Đã tới giờ đá, không đổi được nữa."));else if(moi)a.append(E("p","cg","Chưa gửi. Bấm nút Gửi ở cuối màn hình."));return a}
+ a.append(n);if(v==="chot"&&!x){const o=E("div","gt"),l=E("label","","Giá thật bạn thấy ở Fonbet (không bắt buộc)"),i=E("input"),b=E("p","cg");i.id=l.htmlFor="g"+k.id;i.inputMode="decimal";i.autocomplete="off";i.placeholder="Ví dụ "+so(k.gia);i.value=chuGia(k);i.dataset.f="g"+k.id;
+  const xem=()=>{b.textContent=Number.isNaN(docGia(k))?"Giá chưa đúng. Nhập số như 1,85.":giaCho(k)?"Giá chưa gửi.":"";if(canh)canh.textContent=loiGia(k)};
+  i.oninput=()=>{P[k.id]=i.value;luu();xem();nutGui()};xem();o.append(l,i,b);a.append(o)}
+ if(x)a.append(E("p","g","Đã tới giờ đá, không đổi được nữa."));else if(moi)a.append(E("p","cg","Chưa gửi. Bấm nút Gửi ở cuối màn hình."));return a}
+function nutGui(){const M=d.ds.filter(choGui);$("gui").hidden=!M.length;if(M.length){$("gl").textContent="Gửi "+M.length+" lựa chọn qua GitHub";$("gl").href=linkGui(M.map(k=>({id:k.id,chon:chon(k),gia:docGia(k)||(Number.isNaN(docGia(k))?giaGui(k):null),ten:k.tran+", "+k.keo})))}}
 function ve(){const t=$("tt");t.className=loi?"x":"";if(!d){t.textContent=loi||"Đang tải kèo…";return}
- const L=d.ds.filter(k=>Date.now()<+new Date(k.gio)+72e5),M=L.filter(k=>k.id in N&&!khoa(k)),y=L.filter(k=>daGui(k)==="chot"),c=L.filter(k=>!chon(k)&&!khoa(k));
+ const L=d.ds.filter(k=>Date.now()<+new Date(k.gio)+72e5),y=L.filter(k=>daGui(k)==="chot"),c=L.filter(k=>!chon(k)&&!khoa(k));
  t.textContent=loi||"Kèo đưa lên lúc "+gio(d.luc)+" ngày "+ngay(d.luc)+(d.ra_luc?". Rà lại lúc "+gio(d.ra_luc)+" ngày "+ngay(d.ra_luc):"");
  $("tg").textContent=L.length?"Đã chốt "+y.length+" kèo, "+y.reduce((s,k)=>s+k.tien,0).toLocaleString("vi-VN")+" đô"+(c.length?". Còn "+c.length+" kèo chưa chọn":""):"";
- $("gui").hidden=!M.length;if(M.length){$("gl").textContent="Gửi "+M.length+" lựa chọn qua GitHub";$("gl").href=linkGui(M.map(k=>({id:k.id,chon:N[k.id],ten:k.tran+", "+k.keo})))}
+ nutGui();if(document.activeElement?.tagName==="INPUT")return; // đang gõ giá thì không vẽ lại danh sách
  const f=document.activeElement?.dataset?.f,m=$("m");m.replaceChildren();
  for(const[h,l]of[["Kèo gợi ý","chinh"],["Kèo tài xỉu dự bị","du_bi"]]){const g=L.filter(k=>k.loai===l);if(g.length)m.append(E("h2","",h),...g.map(the))}
  if(!L.length)m.append(E("h2","","Chưa có kèo mới"),E("p","","Kèo của ngày được đưa lên khoảng 8:00 sáng, giờ Moscow."));
  if(f)m.querySelector('[data-f="'+f+'"]')?.focus({preventScroll:true})}
 async function tai(){if(document.hidden)return;
  try{const r=await fetch("keo.json?t="+Date.now(),{cache:"no-cache"});if(!r.ok)throw 0;d=await r.json();loi=""}catch{loi="Chưa tải được kèo, đang thử lại."}
- if(d){const x=await docIssue(d);if(x){G=x;for(const k of d.ds)if(k.id in N&&N[k.id]===daGui(k))delete N[k.id];luu()}else if(!loi)loi="Chưa đọc được lựa chọn đã gửi trên GitHub. Trang sẽ thử lại."}ve()}
+ if(d){const x=await docIssue(d);if(x){G=x;for(const k of d.ds){if(k.id in N&&N[k.id]===daGui(k))delete N[k.id];if(k.id in P&&docGia(k)===giaGui(k))delete P[k.id]}luu()}else if(!loi)loi="Chưa đọc được lựa chọn đã gửi trên GitHub. Trang sẽ thử lại."}ve()}
 let lan=0;const cho=()=>{lan=0;tai()};$("gl").onclick=()=>{lan=0};
 cho();document.addEventListener("visibilitychange",cho);addEventListener("pageshow",e=>{if(e.persisted)cho()});
-setInterval(()=>{if(loi||(Object.keys(N).length&&lan<6)){lan++;tai()}else ve()},20000);
+setInterval(()=>{if(loi||((Object.keys(N).length||Object.keys(P).length)&&lan<6)){lan++;tai()}else ve()},20000);
 }</script></body></html>

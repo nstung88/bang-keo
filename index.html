@@ -103,9 +103,10 @@ const nhan=x=>{if(x&&x.tran&&(!goc||lucS(x.luc)>=lucS(goc.luc)))goc=x;dung()};
 let G=null,lucG=0; // ghép các lựa chọn vừa gửi mà Claude chưa nạp vào sổ
 async function docChon(){if(!NGOAI||typeof docIssue!=="function"||Date.now()-lucG<12e4)return;lucG=Date.now();
  try{const r=await fetch("keo.json?t="+Date.now(),{cache:"no-cache"});if(!r.ok)return;const k=await r.json();K=k;const g=await docIssue(k);if(g)G=g}catch{}}
-function ghep(x){if(!G)return x;for(const k of K.ds){if(!(k.id in G))continue;
+function ghep(x){if(!G)return x;for(const k of K.ds){if(!(k.id in G))continue;const gia=GIA[k.id]||k.gia;
   let t=x.tran.find(t=>t.tran===k.tran&&+new Date(t.gio)===+new Date(k.gio));const co=t&&t.keo.some(q=>q.keo===k.keo);
-  if(G[k.id]==="chot"&&!co){if(!t){t={tran:k.tran,giai:k.giai,gio:k.gio,tt:"cho",nguon:k.espn,keo:[]};x.tran.push(t)}t.keo.push({keo:k.keo,gia:k.gia,tien:k.tien,kq:"",chac:false,lai:null});x.dem.tong++}
+  if(G[k.id]==="chot"&&!co){if(!t){t={tran:k.tran,giai:k.giai,gio:k.gio,tt:"cho",nguon:k.espn,keo:[]};x.tran.push(t)}t.keo.push({keo:k.keo,gia,tien:k.tien,kq:"",chac:false,lai:null});x.dem.tong++}
+  if(G[k.id]==="chot"&&co&&GIA[k.id])t.keo.find(q=>q.keo===k.keo).gia=gia;
   if(G[k.id]!=="chot"&&co){t.keo=t.keo.filter(q=>q.keo!==k.keo);x.dem.tong--;if(!t.keo.length)x.tran=x.tran.filter(q=>q!==t)}}
  x.tran.sort((a,b)=>new Date(a.gio)-new Date(b.gio));return x}
 const docTep=()=>{if(document.hidden)return;
