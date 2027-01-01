@@ -116,4 +116,4 @@ docTep();if(NGOAI){setInterval(()=>{if(!song)docTep()},2e4);setInterval(docTep,3
 (async()=>{const cham=setTimeout(()=>{if(!d)loi="Chưa kết nối được dữ liệu, đang thử lại.";ve()},10000);
  const db=await window.claude?.use("db");if(!db){clearTimeout(cham);if(!d)loi="Chưa tải được dữ liệu. Hãy mở lại trang.";return ve()}
  db.doc("bang/hien-tai").onSnapshot(s=>{if(s.exists)nhan(s.data());if(!s.metadata.fromCache){clearTimeout(cham);loi=s.exists||d?"":"Chưa có dữ liệu."}ve();},()=>{clearTimeout(cham);if(!d)loi="Mất kết nối dữ liệu. Hãy mở lại trang.";ve()})})();
-}</script></body></html>
+}</script><script src="chuong.js"></script></body></html>
