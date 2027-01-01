@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Chọn kèo hằng ngày</title>
+<meta name="claude:search" content="Trang chọn kèo bóng đá mỗi ngày: danh sách kèo gợi ý và kèo tài xỉu dự bị, bấm Chốt hoặc Bỏ trước giờ đá, xem giá, giá tối thiểu, lý do và rủi ro. Daily football pick selector.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1115);--ink:light-dark(#14161a,#f1f2f4);--mut:light-dark(#555b66,#a8aeb9);--line:light-dark(#d9dce1,#2b2f38);--top:light-dark(#1b2fbf,#1a2890);--win:light-dark(#0a7a3d,#1d9a55);--warn:light-dark(#8a5200,#ffc266)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:820px;margin:auto;padding:0 16px}header{background:var(--top);color:#fff;padding:20px 0 18px}
+h1{font:700 34px/1.05 "Barlow Condensed",sans-serif;margin:0 0 4px}header p{margin:0}#tt{font-weight:500}#tt.x{background:#ffd34d;color:#221a00;padding:8px 10px;border-radius:6px}
+#tg{font:700 30px/1.1 "Barlow Condensed",sans-serif;margin-top:14px}header a{display:inline-block;margin-top:10px;color:#fff;padding:8px 0}
+h2{font:700 24px/1.1 "Barlow Condensed",sans-serif;margin:26px 0 6px}article{border-top:1px solid var(--line);padding:16px 0}
+.g{color:var(--mut);font-size:14px;margin:0}.k{font:700 28px/1.1 "Barlow Condensed",sans-serif;margin:2px 0}.t{margin:0;font-weight:500}
+.s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.s b{display:block;font-size:20px;font-variant-numeric:tabular-nums}.s span{font-size:13px;color:var(--mut)}
+.c{color:var(--warn);font-size:14px;margin:0 0 6px}article p.d{margin:4px 0;font-size:15px}
+.n{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}button{min-height:50px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 17px Barlow,system-ui,sans-serif}
+button[aria-pressed=true].y{background:var(--win);border-color:var(--win);color:#fff}button[aria-pressed=true].b{background:var(--mut);border-color:var(--mut);color:var(--bg)}button:disabled{opacity:.55}button:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+footer{color:var(--mut);font-size:14px;padding:22px 0 40px}
+#gui{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}#gui a{display:block;text-align:center;padding:14px;border-radius:10px;background:var(--top);color:#fff;font-weight:600;font-size:18px;text-decoration:none}#gui p{margin:6px 0 0;font-size:14px;color:var(--mut)}.cg{color:var(--warn);font-size:14px;margin:8px 0 0}
+</style></head><body>
+<header><div class="in"><h1>Chọn kèo hằng ngày</h1><p id="tt" role="status">Đang tải kèo…</p><p id="tg"></p><a href="./">Xem bảng tỷ số trực tiếp</a></div></header>
+<main class="in" id="m"></main>
+<div id="gui" hidden><div class="in"><a id="gl" target="_blank" rel="noopener">Gửi</a><p>Trang GitHub mở ra với nội dung điền sẵn. Bấm nút tạo màu xanh ở đó là xong.</p></div></div>
+<footer class="in">Bấm Chốt hoặc Bỏ, rồi bấm Gửi trước giờ đá. Chỉ lựa chọn gửi từ tài khoản GitHub của bạn mới được tính. Lựa chọn đã gửi ai có link cũng xem được. Kèo không chốt thì không tính vào vốn. Tiền là giả định, đơn vị đô. Giờ Moscow.</footer>
+<script src="lua-chon.js"></script><script>{
+const $=i=>document.getElementById(i),E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const F=(o,s)=>new Date(s).toLocaleString("vi-VN",{timeZone:"Europe/Moscow",...o}),gio=s=>F({hour:"2-digit",minute:"2-digit"},s),ngay=s=>F({day:"2-digit",month:"2-digit"},s);
+const so=(n,c=2)=>Number(n).toLocaleString("vi-VN",{minimumFractionDigits:c,maximumFractionDigits:c});
+let d=null,G={},loi="",N={};try{N=JSON.parse(localStorage.nhap||"{}")}catch{}
+const luu=()=>{try{localStorage.nhap=JSON.stringify(N)}catch{}};
+const daGui=k=>k.id in G?G[k.id]:k.so||"",khoa=k=>Date.now()>=+new Date(k.gio),chon=k=>k.id in N&&!khoa(k)?N[k.id]:daGui(k);
+function bam(k,v){if(khoa(k))return ve();N[k.id]=chon(k)===v?"":v;if(N[k.id]===daGui(k))delete N[k.id];luu();ve()}
+function the(k){const a=E("article"),s=E("div","s"),n=E("div","n"),v=chon(k),x=khoa(k);
+ a.append(E("p","g",gio(k.gio)+" ngày "+ngay(k.gio)+" · "+k.giai),E("p","k",k.keo),E("p","t",k.tran));
+ for(const[t,u]of[[so(k.gia),"Giá"],[so(k.toi_thieu),"Giá tối thiểu"],[so(k.xs*100,1)+"%","Xác suất"]]){const q=E("div");q.append(E("b","",t),E("span","",u));s.append(q)}a.append(s);
+ if(k.gia<k.toi_thieu)a.append(E("p","c","Giá thấp hơn mức tối thiểu, chưa đáng đánh tiền thật."));
+ for(const[t,u]of[["Lý do",k.ly_do],["Rủi ro",k.rui_ro],["Chuyên gia",k.chuyen_gia]])if(u)a.append(E("p","d",t+": "+u));
+ const moi=k.id in N&&!x;
+ for(const[w,t,c]of[["chot","Chốt","y"],["bo","Bỏ","b"]]){const b=E("button",c,v===w&&!moi?(w==="chot"?"Đã chốt":"Đã bỏ"):t);b.type="button";b.disabled=x;b.setAttribute("aria-pressed",v===w);b.setAttribute("aria-label",t+" "+k.keo+", "+k.tran);b.dataset.f=k.id+w;b.onclick=()=>bam(k,w);n.append(b)}
+ a.append(n);if(x)a.append(E("p","g","Đã tới giờ đá, không đổi được nữa."));else if(moi)a.append(E("p","cg","Chưa gửi. Bấm nút Gửi ở cuối màn hình."));return a}
+function ve(){const t=$("tt");t.className=loi?"x":"";if(!d){t.textContent=loi||"Đang tải kèo…";return}
+ const L=d.ds.filter(k=>Date.now()<+new Date(k.gio)+72e5),M=L.filter(k=>k.id in N&&!khoa(k)),y=L.filter(k=>daGui(k)==="chot"),c=L.filter(k=>!chon(k)&&!khoa(k));
+ t.textContent=loi||"Kèo đưa lên lúc "+gio(d.luc)+" ngày "+ngay(d.luc);
+ $("tg").textContent=L.length?"Đã chốt "+y.length+" kèo, "+y.reduce((s,k)=>s+k.tien,0).toLocaleString("vi-VN")+" đô"+(c.length?". Còn "+c.length+" kèo chưa chọn":""):"";
+ $("gui").hidden=!M.length;if(M.length){$("gl").textContent="Gửi "+M.length+" lựa chọn qua GitHub";$("gl").href=linkGui(M.map(k=>({id:k.id,chon:N[k.id],ten:k.tran+", "+k.keo})))}
+ const f=document.activeElement?.dataset?.f,m=$("m");m.replaceChildren();
+ for(const[h,l]of[["Kèo gợi ý","chinh"],["Kèo tài xỉu dự bị","du_bi"]]){const g=L.filter(k=>k.loai===l);if(g.length)m.append(E("h2","",h),...g.map(the))}
+ if(!L.length)m.append(E("h2","","Chưa có kèo mới"),E("p","","Kèo của ngày được đưa lên khoảng 11:12 sáng, giờ Moscow."));
+ if(f)m.querySelector('[data-f="'+f+'"]')?.focus({preventScroll:true})}
+async function tai(){if(document.hidden)return;
+ try{const r=await fetch("keo.json?t="+Date.now(),{cache:"no-cache"});if(!r.ok)throw 0;d=await r.json();loi=""}catch{loi="Chưa tải được kèo, đang thử lại."}
+ if(d){const x=await docIssue(d);if(x){G=x;for(const k of d.ds)if(k.id in N&&N[k.id]===daGui(k))delete N[k.id];luu()}else if(!loi)loi="Chưa đọc được lựa chọn đã gửi trên GitHub. Trang sẽ thử lại."}ve()}
+let lan=0;const cho=()=>{lan=0;tai()};$("gl").onclick=()=>{lan=0};
+cho();document.addEventListener("visibilitychange",cho);addEventListener("pageshow",e=>{if(e.persisted)cho()});
+setInterval(()=>{if(loi||(Object.keys(N).length&&lan<6)){lan++;tai()}else ve()},20000);
+}</script></body></html>
