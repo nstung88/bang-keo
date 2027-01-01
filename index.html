@@ -17,6 +17,7 @@ article{border-top:1px solid var(--line);padding:14px 0}
 .p{text-align:center;color:var(--mut);font-size:14px;margin:4px 0 8px}.p a{color:inherit;display:inline-block;padding:4px 0}
 .k{display:flex;justify-content:space-between;gap:12px;padding:6px 0}.k small{display:block;color:var(--mut);font-size:14px}.k strong{text-align:right;flex:none;font-weight:600}
 .w{color:var(--win)}.l{color:var(--lose)}.h{color:var(--warn)}footer{color:var(--mut);font-size:14px;padding:22px 0 40px}
+.ra{margin:8px 0;padding:10px 12px;border-radius:8px;font-size:15px}.ra b{display:block}.ra.tot{background:light-dark(#e3f5ea,#12351f);color:light-dark(#075c2e,#9be8b8)}.ra.xau{background:light-dark(#fdeaea,#471a1a);color:light-dark(#9c1414,#ffb9b4)}
 </style></head><body>
 <header><div class="in"><h1>Bảng kèo trực tiếp</h1><p id="cu" role="status">Đang tải tỷ số…</p>
 <div class="so"><div><b id="tam">–</b><span>Nếu các trận dừng lúc này</span></div><div><b id="von">–</b><span>Vốn sau các trận đã xong</span></div></div><p id="tk"></p><p id="es" role="status"></p><p class="nut" id="ck" hidden><a href="chon.html">Chọn kèo hôm nay</a></p><p class="nut" id="lk" hidden><a href="https://nstung88.github.io/bang-keo/">Mở bảng trực tiếp, tỷ số chạy 10 giây một lần</a></p></div></header>
@@ -29,14 +30,14 @@ const tien=n=>(n>0?"+":n<0?"−":"")+Math.abs(n).toLocaleString("vi-VN",{maximum
 const truoc=s=>{const p=phut(s);return song&&p<1?"trực tiếp":p<1?"vừa xong":p<60?p+" phút trước":p<1440?Math.floor(p/60)+" giờ trước":Math.floor(p/1440)+" ngày trước"};
 const TEN={thang:"thắng",thang_nua:"thắng nửa",hoa:"hòa vốn",thua_nua:"thua nửa",thua:"thua",huy:"hoàn tiền"};
 const dang=t=>t.tt==="dang"||t.tt==="nghi",xong=t=>t.tt==="xong"||t.tt==="hoan"||t.keo.every(k=>k.chac&&!dang(t));
-let d=null,loi="";
+let d=null,loi="",K=null;
 function tran(t){const a=E("article"),r=E("div","t"),[c,k]=String(t.tran).split(" - ");const co=t.h!=null&&t.tt!=="cho"&&t.tt!=="hoan";
  r.append(E("span","",c),E("span","ts",co?t.h+" – "+t.a:gio(t.gio)),E("span","",k));
  const qua=t.tt==="cho"&&Date.now()>new Date(t.gio);
  const p=E("p","p",t.giai+" · "+(t.tt==="xong"?"Hết giờ":t.tt==="hoan"?"Hoãn hoặc hủy":t.tt==="nghi"?"Nghỉ giữa hiệp, xem lúc "+gio(t.luc):t.tt==="dang"?"Phút "+String(t.phut).replace(/'/g,"")+", xem lúc "+gio(t.luc):qua?"Đã tới giờ đá, chờ tỷ số":"Đá ngày "+ngay(t.gio)));
  if(String(t.nguon||"").startsWith("https://")){const l=E("a","","nguồn");l.href=t.nguon;p.append(" · ",l)}
  a.append(r,p);for(const x of t.keo){const w=E("div","k"),b=E("div","",x.keo);b.append(E("small","","Giá "+Number(x.gia).toLocaleString("vi-VN",{minimumFractionDigits:2})+" · "+x.tien+" đô"));
-  const n=TEN[x.kq];w.append(b,E("strong",!n?"":x.lai>0?"w":x.lai<0?"l":"h",!n?"Chưa đá":(x.chac||xong(t)?"Đã ":"Đang ")+n+" "+tien(x.lai)));a.append(w)}return a}
+  const n=TEN[x.kq];w.append(b,E("strong",!n?"":x.lai>0?"w":x.lai<0?"l":"h",!n?"Chưa đá":(x.chac||xong(t)?"Đã ":"Đang ")+n+" "+tien(x.lai)));a.append(w);const r=Date.now()<new Date(t.gio)&&K&&K.ds.find(k=>k.tran===t.tran&&k.keo===x.keo),e=r&&nhanRa(r.ra,true);if(e)a.append(e)}return a}
 function ve(){if(!d){if(loi)$("cu").textContent=loi;return}
  const L=d.tran.filter(t=>dang(t)),cu=L.length?L.map(t=>t.luc).sort()[0]:d.luc,som=d.tran.some(t=>t.tt==="cho"&&Date.now()-new Date(t.gio)>6e5),old=(L.length&&phut(cu)>12)||som;
  $("cu").className=old||loi?"old":"";$("cu").textContent=loi||"Cập nhật lúc "+gio(d.luc)+", "+truoc(d.luc)+(old?". Có tỷ số đã cũ, chờ lần cập nhật tới.":"");
@@ -74,7 +75,7 @@ async function lay(){if(!NGOAI||!d||dangLay||document.hidden)return;dangLay=true
  try{const can=d.tran.filter(t=>t.tt!=="xong"&&t.tt!=="hoan"&&Date.now()>new Date(t.gio)-6e4);
   const kq=await Promise.allSettled(can.map(layMot));let ok=0;
   kq.forEach((r,i)=>{if(r.status==="rejected")e=e||r.reason;else if(r.value){LV.set(khoaT(can[i]),r.value);ok++}});
-  if(ok||!can.length&&!e){lucLay=Date.now();song=ok>0}if(ok)$("ft").textContent="Chỉ gồm kèo bạn đã chốt. Tiền là giả định, đơn vị đô. Giờ Moscow. Trang tự đọc ESPN 10 giây một lần khi đang mở. Bản 7. Kèo mới được thêm mỗi ngày.";
+  if(ok||!can.length&&!e){lucLay=Date.now();song=ok>0}if(ok)$("ft").textContent="Chỉ gồm kèo bạn đã chốt. Tiền là giả định, đơn vị đô. Giờ Moscow. Trang tự đọc ESPN 10 giây một lần khi đang mở. Bản 8. Kèo mới được thêm mỗi ngày.";
   dung()}catch(x){e=x}
  if(e){tat++;song=false;console.error(e)}else tat=0;
  $("es").className=e?"x":"";$("es").textContent=!e?"":e.mang?"Chưa nối được ESPN, đang thử lại (lần "+tat+"). Lỗi: "+e.message+". Tạm hiện tỷ số gần nhất.":"Trang gặp lỗi khi xử lý tỷ số, đang thử lại (lần "+tat+"). Lỗi: "+(e&&e.message||e);
@@ -82,9 +83,9 @@ async function lay(){if(!NGOAI||!d||dangLay||document.hidden)return;dangLay=true
 if(NGOAI){$("es").textContent="Đang nối ESPN…";$("ck").hidden=false}else $("lk").hidden=false;
 setInterval(lay,1e4);document.addEventListener("visibilitychange",lay);
 const nhan=x=>{if(x&&x.tran&&(!goc||lucS(x.luc)>=lucS(goc.luc)))goc=x;dung()};
-let G=null,K=null,lucG=0; // ghép các lựa chọn vừa gửi mà Claude chưa nạp vào sổ
+let G=null,lucG=0; // ghép các lựa chọn vừa gửi mà Claude chưa nạp vào sổ
 async function docChon(){if(!NGOAI||typeof docIssue!=="function"||Date.now()-lucG<12e4)return;lucG=Date.now();
- try{const r=await fetch("keo.json?t="+Date.now(),{cache:"no-cache"});if(!r.ok)return;const k=await r.json(),g=await docIssue(k);if(g){K=k;G=g}}catch{}}
+ try{const r=await fetch("keo.json?t="+Date.now(),{cache:"no-cache"});if(!r.ok)return;const k=await r.json();K=k;const g=await docIssue(k);if(g)G=g}catch{}}
 function ghep(x){if(!G)return x;for(const k of K.ds){if(!(k.id in G))continue;
   let t=x.tran.find(t=>t.tran===k.tran&&+new Date(t.gio)===+new Date(k.gio));const co=t&&t.keo.some(q=>q.keo===k.keo);
   if(G[k.id]==="chot"&&!co){if(!t){t={tran:k.tran,giai:k.giai,gio:k.gio,tt:"cho",nguon:k.espn,keo:[]};x.tran.push(t)}t.keo.push({keo:k.keo,gia:k.gia,tien:k.tien,kq:"",chac:false,lai:null});x.dem.tong++}
@@ -92,7 +93,7 @@ function ghep(x){if(!G)return x;for(const k of K.ds){if(!(k.id in G))continue;
  x.tran.sort((a,b)=>new Date(a.gio)-new Date(b.gio));return x}
 const docTep=()=>{if(document.hidden)return;
  fetch("bang.json?t="+(NGOAI?Date.now():0),{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(x=>{if(!x||!x.tran)return;nhan(x);loi="";ve();lay()}).catch(()=>{});
- docChon().then(()=>{if(G&&goc){dung();ve();lay()}})};
+ docChon().then(()=>{if(K&&goc){dung();ve();lay()}})};
 docTep();if(NGOAI){setInterval(()=>{if(!song)docTep()},2e4);setInterval(docTep,3e5);document.addEventListener("visibilitychange",()=>{if(Date.now()-lucG>15000)lucG=0;docTep()})}
 (async()=>{const cham=setTimeout(()=>{if(!d)loi="Chưa kết nối được dữ liệu, đang thử lại.";ve()},10000);
  const db=await window.claude?.use("db");if(!db){clearTimeout(cham);if(!d)loi="Chưa tải được dữ liệu. Hãy mở lại trang.";return ve()}
