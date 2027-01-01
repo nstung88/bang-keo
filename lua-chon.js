@@ -9,6 +9,8 @@ async function docIssue(K){ // K = keo.json; trả {mã kèo: "chot"|"bo"|""} c�
  return o}
 function linkGui(L){const n=new Date().toLocaleString("vi-VN",{timeZone:"Europe/Moscow",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
  return "https://github.com/"+KHO+"/issues/new?title="+encodeURIComponent("Chọn kèo "+n)+"&body="+encodeURIComponent(L.map(x=>"- "+x.id+" "+(x.chon||"trong")+" ("+x.ten+")").join("\n")+"\n\nGiữ nguyên các dòng trên rồi bấm tạo.")}
-const nhanRa=(r,chot)=>{if(!r||r.nhan!=="de_xuat"&&r.nhan!=="canh_bao")return null;const x=r.nhan==="canh_bao",e=document.createElement("div"),b=document.createElement("b");e.className="ra "+(x?"xau":"tot");
- b.textContent=x?(chot?"Cảnh báo: kèo bạn đã chốt đang xấu đi, nên bỏ":"Cảnh báo: nên bỏ"):"Đề xuất: kèo đang tốt lên";
- e.append(b,r.ly_do+(r.gia_moi?". Giá mới "+Number(r.gia_moi).toLocaleString("vi-VN",{minimumFractionDigits:2}):"")+". Xem lúc "+new Date(r.luc).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Moscow"}));return e};
+const nhanRa=(r,chot)=>{if(!r||r.muc!=="sang"&&r.muc!=="toi")return null; // r lấy từ ra-lai.json; "sáng hơn" là xác suất tăng, chỉ dat_gia mới nói về giá
+ const S=(n,c=2)=>Number(n).toLocaleString("vi-VN",{minimumFractionDigits:c,maximumFractionDigits:c}),x=r.muc==="toi",e=document.createElement("div"),b=document.createElement("b");e.className="ra "+(x?"xau":"tot");
+ b.textContent=x?(chot?"Cảnh báo: kèo bạn đã chốt xấu đi, nên cân nhắc bỏ":"Cảnh báo, nên cân nhắc bỏ"):r.dat_gia===true?"Đề xuất: sáng hơn và đủ giá để đánh":"Sáng hơn lúc ra kèo";
+ const L=[r.ly_do];if(r.gia_fonbet)L.push("Giá Fonbet mới "+S(r.gia_fonbet));L.push("Xác suất mới "+S(r.xs_moi*100,1)+"%, giá tối thiểu mới "+S(r.toi_thieu_moi));if(r.doi_hinh)L.push("Đã có đội hình");
+ L.push("Rà lúc "+new Date(r.luc).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Moscow"}));e.append(b,L.filter(Boolean).join(". ")+".");return e};

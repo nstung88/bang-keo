@@ -46,7 +46,7 @@ function ve(){const t=$("tt");t.className=loi?"x":"";if(!d){t.textContent=loi||"
  $("gui").hidden=!M.length;if(M.length){$("gl").textContent="Gửi "+M.length+" lựa chọn qua GitHub";$("gl").href=linkGui(M.map(k=>({id:k.id,chon:N[k.id],ten:k.tran+", "+k.keo})))}
  const f=document.activeElement?.dataset?.f,m=$("m");m.replaceChildren();
  for(const[h,l]of[["Kèo gợi ý","chinh"],["Kèo tài xỉu dự bị","du_bi"]]){const g=L.filter(k=>k.loai===l);if(g.length)m.append(E("h2","",h),...g.map(the))}
- if(!L.length)m.append(E("h2","","Chưa có kèo mới"),E("p","","Kèo của ngày được đưa lên trong khoảng 8 đến 9 giờ sáng, giờ Moscow."));
+ if(!L.length)m.append(E("h2","","Chưa có kèo mới"),E("p","","Kèo của ngày được đưa lên khoảng 8:00 sáng, giờ Moscow."));
  if(f)m.querySelector('[data-f="'+f+'"]')?.focus({preventScroll:true})}
 async function tai(){if(document.hidden)return;
  try{const r=await fetch("keo.json?t="+Date.now(),{cache:"no-cache"});if(!r.ok)throw 0;d=await r.json();loi=""}catch{loi="Chưa tải được kèo, đang thử lại."}
