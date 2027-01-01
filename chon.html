@@ -34,7 +34,7 @@ function bam(k,v){if(khoa(k))return ve();N[k.id]=chon(k)===v?"":v;if(N[k.id]===d
 function the(k){const a=E("article"),s=E("div","s"),n=E("div","n"),v=chon(k),x=khoa(k);
  a.append(E("p","g",gio(k.gio)+" ngày "+ngay(k.gio)+" · "+k.giai),E("p","k",k.keo),E("p","t",k.tran));const ra=!khoa(k)&&nhanRa(k.ra,daGui(k)==="chot");if(ra)a.append(ra);
  for(const[t,u]of[[so(k.gia),"Giá"],[so(k.toi_thieu),"Giá tối thiểu"],[so(k.xs*100,1)+"%","Xác suất"]]){const q=E("div");q.append(E("b","",t),E("span","",u));s.append(q)}a.append(s);
- if(k.gia<k.toi_thieu)a.append(E("p","c","Giá thấp hơn mức tối thiểu, chưa đáng đánh tiền thật."));
+ if(k.gia<k.toi_thieu){const v=Math.round((1-k.gia*k.xs)*1000)/10;a.append(E("p","c",v>0?"Với giá này, tính trung bình về lâu dài mất khoảng "+so(v,1)+" đô trên mỗi 100 đô đặt. Chưa đáng đánh tiền thật.":"Giá thấp hơn mức tối thiểu, chưa đáng đánh tiền thật."))}
  for(const[t,u]of[["Lý do",k.ly_do],["Rủi ro",k.rui_ro],["Chuyên gia",k.chuyen_gia]])if(u)a.append(E("p","d",t+": "+u));
  const moi=k.id in N&&!x;
  for(const[w,t,c]of[["chot","Chốt","y"],["bo","Bỏ","b"]]){const b=E("button",c,v===w&&!moi?(w==="chot"?"Đã chốt":"Đã bỏ"):t);b.type="button";b.disabled=x;b.setAttribute("aria-pressed",v===w);b.setAttribute("aria-label",t+" "+k.keo+", "+k.tran);b.dataset.f=k.id+w;b.onclick=()=>bam(k,w);n.append(b)}
