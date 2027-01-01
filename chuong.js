@@ -40,5 +40,9 @@ function mo(){dl.showModal();const t=ve();XEM=[...new Set([...XEM,...[...t.danh,
 b.onclick=bn.onclick=mo;dl.onclick=e=>{if(e.target===dl)dl.close()};
 async function tai(){if(document.hidden)return;const j=async f=>{const r=await fetch(f+"?t="+Date.now(),{cache:"no-cache"});if(!r.ok)throw 0;return r.json()};
  const r=await Promise.allSettled([j("keo.json"),j("ngon.json")]);loi=r.some(x=>x.status==="rejected");if(r[0].value)K=r[0].value;if(r[1].value)N=r[1].value;if(K)T=await docIssue(K)||T;ve()}
-if(/github\.io$|^localhost$/.test(location.hostname)){tai();setInterval(tai,3e5);document.addEventListener("visibilitychange",tai)}else b.hidden=true;
+// Điện thoại có thể giữ bản trang cũ tới 10 phút: so bản đang giữ với bản trên máy chủ, khác thì tự tải lại (không làm khi đang gõ hoặc đang mở chuông)
+async function banMoi(){if(document.hidden||dl.open||document.activeElement?.tagName==="INPUT")return;try{if(Date.now()-(+sessionStorage.taiLai||0)<9e4)return;
+ for(const u of[location.pathname+location.search,"chuong.js","lua-chon.js"]){const[x,y]=await Promise.all(["force-cache","no-store"].map(c=>fetch(u,{cache:c}).then(r=>r.ok?r.text():Promise.reject())));
+  if(x!==y){await fetch(u,{cache:"reload"});sessionStorage.taiLai=Date.now();if(!dl.open)location.reload();return}}}catch{}}
+if(/github\.io$|^localhost$/.test(location.hostname)){banMoi();document.addEventListener("visibilitychange",banMoi);tai();setInterval(tai,3e5);document.addEventListener("visibilitychange",tai)}else b.hidden=true;
 }
