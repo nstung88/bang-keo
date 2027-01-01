@@ -74,8 +74,8 @@ async function lay(){if(!NGOAI||!d||dangLay||document.hidden)return;dangLay=true
 if(NGOAI)$("es").textContent="Đang nối ESPN…";else $("lk").hidden=false;
 setInterval(lay,1e4);document.addEventListener("visibilitychange",lay);
 const nhan=x=>{if(x&&x.tran&&(!d||new Date(x.luc)>=new Date(d.luc)))d=x};
-const ds=x=>JSON.stringify(x.tran.map(t=>[t.tran,t.gio,t.nguon,t.keo.map(k=>[k.keo,k.gia,k.tien])]));let tep="";
-const docTep=()=>{if(!document.hidden)fetch("bang.json?t="+(NGOAI?Date.now():0),{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(x=>{if(!x||!x.tran)return;const doi=song&&d&&x.luc>tep&&ds(x)!==ds(d);if(x.luc>tep)tep=x.luc;if(doi)d=x;else if(!song)nhan(x);if(d)loi="";if(!doi)ve();lay()}).catch(()=>{})};
+const ds=x=>JSON.stringify(x.tran.map(t=>[t.tran,t.gio,t.nguon,t.keo.map(k=>[k.keo,k.gia,k.tien])]));let tep=0;
+const docTep=()=>{if(!document.hidden)fetch("bang.json?t="+(NGOAI?Date.now():0),{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(x=>{if(!x||!x.tran)return;const L=+new Date(x.luc),doi=song&&d&&L>tep&&ds(x)!==ds(d);if(L>tep)tep=L;if(doi)d=x;else if(!song)nhan(x);if(d)loi="";if(!doi)ve();lay()}).catch(()=>{})};
 docTep();if(NGOAI){setInterval(()=>{if(!song)docTep()},2e4);setInterval(docTep,3e5);document.addEventListener("visibilitychange",docTep)}
 (async()=>{const cham=setTimeout(()=>{if(!d)loi="Chưa kết nối được dữ liệu, đang thử lại.";ve()},10000);
  const db=await window.claude?.use("db");if(!db){clearTimeout(cham);if(!d)loi="Chưa tải được dữ liệu. Hãy mở lại trang.";return ve()}
