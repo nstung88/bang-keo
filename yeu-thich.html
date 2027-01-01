@@ -24,13 +24,17 @@ h2 img{background:#fff;border-radius:4px;padding:2px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:8px 4px;border-top:1px solid var(--line);text-align:right;font-size:15px}th{color:var(--mut);font-weight:500;border:0;font-size:14px}th:nth-child(2),td:nth-child(2){text-align:left}td:first-child,th:first-child{text-align:left;width:28px;color:var(--mut)}td:last-child{font-weight:600}tr.yt{background:var(--ta);font-weight:600}
 td .d{font-size:15px}.sk{display:grid;grid-template-columns:54px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.sk>b{font-variant-numeric:tabular-nums}.sk small{display:block;color:var(--mut);font-size:14px}
 .tk{display:grid;grid-template-columns:60px 1fr 60px;padding:8px 0;border-top:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}.tk>:first-child{text-align:left}.tk>:last-child{text-align:right}
+.gt th:nth-child(n),.gt td:nth-child(n){text-align:right;width:auto}.gt th:first-child,.gt td:first-child{text-align:left;color:inherit}
 .dh{display:grid;grid-template-columns:1fr 1fr;gap:20px}.dh p{margin:0;padding:4px 0;font-size:15px}.dh i{font-style:normal;color:var(--mut);display:inline-block;width:26px}
-.dk{border-top:1px solid var(--line);padding:10px 0}.dk small,.dk b{display:block}.dk small{color:var(--mut);font-size:14px}.dk a{color:var(--lnk)}.tb{color:var(--mut);padding:12px 0;margin:0}footer a{color:var(--lnk)}footer{color:var(--mut);font-size:14px;padding:24px 0 40px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ff9d2e;outline-offset:2px}
+.dk{border-top:1px solid var(--line);padding:10px 0}.dk small,.dk b{display:block}.dk small{color:var(--mut);font-size:14px}.dk a{color:var(--lnk)}.tb{color:var(--mut);padding:12px 0;margin:0}
+.gy{margin:0 0 12px}.gy summary{display:flex;align-items:center;gap:8px;min-height:44px;border:1px solid var(--lnk);border-radius:8px;padding:6px 14px;color:var(--lnk);font-weight:600;font-size:15px;cursor:pointer;list-style:none}.gy summary::-webkit-details-marker{display:none}.gy summary span{flex:1}.gy summary::after{content:"Xem"}.gy[open] summary::after{content:"Đóng"}.gy[open] summary{border-radius:8px 8px 0 0}
+.gyb{background:var(--ta);border-radius:0 0 8px 8px;padding:12px 14px;font-size:15px}.gyb h4{font-size:15px;margin:14px 0 2px}.gyb p{margin:0 0 4px}.gyb ul{margin:0;padding-left:18px}.gyb li{margin:3px 0}.gyb a{color:var(--lnk)}.gyb .m{color:var(--mut);font-size:14px}.gyb .lon{font:700 24px/1.15 "Barlow Condensed",sans-serif}.gyb .cb{color:var(--live);font-weight:600}
+.gyb .so{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.gyb .so b{display:block;font-size:19px;font-variant-numeric:tabular-nums}.gyb .so span{color:var(--mut);font-size:14px}footer a{color:var(--lnk)}footer{color:var(--mut);font-size:14px;padding:24px 0 40px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ff9d2e;outline-offset:2px}
 </style></head><body>
 <header><div class="in"><a class="ve" href="./">Về bảng kèo</a><h1>Giải và đội yêu thích</h1><p id="cu" role="status">Đang tải…</p>
 <nav><a href="#ngay">Trận đấu</a><a href="#live">Đang đá</a><a href="#giai">Giải đấu</a><a href="#doi">Đội của tôi</a></nav></div></header>
 <main class="in"><div id="dau"></div><div id="m"></div></main>
-<footer class="in">Giờ Moscow. Khi có trận đang đá, tỷ số từ ESPN và FIFA được đọc lại 10 giây một lần. Giải nhỏ và các đội U lấy từ SportScore, nguồn này làm mới khoảng một phút một lần. Trang không phát video trận đấu.<br><a href="https://sportscore.com/" rel="dofollow">Powered by SportScore</a></footer>
+<footer class="in">Giờ Moscow. Khi có trận đang đá, tỷ số từ ESPN và FIFA được đọc lại 10 giây một lần. Giải nhỏ và các đội U lấy từ SportScore, nguồn này làm mới khoảng một phút một lần. Kèo gợi ý hiện từ một ngày trước giờ đá và được tính lại mỗi giờ. Trang không phát video trận đấu.<br><a href="https://sportscore.com/" rel="dofollow">Powered by SportScore</a></footer>
 <script>{
 const $=i=>document.getElementById(i),E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const lg=n=>`https://a.espncdn.com/i/leaguelogos/soccer/500/${n}.png`;
@@ -147,7 +151,32 @@ const ttChu=t=>t.tt==="xong"?t.pen?"Luân lưu":t.hp?"Hiệp phụ":"Hết giờ
 const coTS=t=>dang(t)||t.tt==="xong",diem=(t,x)=>coTS(t)?(x.s??"")+(x.pen!=null?" ("+x.pen+")":""):"";
 function hang(t,kem){const a=E("a","tr"+(dang(t)?" dang":""));a.href="#tran="+t.id;const g=E("div","g"),c=ttChu(t);
  if(dang(t))g.append(E("b","",c));else g.append(E("b","",t.ro?gio(t.gio):t.tt==="xong"?"":"Chưa rõ giờ"),c||(t.tt==="cho"&&t.id[0]==="u"&&Date.now()-new Date(t.gio)>72e5?"Chờ kết quả":""));
- a.append(g,doi(t.h),E("div","s",diem(t,t.h)),doi(t.a),E("div","s",diem(t,t.a)));if(kem)a.append(E("small","",kem));return a}
+ a.append(g,doi(t.h),E("div","s",diem(t,t.h)),doi(t.a),E("div","s",diem(t,t.a)));if(kem)a.append(E("small","",kem));return kemGY(a,t)}
+// Kèo gợi ý: goi-y.json do máy chủ tính mỗi giờ (goi_y.py), hiện từ 24 giờ trước giờ đá; trận đã đá thì giữ kèo cũ và tự chấm
+const MO=new Set(),taiGY=()=>tai("gy",async()=>{const r=await fetch("goi-y.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);return await r.json()},6e5);
+const pt=x=>Math.round(x*100)+"%",gia=x=>x.toFixed(2).replace(".",","),ngan=s=>khoa(s).slice(8)+"/"+khoa(s).slice(5,7)+" "+gio(s);
+const gyCua=t=>{const T=(taiGY().v||{}).tran||{};return T[t.id]||Object.values(T).find(k=>cuaToi(t)&&Math.abs(new Date(k.gio)-new Date(t.gio))<3e5&&[k.h,k.a].some(n=>tenDoi(n)===t.h.ten||tenDoi(n)===t.a.ten))};
+const tenCua=(k,t)=>{const c=k.cua;return c==="h"?t.h.ten+" thắng":c==="a"?t.a.ten+" thắng":k.keo};
+const cham=(k,t)=>{const c=k.cua,h=+t.h.s,a=+t.a.s;if(t.tt!=="xong"||!c||t.hp||t.pen||t.h.pen!=null||isNaN(h+a))return"";const d=c==="h"?h>a:c==="a"?a>h:c==="d"?h===a:h+a===+c.slice(1)?null:(h+a>+c.slice(1))===(c[0]==="t");return d===null?"hòa kèo":d?"đúng":"sai"};
+function goiY(t,mo){if(t.tt==="hoan"||!(giaiCua(t)||cuaToi(t)))return null;const k=gyCua(t),con=new Date(t.gio)-Date.now();if(con>864e5||!k&&(t.tt!=="cho"||con<0))return null;
+ const D=E("details","gy"),s=E("summary"),b=E("div","gyb"),kq=k?cham(k,t):"",p=(c,x)=>{const e=E("p",c,x);b.append(e);return e},ds=(h,L)=>{if(!L||!L.length)return;const u=E("ul");for(const x of L)u.append(E("li","",x));b.append(E("h4","",h),u)};
+ D.dataset.i=t.id;if(mo&&!MO.has("-"+t.id))MO.add(t.id);s.append(E("span","",k&&k.keo?(t.tt==="cho"?"Kèo gợi ý: ":"Kèo đã gợi ý: ")+tenCua(k,t)+(kq?", "+kq:""):"Kèo gợi ý"));D.append(s,b);
+ if(!k){p("",taiGY().loi?"Chưa đọc được kèo gợi ý ("+taiGY().loi+"). Trang đang tự thử lại.":"Kèo của trận này đang được chuẩn bị.");return D}
+ const n=k.tin||{},C=n.chuyen_gia||[];
+ if(k.keo){p("lon",tenCua(k,t));const g=E("div","so");for(const[x,y]of[["Xác suất",k.xs?pt(k.xs):"–"],["Giá tham khảo",k.gia?gia(k.gia):"–"],["Giá tối thiểu",k.toi_thieu?gia(k.toi_thieu):"–"]]){const o=E("div");o.append(E("span","",x),E("b","",y));g.append(o)}b.append(g);
+  if(k.toi_thieu)p("",k.gia>=k.toi_thieu?"Giá này đang đạt mức tối thiểu. Hãy so lại với giá ở nhà cái của bạn.":"Giá này chưa đủ lời. Chỉ nên cân nhắc nếu nhà cái của bạn trả từ "+gia(k.toi_thieu)+".");
+  if(k.tu==="so")p("","Đây là kèo trong danh sách hằng ngày"+(k.chon==="chot"?", bạn đã chốt.":k.chon==="bo"?", bạn đã bỏ.":", bạn chưa chọn."));
+  if(k.canh)p(k.muc==="toi"?"cb":"",(k.muc==="toi"?"Kèo xấu đi: ":"Kèo sáng hơn: ")+k.canh+".")}
+ else p("","Chưa có giá nhà cái cho trận này nên chưa đưa ra kèo.");
+ if(C.length){const th=C.filter(x=>x.theo).length,so=C.filter(x=>x.theo!=null).length,u=E("ul");b.append(E("h4","","Nhận định chuyên gia"));if(so&&k.keo)p("",th+" trên "+so+" chuyên gia cùng hướng với kèo này.");
+  const cu=x=>x==="h"?t.h.ten+" thắng":x==="a"?t.a.ten+" thắng":x==="d"?"Hòa":/^[tx][\d.]+$/.test(x||"")?(x[0]==="t"?"Tài ":"Xỉu ")+x.slice(1).replace(".",","):"";
+  for(const x of C){const l=E("li"),a=E("a","",x.ten);if(/^https:\/\//.test(x.url||"")){a.href=x.url;a.target="_blank";a.rel="noopener nofollow"}l.append(a,": "+(x.ts?"dự đoán tỷ số "+x.ts+(x.ghi?". "+x.ghi:""):x.ghi||"chọn "+cu(x.cua)));u.append(l)}b.append(u)}
+ else if(n.ghi_cg)ds("Nhận định chuyên gia",[n.ghi_cg]);else if(t.tt==="cho"){b.append(E("h4","","Nhận định chuyên gia"));p("m","Chưa có nhận định cho trận này.")}
+ ds("Vì sao",n.ly_do);ds("Cần lưu ý",n.rui_ro);
+ const P=k.phong||{};if(P.home||P.away){b.append(E("h4","","5 trận gần nhất"));for(const[d,x]of[[t.h,P.home],[t.a,P.away]])if(x)p("",d.ten+": "+[...x].join(" "));p("m","T là thắng, H là hòa, B là thua.")}
+ if(k.bang&&k.bang.length>1){const T=E("table"),h=E("tr");for(const x of["Cửa","Xác suất","Giá"])h.append(E("th","",x));T.append(h);for(const x of k.bang){const r=E("tr");r.append(E("td","",x.keo),E("td","",pt(x.xs)),E("td","",gia(x.gia)));T.append(r)}T.className="gt";b.append(E("h4","","Xác suất từng cửa"),T)}
+ p("m","Giá cập nhật "+ngan(k.luc)+(n.luc?", nhận định tra lúc "+ngan(n.luc):"")+". Xác suất tính từ giá nhà cái đã bỏ phần lời của họ, không phải kết quả chắc chắn."+(k.tu==="so"?"":" Kèo ở đây không tính vào vốn."));return D}
+const kemGY=(a,t,mo)=>{const g=goiY(t,mo);if(!g)return a;const f=document.createDocumentFragment();f.append(a,g);return f};
 const tieu=(x,l)=>{const h=E("h2");if(l)h.append(anh(l,28));h.append(x);return h},tb=x=>E("p","tb",x);
 const trangThai=(L,rong)=>L.some(x=>x.v)&&!L.some(x=>!x.v)?tb(rong):L.some(x=>x.loi)?tb("Chưa đọc được ESPN ("+L.find(x=>x.loi).loi+"). Trang đang tự thử lại."):tb("Đang tải…");
 function theoNgay(m,ds,kem){let k="";for(const t of ds){const n=khoa(t.gio);if(n!==k){k=n;m.append(E("h3","",nhanNgay(n).join(", ")))}m.append(hang(t,kem&&kem(t)))}}
@@ -178,7 +207,7 @@ function manGiai(d,m,ma){const g=GIAI.find(g=>g.ma===ma)||GIAI[0],o=E("div","han
  if(L.length)m.append(tieu("Đang đá"),...L.map(t=>hang(t)));if(T.length){m.append(tieu("Sắp đá"));theoNgay(m,T)}if(H.length){m.append(tieu("Hoãn hoặc hủy"));theoNgay(m,H)}if(X.length){m.append(tieu("Đã đá"));theoNgay(m,X)}}
 function to(t,lk){const a=E(lk?"a":"div","to");if(lk)a.href="#tran="+t.id;const q=E("div","ts"),b=x=>{const d=E("div");d.append(anh(x.logo,52),x.ten);return d};
  a.append(E("p","p",tenG(t)+" · "+nhanNgay(khoa(t.gio)).join(", ")+(t.ro?" · "+gio(t.gio):"")));q.append(b(t.h),E("b",dang(t)?"l":"",coTS(t)?t.h.s+" – "+t.a.s:t.ro?gio(t.gio):"–"),b(t.a));
- const p=t.h.pen!=null&&t.a.pen!=null?"Luân lưu "+t.h.pen+" – "+t.a.pen:"";a.append(q,E("p","giua",t.tt==="cho"?conLai(t):p||ttChu(t)));return a}
+ const p=t.h.pen!=null&&t.a.pen!=null?"Luân lưu "+t.h.pen+" – "+t.a.pen:"";a.append(q,E("p","giua",t.tt==="cho"?conLai(t):p||ttChu(t)));return kemGY(a,t,!lk)}
 function conLai(t){const p=Math.round((new Date(t.gio)-Date.now())/6e4);return p<0?"Đã tới giờ đá, chờ tỷ số":p<60?"Còn "+p+" phút":p<2880?"Còn "+Math.floor(p/60)+" giờ "+p%60+" phút":"Còn "+Math.floor(p/1440)+" ngày"}
 function veDuKien(m,K){if(!K.length)return;m.append(tieu("Dự kiến, chưa chốt ngày giờ"));for(const k of K){const c=E("div","dk"),l=E("a","","nguồn");c.append(E("small","",k.khi),E("b","",k.ten),E("span","",k.ghi+" "));if(/^https:/.test(k.nguon)){l.href=k.nguon;c.append("(",l,")")}m.append(c)}}
 function manU(m){const Q=taiSU(),F=taiFifaU(),K=(taiDuKien().v||[]).filter(k=>k.doi==="u"&&k.het>=khoa(Date.now())),la=t=>/^vnu/.test(t.h.id)||/^vnu/.test(t.a.id),ds=[...gop()].filter(la).sort(theoGio);
@@ -220,6 +249,7 @@ function ve(){const[a,b]=duong(),d=E("div"),m=E("div");({ngay:manNgay,giai:manGi
  document.querySelectorAll("nav a").forEach(x=>x.getAttribute("href")==="#"+a?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));
  // chỉ thay phần thật sự đổi, để không mất vị trí cuộn hay tiêu điểm
  for(const[i,n]of[["dau",d],["m",m]]){const c=$(i);if(c.dataset.k!==n.innerHTML){const o=c.querySelectorAll(".hang"),s=[...o].map(x=>x.scrollLeft);c.dataset.k=n.innerHTML;c.replaceChildren(...n.childNodes);c.querySelectorAll(".hang").forEach((h,j)=>{h.scrollLeft=s[j]||0;const n=h.querySelector("[aria-current]");if(n){const l=n.offsetLeft-h.offsetLeft;if(l<h.scrollLeft||l+n.offsetWidth>h.scrollLeft+h.clientWidth)h.scrollLeft=l-16}})}}
+ document.querySelectorAll("details.gy").forEach(x=>{const i=x.dataset.i;x.open=MO.has(i);x.ontoggle=()=>{if(x.open){MO.add(i);MO.delete("-"+i)}else{MO.delete(i);MO.add("-"+i)}}});
  const k=a+b;if(k!==manCu){if(manCu)scrollTo(0,0);manCu=k}
  const cf=gop(),n=[...KHO.values()].filter(t=>dang(t)&&(cf.has(t)||giaiCua(t)&&!cuaToi(t))).length,L=Math.max(lucTS,...[...TAI.values()].map(x=>x.luc));
  $("cu").className=loiTS?"x":"";$("cu").textContent=loiTS?"Chưa đọc được tỷ số mới, đang thử lại. Lỗi: "+loiTS:L?(n?n+" trận đang đá. ":"")+"Cập nhật lúc "+gio(L):"Đang tải…"}
