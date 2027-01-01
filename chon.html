@@ -17,6 +17,7 @@ h2{font:700 24px/1.1 "Barlow Condensed",sans-serif;margin:26px 0 6px}article{bor
 button[aria-pressed=true].y{background:var(--win);border-color:var(--win);color:#fff}button[aria-pressed=true].b{background:var(--mut);border-color:var(--mut);color:var(--bg)}button:disabled{opacity:.55}button:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
 footer{color:var(--mut);font-size:14px;padding:22px 0 40px}
 .ra{margin:8px 0;padding:10px 12px;border-radius:8px;font-size:15px}.ra b{display:block}.ra.tot{background:light-dark(#e3f5ea,#12351f);color:light-dark(#075c2e,#9be8b8)}.ra.xau{background:light-dark(#fdeaea,#471a1a);color:light-dark(#9c1414,#ffb9b4)}
+article.ngon{border:2px solid #ffd34d;border-radius:12px;padding:14px;margin-top:10px}
 .gt{margin-top:12px}.gt label{display:block;font-size:15px;margin-bottom:4px}.gt input{width:100%;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:600 18px Barlow,system-ui,sans-serif}.gt input:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}.gt .cg:empty{display:none}
 #gui{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}#gui a{display:block;text-align:center;padding:14px;border-radius:10px;background:var(--top);color:#fff;font-weight:600;font-size:18px;text-decoration:none}#gui p{margin:6px 0 0;font-size:14px;color:var(--mut)}.cg{color:var(--warn);font-size:14px;margin:8px 0 0}
 </style></head><body>
@@ -35,9 +36,9 @@ const daGui=k=>k.id in G?G[k.id]:k.so||"",khoa=k=>Date.now()>=+new Date(k.gio),c
 const giaGui=k=>k.id in G?GIA[k.id]??null:k.nhap?k.gia:null,chuGia=k=>P[k.id]??(giaGui(k)?so(giaGui(k)):"");
 const docGia=k=>{const s=chuGia(k).trim().replace(",",".");if(!s)return null;const v=/^\d{1,2}(\.\d{1,2})?$/.test(s)?+s:NaN;return v>1&&v<=50?v:NaN};
 const giaCho=k=>chon(k)==="chot"&&!Number.isNaN(docGia(k))&&docGia(k)!==giaGui(k),choGui=k=>!khoa(k)&&(k.id in N||giaCho(k));
-const loiGia=k=>{const g=docGia(k)||(k.nhap&&docGia(k)===null?null:k.gia);if(!g)return"";const v=Math.round((1-g*k.xs)*1000)/10;return g>=k.toi_thieu?"Giá này đạt mức tối thiểu.":v>0?"Với giá "+so(g)+", tính trung bình về lâu dài mất khoảng "+so(v,1)+" đô trên mỗi 100 đô đặt. Chưa đáng đánh tiền thật.":"Giá thấp hơn mức tối thiểu, chưa đáng đánh tiền thật."};
+const loiGia=k=>{const g=docGia(k)||(k.nhap&&docGia(k)===null?null:k.gia);if(!g)return"";const v=Math.round((1-g*k.xs)*1000)/10;return g>=k.toi_thieu?k.loai==="ngon"?"Nên đánh nếu Fonbet còn trả từ "+so(k.toi_thieu)+" trở lên.":"Giá này đạt mức tối thiểu.":v>0?"Với giá "+so(g)+", tính trung bình về lâu dài mất khoảng "+so(v,1)+" đô trên mỗi 100 đô đặt. Chưa đáng đánh tiền thật.":"Giá thấp hơn mức tối thiểu, chưa đáng đánh tiền thật."};
 function bam(k,v){if(khoa(k))return ve();N[k.id]=chon(k)===v?"":v;if(N[k.id]===daGui(k))delete N[k.id];if(chon(k)!=="chot")delete P[k.id];luu();ve()}
-function the(k){const a=E("article"),s=E("div","s"),n=E("div","n"),v=chon(k),x=khoa(k);
+function the(k){const a=E("article",k.loai==="ngon"?"ngon":""),s=E("div","s"),n=E("div","n"),v=chon(k),x=khoa(k);
  a.append(E("p","g",gio(k.gio)+" ngày "+ngay(k.gio)+" · "+k.giai),E("p","k",k.keo),E("p","t",k.tran));const ra=!khoa(k)&&nhanRa(k.ra,daGui(k)==="chot");if(ra)a.append(ra);
  for(const[t,u]of[[so(k.gia),"Giá"],[so(k.toi_thieu),"Giá tối thiểu"],[so(k.xs*100,1)+"%","Xác suất"]]){const q=E("div");q.append(E("b","",t),E("span","",u));s.append(q)}a.append(s);
  const canh=E("p","c",loiGia(k));a.append(canh);
@@ -55,7 +56,7 @@ function ve(){const t=$("tt");t.className=loi?"x":"";if(!d){t.textContent=loi||"
  $("tg").textContent=L.length?"Đã chốt "+y.length+" kèo, "+y.reduce((s,k)=>s+k.tien,0).toLocaleString("vi-VN")+" đô"+(c.length?". Còn "+c.length+" kèo chưa chọn":""):"";
  nutGui();if(document.activeElement?.tagName==="INPUT")return; // đang gõ giá thì không vẽ lại danh sách
  const f=document.activeElement?.dataset?.f,m=$("m");m.replaceChildren();
- for(const[h,l]of[["Kèo gợi ý","chinh"],["Kèo tài xỉu dự bị","du_bi"]]){const g=L.filter(k=>k.loai===l);if(g.length)m.append(E("h2","",h),...g.map(the))}
+ for(const[h,l]of[["Kèo nên đánh","ngon"],["Kèo gợi ý","chinh"],["Kèo tài xỉu dự bị","du_bi"]]){const g=L.filter(k=>k.loai===l);if(g.length)m.append(E("h2","",h),...(l==="ngon"?[E("p","g","Chuông báo nên đánh, cộng thêm ngoài 5 kèo mỗi ngày. Giá có thể đã đổi, so lại với Fonbet trước khi chốt.")]:[]),...g.map(the))}
  if(!L.length)m.append(E("h2","","Chưa có kèo mới"),E("p","","Kèo của ngày được đưa lên khoảng 8:00 sáng, giờ Moscow."));
  if(f)m.querySelector('[data-f="'+f+'"]')?.focus({preventScroll:true})}
 async function tai(){if(document.hidden)return;
