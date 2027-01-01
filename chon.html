@@ -36,7 +36,7 @@ const daGui=k=>k.id in G?G[k.id]:k.so||"",khoa=k=>Date.now()>=+new Date(k.gio),c
 const giaGui=k=>k.id in G?GIA[k.id]??null:k.nhap?k.gia:null,chuGia=k=>P[k.id]??(giaGui(k)?so(giaGui(k)):"");
 const docGia=k=>{const s=chuGia(k).trim().replace(",",".");if(!s)return null;const v=/^\d{1,2}(\.\d{1,2})?$/.test(s)?+s:NaN;return v>1&&v<=50?v:NaN};
 const giaCho=k=>chon(k)==="chot"&&!Number.isNaN(docGia(k))&&docGia(k)!==giaGui(k),choGui=k=>!khoa(k)&&(k.id in N||giaCho(k));
-const loiGia=k=>{const g=docGia(k)||(k.nhap&&docGia(k)===null?null:k.gia);if(!g)return"";const v=Math.round((1-g*k.xs)*1000)/10;return g>=k.toi_thieu?k.loai==="ngon"?"Nên đánh nếu Fonbet còn trả từ "+so(k.toi_thieu)+" trở lên.":"Giá này đạt mức tối thiểu.":v>0?"Với giá "+so(g)+", tính trung bình về lâu dài mất khoảng "+so(v,1)+" đô trên mỗi 100 đô đặt. Chưa đáng đánh tiền thật.":"Giá thấp hơn mức tối thiểu, chưa đáng đánh tiền thật."};
+const loiGia=k=>{const g=docGia(k)||(k.nhap&&docGia(k)===null?null:k.gia);if(!g)return"";const v=Math.round((1-g*k.xs)*1000)/10;return g>=k.toi_thieu?k.loai==="ngon"?"Đủ giá nếu Fonbet còn trả từ "+so(k.toi_thieu)+" trở lên. Bạn quyết định có đánh hay không.":"Giá này đạt mức tối thiểu.":v>0?"Với giá "+so(g)+", tính trung bình về lâu dài mất khoảng "+so(v,1)+" đô trên mỗi 100 đô đặt. Chưa đáng đánh tiền thật.":"Giá thấp hơn mức tối thiểu, chưa đáng đánh tiền thật."};
 function bam(k,v){if(khoa(k))return ve();N[k.id]=chon(k)===v?"":v;if(N[k.id]===daGui(k))delete N[k.id];if(chon(k)!=="chot")delete P[k.id];luu();ve()}
 function the(k){const a=E("article",k.loai==="ngon"?"ngon":""),s=E("div","s"),n=E("div","n"),v=chon(k),x=khoa(k);
  a.append(E("p","g",gio(k.gio)+" ngày "+ngay(k.gio)+" · "+k.giai),E("p","k",k.keo),E("p","t",k.tran));const ra=!khoa(k)&&nhanRa(k.ra,daGui(k)==="chot");if(ra)a.append(ra);
@@ -56,7 +56,7 @@ function ve(){const t=$("tt");t.className=loi?"x":"";if(!d){t.textContent=loi||"
  $("tg").textContent=L.length?"Đã chốt "+y.length+" kèo, "+y.reduce((s,k)=>s+k.tien,0).toLocaleString("vi-VN")+" đô"+(c.length?". Còn "+c.length+" kèo chưa chọn":""):"";
  nutGui();if(document.activeElement?.tagName==="INPUT")return; // đang gõ giá thì không vẽ lại danh sách
  const f=document.activeElement?.dataset?.f,m=$("m");m.replaceChildren();
- for(const[h,l]of[["Kèo nên đánh","ngon"],["Kèo gợi ý","chinh"],["Kèo tài xỉu dự bị","du_bi"]]){const g=L.filter(k=>k.loai===l);if(g.length)m.append(E("h2","",h),...(l==="ngon"?[E("p","g","Chuông báo nên đánh, cộng thêm ngoài 5 kèo mỗi ngày. Giá có thể đã đổi, so lại với Fonbet trước khi chốt.")]:[]),...g.map(the))}
+ for(const[h,l]of[["Kèo gợi ý","chinh"],["Kèo tài xỉu dự bị","du_bi"]]){const g=L.filter(k=>k.loai===l||l==="chinh"&&k.loai==="ngon").sort((a,b)=>(b.loai==="ngon")-(a.loai==="ngon"));if(g.length)m.append(E("h2","",h),...g.map(the))}
  if(!L.length)m.append(E("h2","","Chưa có kèo mới"),E("p","","Kèo của ngày được đưa lên khoảng 8:00 sáng, giờ Moscow."));
  if(f)m.querySelector('[data-f="'+f+'"]')?.focus({preventScroll:true})}
 async function tai(){if(document.hidden)return;
