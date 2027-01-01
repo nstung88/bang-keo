@@ -25,12 +25,12 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
 td .d{font-size:15px}.sk{display:grid;grid-template-columns:54px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.sk>b{font-variant-numeric:tabular-nums}.sk small{display:block;color:var(--mut);font-size:14px}
 .tk{display:grid;grid-template-columns:60px 1fr 60px;padding:8px 0;border-top:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}.tk>:first-child{text-align:left}.tk>:last-child{text-align:right}
 .dh{display:grid;grid-template-columns:1fr 1fr;gap:20px}.dh p{margin:0;padding:4px 0;font-size:15px}.dh i{font-style:normal;color:var(--mut);display:inline-block;width:26px}
-.tb{color:var(--mut);padding:12px 0;margin:0}footer{color:var(--mut);font-size:14px;padding:24px 0 40px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ff9d2e;outline-offset:2px}
+.dk{border-top:1px solid var(--line);padding:10px 0}.dk small,.dk b{display:block}.dk small{color:var(--mut);font-size:14px}.dk a{color:var(--lnk)}.tb{color:var(--mut);padding:12px 0;margin:0}footer{color:var(--mut);font-size:14px;padding:24px 0 40px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ff9d2e;outline-offset:2px}
 </style></head><body>
 <header><div class="in"><a class="ve" href="./">Về bảng kèo</a><h1>Giải và đội yêu thích</h1><p id="cu" role="status">Đang tải…</p>
 <nav><a href="#ngay">Trận đấu</a><a href="#giai">Giải đấu</a><a href="#doi">Đội của tôi</a></nav></div></header>
 <main class="in"><div id="dau"></div><div id="m"></div></main>
-<footer class="in">Giờ Moscow. Trang tự đọc tỷ số từ ESPN, 10 giây một lần khi có trận đang đá. Tỷ số có thể chậm vài phút so với trên sân. Trang không phát video trận đấu.</footer>
+<footer class="in">Giờ Moscow. Trang tự đọc tỷ số từ ESPN và FIFA, 10 giây một lần khi có trận đang đá. Tỷ số có thể chậm vài phút so với trên sân. Trang không phát video trận đấu.</footer>
 <script>{
 const $=i=>document.getElementById(i),E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const lg=n=>`https://a.espncdn.com/i/leaguelogos/soccer/500/${n}.png`;
@@ -49,10 +49,10 @@ const GIAI=[
  {ma:"euro",ten:"Euro",id:[781,3947],slug:["uefa.euro","uefa.euroq"],bxh:"uefa.euroq",logo:74,
   thang:n=>n<"2027-03"?"2027-03":n,ghi:"Kỳ tới là Euro 2028. Lịch và bảng xếp hạng bên dưới là của vòng loại, bắt đầu cuối tháng 3/2027."}];
 const DOI=[
- {ma:"mu",ten:"Manchester United",id:"360",logo:360,bxh:"eng.1",tenBxh:"Ngoại hạng Anh",cup:[]},
- {ma:"vn",ten:"Đội tuyển Việt Nam",id:"7349",logo:0,bxh:"afc.asian.cup",tenBxh:"Bảng đấu Asian Cup",cup:["afc.asian.cup","aff.championship","fifa.friendly","afc.cupq","fifa.worldq.afc"]}];
+ {ma:"mu",ten:"Manchester United",id:"360",fifa:"33161",bxh:"eng.1",tenBxh:"Ngoại hạng Anh",cup:[]},
+ {ma:"vn",ten:"Đội tuyển Việt Nam",id:"7349",fifa:"43841",bxh:"afc.asian.cup",tenBxh:"Bảng đấu Asian Cup",cup:["afc.asian.cup","aff.championship","fifa.friendly","afc.cupq","fifa.worldq.afc"]}];
 const YT=new Set(DOI.map(d=>d.id));
-const TENGIAI={20219:"Asian Cup",5672:"ASEAN Cup",3922:"Giao hữu quốc tế",5662:"Vòng loại Asian Cup",3947:"Vòng loại Euro","eng.league_cup":"Cúp Liên đoàn Anh","club.friendly":"Giao hữu CLB","afc.asian.cup":"Asian Cup","aff.championship":"ASEAN Cup","fifa.friendly":"Giao hữu quốc tế","afc.cupq":"Vòng loại Asian Cup"};
+const TENGIAI={"Friendlies":"Giao hữu","Club Friendlies":"Giao hữu CLB","Continental Qualifier":"Vòng loại Asian Cup","ASEAN Championship":"ASEAN Cup","Premier League":"Ngoại hạng Anh","League Cup":"Cúp Liên đoàn Anh","FA Cup":"Cúp FA","UEFA Champions League":"Champions League",20219:"Asian Cup",5672:"ASEAN Cup",3922:"Giao hữu quốc tế",5662:"Vòng loại Asian Cup",3947:"Vòng loại Euro","eng.league_cup":"Cúp Liên đoàn Anh","club.friendly":"Giao hữu CLB","afc.asian.cup":"Asian Cup","aff.championship":"ASEAN Cup","fifa.friendly":"Giao hữu quốc tế","afc.cupq":"Vòng loại Asian Cup"};
 const NUOC={"TBD":"Chưa xác định","USA":"Mỹ","N Ireland":"Bắc Ireland","Kyrgyz Rep.":"Kyrgyzstan","Taipei":"Đài Loan","Vietnam":"Việt Nam","South Korea":"Hàn Quốc","North Korea":"Triều Tiên","United Arab Emirates":"UAE","Japan":"Nhật Bản","China":"Trung Quốc","Thailand":"Thái Lan","Kyrgyz Republic":"Kyrgyzstan","Saudi Arabia":"Ả Rập Xê Út","Australia":"Úc","Germany":"Đức","France":"Pháp","England":"Anh","Spain":"Tây Ban Nha","Portugal":"Bồ Đào Nha","Italy":"Ý","Netherlands":"Hà Lan","Belgium":"Bỉ","Russia":"Nga","Greece":"Hy Lạp","Türkiye":"Thổ Nhĩ Kỳ","Poland":"Ba Lan","Sweden":"Thụy Điển","Norway":"Na Uy","Denmark":"Đan Mạch","Finland":"Phần Lan","Switzerland":"Thụy Sĩ","Austria":"Áo","Northern Ireland":"Bắc Ireland","Republic of Ireland":"CH Ireland","United States":"Mỹ","Ivory Coast":"Bờ Biển Ngà","South Africa":"Nam Phi","Morocco":"Ma Rốc","Egypt":"Ai Cập","Laos":"Lào","Cambodia":"Campuchia","Chinese Taipei":"Đài Loan","India":"Ấn Độ","Czechia":"CH Séc","Congo DR":"CHDC Congo"};
 const tenDoi=s=>NUOC[s]||s;
 const TZ={timeZone:"Europe/Moscow"},gio=s=>new Date(s).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit",...TZ}),khoa=s=>new Date(s).toLocaleDateString("en-CA",TZ);
@@ -71,6 +71,14 @@ function doc(e){const c=e.competitions&&e.competitions[0];if(!c)return null;cons
  const v={id,gio:e.date,ro:(c.timeValid??e.timeValid)!==false,lid:+((e.uid||"").match(/~l:(\d+)/)||[])[1]||+l.id||cu.lid,slug:l.slug||cu.slug,tenG:(c.altGameNote||"").split(",")[0]||cu.tenG||l.name||"",h:q.home,a:q.away,phut:st.displayClock||"",
   tt:/POSTPON|CANCEL|ABANDON|SUSPEND/.test(t.name)?"hoan":t.completed?"xong":t.state==="in"?/HALFTIME/.test(t.name)?"nghi":"dang":t.state==="post"?"xong":"cho",pen:/SHOOTOUT|PEN/.test(t.name)&&!/SUSPEND/.test(t.name),hp:/AET/.test(t.name)};
  KHO.set(id,v);return id}
+// Nguồn thứ hai: FIFA, cho những trận ESPN không có (giao hữu, FIFA ASEAN Cup...)
+const FI="https://api.fifa.com/api/v3/",mo=x=>x&&x[0]&&x[0].Description||"";
+async function fifa(u){const c=new AbortController(),h=setTimeout(()=>c.abort(),12000);try{const r=await fetch(FI+u,{signal:c.signal,cache:"no-store"});if(!r.ok)throw Error("FIFA HTTP "+r.status);return await r.json()}finally{clearTimeout(h)}}
+function docF(m){if(!m||!m.IdMatch)return null;const H=m.Home||m.HomeTeam,A=m.Away||m.AwayTeam;if(!H||!A)return null;
+ const d=(x,s,p)=>({id:(DOI.find(d=>d.fifa===x.IdTeam)||{id:"f"+x.IdTeam}).id,ten:tenDoi(mo(x.TeamName)||x.ShortClubName||""),logo:(x.PictureUrl||"").replace("{format}","sq").replace("{size}","2"),s:s??x.Score??x.Goals?.length??"",pen:p??null});
+ const S=m.MatchStatus,P=m.Period,id="f"+m.IdMatch,ps=m.HomeTeamPenaltyScore!=null&&m.AwayTeamPenaltyScore!=null&&(m.HomeTeamPenaltyScore||m.AwayTeamPenaltyScore);
+ KHO.set(id,{id,gio:m.Date,ro:m.TimeDefined!==false,slug:mo(m.CompetitionName).replace("™",""),tenG:mo(m.CompetitionName).replace("™",""),h:d(H,m.HomeTeamScore,ps?m.HomeTeamPenaltyScore:null),a:d(A,m.AwayTeamScore,ps?m.AwayTeamPenaltyScore:null),phut:m.MatchTime||"",
+  tt:S===0||S===9?"xong":[4,7,8].includes(S)?"hoan":S===3||S!==1&&P>=3&&P!==10?P===4?"nghi":"dang":"cho",pen:!!ps||P===11,hp:false});return id}
 const docL=j=>(j.events||[]).map(doc).filter(Boolean);
 const dang=t=>t.tt==="dang"||t.tt==="nghi",giaiCua=t=>GIAI.find(g=>g.id.includes(t.lid)),tenG=t=>TENGIAI[t.lid]||TENGIAI[t.slug]||(giaiCua(t)||{}).ten||t.tenG;
 const cuaToi=t=>YT.has(t.h.id)||YT.has(t.a.id),theoGio=(a,b)=>new Date(a.gio)-new Date(b.gio)||a.h.ten.localeCompare(b.h.ten);
@@ -85,16 +93,31 @@ const taiBxh=s=>tai("b"+s,async()=>((await api("v2/sports/soccer/"+s+"/standings
 const taiDoi=d=>tai("d"+d.ma,async()=>{const y=+khoa(Date.now()).slice(0,4),m=+khoa(Date.now()).slice(5,7),P=[S+"all/teams/"+d.id+"/schedule",S+"all/teams/"+d.id+"/schedule?fixture=true"];
  for(const s of d.cup)for(const n of m>10?[y,y+1]:[y])P.push(S+s+"/scoreboard?limit=600&dates="+n);
  const r=(await Promise.all(P.map(api))).flatMap(docL);return[...new Set(r)].filter(i=>{const t=KHO.get(i);return t.h.id===d.id||t.a.id===d.id})});
-const taiTran=id=>tai("x"+id,async()=>{const j=await api(S+"all/summary?event="+id),h=j.header;doc({...h,date:h.competitions[0].date,competitions:h.competitions});return j},dang(KHO.get(id)||{tt:"dang"})?14000:3e5);
+const taiFifa=d=>tai("f"+d.ma,async()=>{const n=x=>new Date(Date.now()+x*864e5).toISOString().slice(0,10)+"T00:00:00Z";return((await fifa("calendar/matches?language=en&count=300&idTeam="+d.fifa+"&from="+n(-400)+"&to="+n(400))||{}).Results||[]).map(docF).filter(Boolean)});
+// trận FIFA chỉ hiện khi ESPN không có trận nào của cùng đội trong vòng 15 giờ
+const chiFifa=()=>{const E=[...KHO.values()].filter(t=>t.id[0]!=="f"&&cuaToi(t)&&t.tt!=="hoan");return[...KHO.values()].filter(t=>t.id[0]==="f"&&!E.some(e=>Math.abs(new Date(e.gio)-new Date(t.gio))<54e6&&DOI.some(d=>(e.h.id===d.id||e.a.id===d.id)&&(t.h.id===d.id||t.a.id===d.id))))};
+const taiDuKien=()=>tai("dk",async()=>{const r=await fetch("du-kien.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);return(await r.json()).ds},36e5);
+// đổi dữ liệu một trận của FIFA sang dạng màn hình chi tiết đang dùng
+function chiTietF(m){const N={},B={};for(const T of[m.HomeTeam,m.AwayTeam])for(const p of T.Players||[]){N[p.IdPlayer]=mo(p.PlayerName);B[p.IdPlayer]=T.IdTeam}
+ const K=[],cu=T=>docId(T.IdTeam),so=s=>{const[a,b]=String(s||"").split("+").map(x=>parseInt(x)||0);return a+(b||0)/100};
+ const them=(T,type,phut,ten,goal)=>K.push({type:{type},clock:{displayValue:phut},team:{id:cu(T)},scoringPlay:!!goal,participants:ten.filter(Boolean).map(n=>({athlete:{displayName:n}}))});
+ for(const T of[m.HomeTeam,m.AwayTeam]){for(const g of T.Goals||[])them(T,B[g.IdPlayer]&&B[g.IdPlayer]!==T.IdTeam?"own-goal":g.Type===1?"penalty---scored":"goal",g.Minute,[N[g.IdPlayer],N[g.IdAssistPlayer]],true);
+  for(const b of T.Bookings||[])them(T,b.Card===1?"yellow-card":b.Card===3?"second-yellow":"red-card",b.Minute,[N[b.IdPlayer]]);
+  for(const s of T.Substitutions||[])them(T,"substitution",s.Minute,[mo(s.PlayerOnName),mo(s.PlayerOffName)])}
+ K.sort((a,b)=>so(a.clock.displayValue)-so(b.clock.displayValue));
+ return{keyEvents:K,gameInfo:{venue:{fullName:mo((m.Stadium||{}).Name)}},rosters:[["home",m.HomeTeam],["away",m.AwayTeam]].map(([homeAway,T])=>({homeAway,team:{id:cu(T)},formation:T.Tactics,roster:(T.Players||[]).map(p=>({starter:p.Status===1,jersey:p.ShirtNumber,athlete:{displayName:mo(p.PlayerName)}}))}))}}
+const docId=i=>(DOI.find(d=>d.fifa===i)||{id:"f"+i}).id,motF=id=>fifa("live/football/"+id.slice(1)+"?language=en&t="+Math.floor(Date.now()/1e4));
+const taiTran=id=>tai("x"+id,async()=>{if(id[0]==="f"){const m=await motF(id);if(!docF(m))throw Error("FIFA chưa có chi tiết trận này");return chiTietF(m)}
+ const j=await api(S+"all/summary?event="+id),h=j.header;doc({...h,date:h.competitions[0].date,competitions:h.competitions});return j},dang(KHO.get(id)||{tt:"dang"})?14000:3e5);
 
 // Tỷ số: chỉ hỏi lại những trận đang đá hoặc vừa tới giờ
 let dangHoi=false,lucTS=0,loiTS="";
 async function hoi(){if(dangHoi||document.hidden)return;
- const can=[...KHO.values()].filter(t=>dang(t)||t.tt==="cho"&&t.ro&&Date.now()>new Date(t.gio)-12e4&&Date.now()-new Date(t.gio)<108e5);
+ const cf=new Set(chiFifa());const can=[...KHO.values()].filter(t=>t.id[0]!=="f"||cf.has(t)).filter(t=>dang(t)||t.tt==="cho"&&t.ro&&Date.now()>new Date(t.gio)-12e4&&Date.now()-new Date(t.gio)<108e5);
  if(!can.length){loiTS="";return}dangHoi=true;
  try{const moi=new Set(),n=new Map();for(const t of can){const g=giaiCua(t),i=g&&g.id.indexOf(t.lid);if(g&&g.slug.length<3){const k=g.slug[i]+"/scoreboard?limit=200&dates="+new Date(t.gio).toLocaleDateString("en-CA",{timeZone:"America/New_York"}).replace(/-/g,"");n.set(k,1)}}
   await Promise.all([...n.keys()].map(async k=>{for(const i of docL(await api(S+k)))moi.add(i)}));
-  await Promise.all(can.filter(t=>!moi.has(t.id)).map(async t=>doc(await api(S+"all/scoreboard/"+t.id))));lucTS=Date.now();loiTS=""}
+  await Promise.all(can.filter(t=>!moi.has(t.id)).map(async t=>t.id[0]==="f"?docF(await motF(t.id)):doc(await api(S+"all/scoreboard/"+t.id))));lucTS=Date.now();loiTS=""}
  catch(e){loiTS=e.message||String(e)}dangHoi=false;ve()}
 
 const anh=(u,n=22)=>{const i=E("img");i.width=i.height=n;i.alt="";i.style.objectFit="contain";i.loading="lazy";i.onerror=()=>{i.onerror=()=>i.style.visibility="hidden";i.src=u};if(u)i.src=u.replace("https://a.espncdn.com/i/","https://a.espncdn.com/combiner/i?w=80&h=80&img=/i/");else i.style.visibility="hidden";return i};
@@ -119,7 +142,7 @@ function manNgay(d,m){const nay=khoa(Date.now()),k=ngayChon||nay,o=E("div","hang
  const A=[-2,-1,0,1,2,3,4,5,6,7].map(n=>cong(nay,n));if(!A.includes(k))A.push(k);
  for(const n of A.sort()){const[x,y]=nhanNgay(n),b=nut(x+" "+y,()=>{ngayChon=n===nay?"":n;ve()});if(n===k)b.setAttribute("aria-current","date");o.append(b)}
  const c=E("div","chon"),l=E("label","","Chọn ngày khác"),i=E("input");i.type="date";i.value=k;i.id="ng";l.htmlFor="ng";i.onchange=()=>{if(i.value){ngayChon=i.value===nay?"":i.value;ve()}};c.append(l,i);d.append(o,c);
- const L=[taiNgay(cong(k,-1)),taiNgay(k)],ds=[...new Set(L.flatMap(x=>x.v||[]))].map(i=>KHO.get(i)).filter(t=>(khoa(t.gio)===k||k===nay&&dang(t))&&(giaiCua(t)||cuaToi(t))).sort(theoGio);
+ const L=[taiNgay(cong(k,-1)),taiNgay(k)],F=(DOI.forEach(taiFifa),L.every(x=>x.v||x.loi)?chiFifa():[]),ds=[...new Set(L.flatMap(x=>x.v||[]))].map(i=>KHO.get(i)).concat(F).filter(t=>(khoa(t.gio)===k||k===nay&&dang(t))&&(giaiCua(t)||cuaToi(t))).sort(theoGio);
  const nhom=(x,g,l,kem)=>{if(g.length)m.append(tieu(x,l),...g.map(t=>hang(t,kem&&tenG(t))))};
  const toi=ds.filter(cuaToi),con=ds.filter(t=>!cuaToi(t));nhom("Đội của bạn",toi,"",true);nhom("Đang đá",con.filter(dang),"",true);
  for(const g of GIAI)nhom(g.ten,con.filter(t=>!dang(t)&&giaiCua(t)===g),lg(g.logo));
@@ -137,18 +160,20 @@ function to(t,lk){const a=E(lk?"a":"div","to");if(lk)a.href="#tran="+t.id;const 
  const p=t.h.pen!=null&&t.a.pen!=null?". Luân lưu "+t.h.pen+" – "+t.a.pen:"";a.append(q,E("p","giua",t.tt==="cho"?conLai(t):ttChu(t)+p));return a}
 function conLai(t){const p=Math.round((new Date(t.gio)-Date.now())/6e4);return p<0?"Đã tới giờ đá, chờ tỷ số":p<60?"Còn "+p+" phút":p<2880?"Còn "+Math.floor(p/60)+" giờ "+p%60+" phút":"Còn "+Math.floor(p/1440)+" ngày"}
 function manDoi(d,m,ma){const o=E("div","hang"),x=DOI.find(x=>x.ma===ma)||DOI[0];for(const y of DOI){const a=E("a","",y.ten);a.href="#doi="+y.ma;if(y===x)a.setAttribute("aria-current","page");o.append(a)}d.append(o);
- const r=taiDoi(x),ds=(r.v||[]).map(i=>KHO.get(i)).sort(theoGio);if(!ds.length)return m.append(trangThai([r],"ESPN chưa có lịch của đội này."));
- const S=ds.filter(t=>dang(t)||t.tt==="cho"&&Date.now()-new Date(t.gio)<108e5),X=ds.filter(t=>t.tt==="xong").reverse(),H=ds.filter(t=>t.tt==="hoan"&&Date.now()-new Date(t.gio)<6048e5);
+ const r=taiDoi(x),f=taiFifa(x),dk=taiDuKien(),K=(dk.v||[]).filter(k=>k.doi===x.ma&&k.het>=khoa(Date.now())),ds=(r.v||[]).map(i=>KHO.get(i)).concat(r.v||r.loi?chiFifa().filter(t=>t.h.id===x.id||t.a.id===x.id):[]).sort(theoGio);if(!ds.length)return m.append(trangThai([r],"ESPN chưa có lịch của đội này."));
+ const S=ds.filter(t=>dang(t)||t.tt==="cho"&&Date.now()-new Date(t.gio)<108e5),X=ds.filter(t=>t.tt==="xong").reverse(),H=ds.filter(t=>t.tt==="hoan"&&Date.now()-new Date(t.gio)<6048e5&&!K.some(k=>k.thay===t.lid));
  if(S.length)m.append(to(S[0],true));else m.append(tb("Chưa có lịch trận sắp tới."));if(S.length>1){m.append(tieu("Lịch sắp tới"));theoNgay(m,S.slice(1),tenG)}
  if(H.length){m.append(tieu("Bị hoãn, chờ lịch mới"),tb("Ngày giờ bên dưới là lịch cũ. Trận tự chuyển lên lịch sắp tới khi ESPN có lịch mới."));theoNgay(m,H,tenG)}
- m.append(tieu(x.tenBxh));bang(m,taiBxh(x.bxh),x.id);if(X.length){m.append(tieu("Kết quả gần đây"));theoNgay(m,X.slice(0,15),tenG)}}
+ if(K.length){m.append(tieu("Dự kiến, chưa chốt ngày giờ"));for(const k of K){const c=E("div","dk"),l=E("a","","nguồn");c.append(E("small","",k.khi),E("b","",k.ten),E("span","",k.ghi+" "));if(/^https:/.test(k.nguon)){l.href=k.nguon;c.append("(",l,")")}m.append(c)}}
+ if(f.loi||r.loi)m.append(tb("Chưa đọc được "+(r.loi?"ESPN":"FIFA")+", danh sách có thể thiếu trận. Trang đang tự thử lại."));
+ m.append(tieu(x.tenBxh));bang(m,taiBxh(x.bxh),x.id);if(X.length){m.append(tieu("Kết quả gần đây"));theoNgay(m,X.slice(0,40),tenG)}}
 const SK=[[/own-goal/,"Phản lưới"],[/penalty---scored/,"Phạt đền vào"],[/penalty/,"Hỏng phạt đền"],[/yellow-red|second-yellow/,"Thẻ vàng thứ hai"],[/red-card/,"Thẻ đỏ"],[/yellow-card/,"Thẻ vàng"],[/substitution/,"Thay người"],[/goal/,"Bàn thắng"]];
 const TK=[["possessionPct","Kiểm soát bóng","%"],["totalShots","Sút"],["shotsOnTarget","Sút trúng đích"],["wonCorners","Phạt góc"],["foulsCommitted","Phạm lỗi"],["offsides","Việt vị"],["yellowCards","Thẻ vàng"],["redCards","Thẻ đỏ"],["saves","Cứu thua"]];
-function manTran(d,m,id){if(!/^\d+$/.test(id))return m.append(tb("Không tìm thấy trận này."));const x=taiTran(id),t=KHO.get(id);
+function manTran(d,m,id){if(!/^(\d+|f\w+)$/.test(id))return m.append(tb("Không tìm thấy trận này."));const x=taiTran(id),t=KHO.get(id);
  const b=nut("Quay lại",()=>{if(coLui)history.back();else location.hash="ngay"},"nut");b.style.marginTop="14px";d.append(b);if(t)m.append(to(t));if(!x.v)return m.append(trangThai([x],""));const j=x.v;if(!t)return;
- const v=j.gameInfo&&j.gameInfo.venue;if(v&&v.fullName)m.append(E("p","giua","Sân "+v.fullName));
+ const v=j.gameInfo&&j.gameInfo.venue;if(v&&v.fullName)m.append(E("p","giua",(/^sân /i.test(v.fullName)?"":"Sân ")+v.fullName));
  const cua=i=>i===t.h.id?t.h.ten:i===t.a.id?t.a.ten:"",L=(j.keyEvents||[]).filter(k=>!k.shootout).map(k=>({k,n:(SK.find(s=>s[0].test(k.type.type)&&(s[1]!=="Bàn thắng"||k.scoringPlay))||[])[1]})).filter(x=>x.n);
- m.append(tieu("Diễn biến"));if(!L.length)m.append(tb(t.tt==="cho"?"Trận chưa bắt đầu.":"Chưa có bàn thắng, thẻ phạt hoặc thay người."));
+ m.append(tieu("Diễn biến"));if(!L.length)m.append(tb(t.tt==="cho"?"Trận chưa bắt đầu.":+t.h.s+ +t.a.s>0?"Nguồn chỉ có tỷ số, không có chi tiết bàn thắng của trận này.":"Chưa có bàn thắng, thẻ phạt hoặc thay người."));
  for(const{k,n}of L){const r=E("div","sk"),c=E("div"),p=(k.participants||[]).map(p=>p.athlete&&p.athlete.displayName).filter(Boolean);
   c.append(E(k.scoringPlay?"b":"span","",n+(p[0]?": "+(n==="Thay người"&&p[1]?p[0]+" vào, "+p[1]+" ra":p[0]):"")),E("small","",cua(String((k.team||{}).id))+(k.scoringPlay&&n==="Bàn thắng"&&p[1]?", kiến tạo "+p[1]:"")));r.append(E("b","",k.clock&&k.clock.displayValue||""),c);m.append(r)}
  const B=((j.boxscore||{}).teams||[]),sl=i=>{const o={};for(const s of(B.find(b=>b.team.id===i)||{}).statistics||[])o[s.name]=s.displayValue;return o},h=sl(t.h.id),a=sl(t.a.id);
@@ -162,7 +187,7 @@ function ve(){const[a,b]=duong(),d=E("div"),m=E("div");({ngay:manNgay,giai:manGi
  // chỉ thay phần thật sự đổi, để không mất vị trí cuộn hay tiêu điểm
  for(const[i,n]of[["dau",d],["m",m]]){const c=$(i);if(c.dataset.k!==n.innerHTML){const o=c.querySelectorAll(".hang"),s=[...o].map(x=>x.scrollLeft);c.dataset.k=n.innerHTML;c.replaceChildren(...n.childNodes);c.querySelectorAll(".hang").forEach((h,j)=>{h.scrollLeft=s[j]||0;const n=h.querySelector("[aria-current]");if(n){const l=n.offsetLeft-h.offsetLeft;if(l<h.scrollLeft||l+n.offsetWidth>h.scrollLeft+h.clientWidth)h.scrollLeft=l-16}})}}
  const k=a+b;if(k!==manCu){if(manCu)scrollTo(0,0);manCu=k}
- const n=[...KHO.values()].filter(t=>dang(t)&&(giaiCua(t)||cuaToi(t))).length,L=Math.max(lucTS,...[...TAI.values()].map(x=>x.luc));
+ const cf=new Set(chiFifa()),n=[...KHO.values()].filter(t=>dang(t)&&(t.id[0]!=="f"||cf.has(t))&&(giaiCua(t)||cuaToi(t))).length,L=Math.max(lucTS,...[...TAI.values()].map(x=>x.luc));
  $("cu").className=loiTS?"x":"";$("cu").textContent=loiTS?"Chưa đọc được tỷ số mới, đang thử lại. Lỗi: "+loiTS:L?(n?n+" trận đang đá. ":"")+"Cập nhật lúc "+gio(L):"Đang tải…"}
 addEventListener("hashchange",()=>{coLui=true;ve()});document.addEventListener("visibilitychange",()=>{if(!document.hidden){ve();hoi()}});
 setInterval(()=>{if(!document.hidden){ve();hoi()}},1e4);ve();
