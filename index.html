@@ -22,7 +22,7 @@ article{border-top:1px solid var(--line);padding:14px 0}
 <header><div class="in"><h1>Bảng kèo trực tiếp</h1><p id="cu" role="status">Đang tải tỷ số…</p>
 <div class="so"><div><b id="tam">–</b><span>Nếu các trận dừng lúc này</span></div><div><b id="von">–</b><span>Vốn sau các trận đã xong</span></div></div><p id="tk"></p><p id="es" role="status"></p><p class="nut" id="ck" hidden><a href="chon.html">Chọn kèo hôm nay</a> <a href="yeu-thich.html">Giải và đội yêu thích</a></p><p class="nut" id="lk" hidden><a href="https://nstung88.github.io/bang-keo/">Mở bảng trực tiếp, tỷ số chạy 10 giây một lần</a></p></div></header>
 <main class="in" id="m"></main>
-<footer class="in" id="ft">Chỉ gồm kèo bạn đã chốt. Tiền là giả định, đơn vị đô. Giờ Moscow. Mỗi lần mở, trang hiện tỷ số mới nhất đã có. Tỷ số trực tiếp nằm ở bảng mở bằng nút phía trên. Tỷ số có thể chậm vài phút, đừng dùng để vào kèo trong trận.</footer>
+<footer class="in" id="ft">Chỉ gồm kèo bạn đã chốt. Tiền là giả định, đơn vị đô. Giờ Moscow. Mỗi lần mở, trang hiện tỷ số mới nhất đã có. Tỷ số trực tiếp nằm ở bảng mở bằng nút phía trên. Tỷ số có thể chậm vài phút, đừng dùng để vào kèo trong trận.</footer><p class="in" style="margin:-28px auto 40px;font-size:14px"><a href="https://sportscore.com/" style="color:var(--mut)">Powered by SportScore</a></p>
 <script src="lua-chon.js"></script><script>{
 const $=i=>document.getElementById(i),E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const gio=s=>new Date(s).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Moscow"}),ngay=s=>new Date(s).toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit",timeZone:"Europe/Moscow"});
@@ -57,7 +57,14 @@ function cham(k,tr,h,a){const[c,f]=tr.split(" - ");let m=k.match(/^(Tài|Xỉu) 
  const x=m[1]===c?h-a:a-h;return[m[2]?(x>0?"thang":"thua"):doi(m[3]?x-so(m[3]):x+so(m[4])),false]}
 const MAY=["site.api.espn.com","site.web.api.espn.com"],NGOAI=/github\.io$|^localhost$/.test(location.hostname);
 let song=false,tat=0,dangLay=false;
-async function layMot(t){const id=(String(t.nguon||"").match(/gameId\/(\d+)/)||[])[1];if(!id)return null;
+// Trận ESPN không có thì nguồn là SportScore (máy chủ làm mới 60 giây một lần, nên mỗi trận chỉ hỏi lại sau 30 giây)
+const nhoSC=new Map();
+async function laySC(id){const n=nhoSC.get(id);if(n&&Date.now()-n.l<3e4)return n.v;const c=new AbortController(),h=setTimeout(()=>c.abort(),8000);let m;
+ try{const r=await fetch("https://sportscore.com/api/widget/match/?sport=football&id="+id,{signal:c.signal});if(!r.ok)throw Error("HTTP "+r.status);m=(await r.json()).match}
+ catch(x){throw Object.assign(Error("SportScore: "+(x.message||x.name)),{mang:true})}finally{clearTimeout(h)}
+ const s=m.status,co=/^\d+$/.test(m.home_score??"")&&/^\d+$/.test(m.away_score??""),v={h:+(m.home_score||0),a:+(m.away_score||0),phut:String(m.live_minute??"–"),luc:new Date().toISOString(),tt:s==="finished"?co?"xong":"cho":["postponed","cancelled","abandoned"].includes(s)?"hoan":s==="live"||s==="interrupted"?/half.?time|break/i.test(m.status_text||"")?"nghi":"dang":"cho"};
+ nhoSC.set(id,{l:Date.now(),v});return v}
+async function layMot(t){const sc=String(t.nguon||"").match(/^https:\/\/sportscore\.com\/football\/match\/[^/]+\/(\w+)/);if(sc)return laySC(sc[1]);const id=(String(t.nguon||"").match(/gameId\/(\d+)/)||[])[1];if(!id)return null;
  let e,L=[];for(const m of MAY){const c=new AbortController(),h=setTimeout(()=>c.abort(),8000);
   try{const r=await fetch("https://"+m+"/apis/site/v2/sports/soccer/all/scoreboard/"+id,{signal:c.signal,cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);e=await r.json();if(m!==MAY[0])MAY.reverse();break}
   catch(x){L.push(c.signal.aborted?"quá 8 giây không trả lời":x.message||x.name)}finally{clearTimeout(h)}}
@@ -75,10 +82,10 @@ async function lay(){if(!NGOAI||!d||dangLay||document.hidden)return;dangLay=true
  try{const can=d.tran.filter(t=>t.tt!=="xong"&&t.tt!=="hoan"&&Date.now()>new Date(t.gio)-6e4);
   const kq=await Promise.allSettled(can.map(layMot));let ok=0;
   kq.forEach((r,i)=>{if(r.status==="rejected")e=e||r.reason;else if(r.value){LV.set(khoaT(can[i]),r.value);ok++}});
-  if(ok||!can.length&&!e){lucLay=Date.now();song=ok>0}if(ok)$("ft").textContent="Chỉ gồm kèo bạn đã chốt. Tiền là giả định, đơn vị đô. Giờ Moscow. Trang tự đọc ESPN 10 giây một lần khi đang mở. Bản 8. Kèo mới được thêm mỗi ngày.";
+  if(ok||!can.length&&!e){lucLay=Date.now();song=ok>0}if(ok)$("ft").textContent="Chỉ gồm kèo bạn đã chốt. Tiền là giả định, đơn vị đô. Giờ Moscow. Trang tự đọc ESPN 10 giây một lần khi đang mở. Trận ESPN không có thì lấy từ SportScore, khoảng một phút một lần. Bản 9. Kèo mới được thêm mỗi ngày.";
   dung()}catch(x){e=x}
  if(e){tat++;song=false;console.error(e)}else tat=0;
- $("es").className=e?"x":"";$("es").textContent=!e?"":e.mang?"Chưa nối được ESPN, đang thử lại (lần "+tat+"). Lỗi: "+e.message+". Tạm hiện tỷ số gần nhất.":"Trang gặp lỗi khi xử lý tỷ số, đang thử lại (lần "+tat+"). Lỗi: "+(e&&e.message||e);
+ $("es").className=e?"x":"";$("es").textContent=!e?"":e.mang?"Chưa nối được nguồn tỷ số, đang thử lại (lần "+tat+"). Lỗi: "+e.message+". Tạm hiện tỷ số gần nhất.":"Trang gặp lỗi khi xử lý tỷ số, đang thử lại (lần "+tat+"). Lỗi: "+(e&&e.message||e);
  ve();dangLay=false}
 if(NGOAI){$("es").textContent="Đang nối ESPN…";$("ck").hidden=false}else $("lk").hidden=false;
 setInterval(lay,1e4);document.addEventListener("visibilitychange",lay);
