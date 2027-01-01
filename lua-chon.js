@@ -1,8 +1,10 @@
 // Lựa chọn kèo lưu bằng issue trong kho nstung88/bang-keo. Chỉ nhận issue của chủ kho, gửi trước giờ đá. Không có khóa hay token ở đây.
 const KHO="nstung88/bang-keo",CHU=376427884;let _is=null,_luc=0,GIA={}; // GIA: giá thật người dùng nhập kèm lựa chọn chưa nạp, null nếu gửi không kèm giá
-async function docIssue(K){ // K = keo.json; trả {mã kèo: "chot"|"bo"|""} của các lần gửi Claude chưa nạp vào sổ, hoặc null nếu lỗi
- if(!_is||Date.now()-_luc>15000){try{const r=await fetch("https://api.github.com/repos/"+KHO+"/issues?state=all&creator=nstung88&sort=created&direction=desc&per_page=30",{cache:"no-cache",headers:{Accept:"application/vnd.github+json"}});
-  if(!r.ok)throw 0;_is=await r.json();_luc=Date.now()}catch{if(!_is)return null}}
+// GitHub chỉ cho 60 lượt đọc mỗi giờ trên một mạng, nên các trang dùng chung bản đã đọc (localStorage.is). han: bản cũ hơn bao nhiêu ms thì đọc lại.
+async function docIssue(K,han=9e4){ // K = keo.json; trả {mã kèo: "chot"|"bo"|""} của các lần gửi Claude chưa nạp vào sổ, hoặc null nếu lỗi
+ if(!_is||Date.now()-_luc>han){try{const c=JSON.parse(localStorage.is||"null");if(c&&c.luc>_luc){_is=c.is;_luc=c.luc}}catch{}}
+ if(!_is||Date.now()-_luc>han){try{const r=await fetch("https://api.github.com/repos/"+KHO+"/issues?state=all&creator=nstung88&sort=created&direction=desc&per_page=30",{cache:"no-cache",headers:{Accept:"application/vnd.github+json"}});
+  if(!r.ok)throw 0;_is=(await r.json()).map(i=>({number:i.number,user:{id:i.user.id},pull_request:!!i.pull_request,created_at:i.created_at,body:i.body}));_luc=Date.now();try{localStorage.is=JSON.stringify({luc:_luc,is:_is})}catch{}}catch{if(!_is)return null}}
  const o={},g={},M=new Map(K.ds.map(k=>[k.id,k]));
  for(const i of _is.filter(i=>i.user.id===CHU&&!i.pull_request&&i.number>(K.da_doc||0)).sort((a,b)=>a.number-b.number))
   for(const m of String(i.body||"").matchAll(/^- ([0-9a-f]{12}) (chot|bo|trong)\b(?: (\d{1,2}(?:\.\d{1,2})?)(?= |$))?/gm)){const k=M.get(m[1]);if(k&&new Date(i.created_at)<new Date(k.gio)){o[m[1]]=m[2]==="trong"?"":m[2];g[m[1]]=m[2]==="chot"&&+m[3]>1?+m[3]:null}}

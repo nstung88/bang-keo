@@ -61,7 +61,7 @@ function ve(){const t=$("tt");t.className=loi?"x":"";if(!d){t.textContent=loi||"
  if(f)m.querySelector('[data-f="'+f+'"]')?.focus({preventScroll:true})}
 async function tai(){if(document.hidden)return;
  try{const r=await fetch("keo.json?t="+Date.now(),{cache:"no-cache"});if(!r.ok)throw 0;d=await r.json();loi=""}catch{loi="Chưa tải được kèo, đang thử lại."}
- if(d){const x=await docIssue(d);if(x){G=x;for(const k of d.ds){if(k.id in N&&N[k.id]===daGui(k))delete N[k.id];if(k.id in P&&docGia(k)===giaGui(k))delete P[k.id]}luu()}else if(!loi)loi="Chưa đọc được lựa chọn đã gửi trên GitHub. Trang sẽ thử lại."}ve()}
+ if(d){const x=await docIssue(d,Object.keys(N).length||Object.keys(P).length?15e3:9e4);if(x){G=x;for(const k of d.ds){if(k.id in N&&N[k.id]===daGui(k))delete N[k.id];if(k.id in P&&docGia(k)===giaGui(k))delete P[k.id]}luu()}else if(!loi)loi="Chưa đọc được lựa chọn đã gửi trên GitHub. Trang sẽ thử lại."}ve()}
 let lan=0;const cho=()=>{lan=0;tai()};$("gl").onclick=()=>{lan=0};
 cho();document.addEventListener("visibilitychange",cho);addEventListener("pageshow",e=>{if(e.persisted)cho()});
 setInterval(()=>{if(loi||((Object.keys(N).length||Object.keys(P).length)&&lan<6)){lan++;tai()}else ve()},20000);
