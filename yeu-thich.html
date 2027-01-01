@@ -1,0 +1,169 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Giải và đội yêu thích</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1115);--ink:light-dark(#14161a,#f1f2f4);--mut:light-dark(#555b66,#a8aeb9);--line:light-dark(#d9dce1,#2b2f38);--top:light-dark(#1b2fbf,#1a2890);--lnk:light-dark(#1b2fbf,#a9b5ff);--live:light-dark(#c3201f,#ff7d76);--ta:light-dark(#eef0fd,#1a1e33)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:820px;margin:auto;padding:0 16px}header{background:var(--top);color:#fff;padding:16px 0 0}header a{color:#fff}
+.ve{font-size:14px;display:inline-block;padding:4px 0}h1{font:700 32px/1.05 "Barlow Condensed",sans-serif;margin:4px 0}
+#cu{margin:0 0 10px;font-size:14px}#cu.x{background:#ffd34d;color:#221a00;padding:8px 10px;border-radius:6px}
+nav{display:flex}nav a{flex:1;text-align:center;padding:12px 4px;text-decoration:none;font-weight:600;border-bottom:4px solid transparent}nav a[aria-current]{border-color:#fff}
+.hang{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:none}.hang::-webkit-scrollbar{display:none}
+.hang a,.hang button,.nut{flex:none;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:6px 14px;background:none;color:inherit;font:600 15px/1.2 Barlow,sans-serif;text-decoration:none;cursor:pointer}
+.hang [aria-current]{background:var(--top);border-color:var(--top);color:#fff}.hang img{background:#fff;border-radius:4px;padding:2px}
+.chon{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}.chon input{font:inherit;min-height:44px;border:1px solid var(--line);border-radius:8px;background:none;color:inherit;padding:4px 10px}
+h2{font:700 23px/1.15 "Barlow Condensed",sans-serif;margin:24px 0 4px;display:flex;align-items:center;gap:10px}h3{font-size:15px;margin:16px 0 2px;color:var(--mut);font-weight:600}
+h2 img{background:#fff;border-radius:4px;padding:2px}
+.tr{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.tr .g{grid-row:1/3;font-size:14px;color:var(--mut);line-height:1.25;font-variant-numeric:tabular-nums}.tr .g b{display:block;color:var(--ink);font-size:16px}.tr.dang .g,.tr.dang .g b,.tr.dang .s{color:var(--live)}
+.d{display:flex;align-items:center;gap:8px;line-height:1.25}.d span{overflow-wrap:anywhere}.d.yt{font-weight:600}.s{font:700 22px/1.1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;text-align:right;min-width:14px}
+.tr small{grid-column:2/4;color:var(--mut);font-size:14px}
+.to{background:var(--ta);border-radius:10px;padding:16px;margin:16px 0;display:block;color:inherit;text-decoration:none}.to .p{margin:0 0 10px;color:var(--mut);font-size:15px}
+.ts{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;text-align:center;font-weight:600;line-height:1.2}.ts img{display:block;margin:0 auto 6px}.ts b{font:700 42px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}.ts .l{color:var(--live)}
+.giua{text-align:center;color:var(--mut);margin:8px 0 0;font-size:15px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:8px 4px;border-top:1px solid var(--line);text-align:right;font-size:15px}th{color:var(--mut);font-weight:500;border:0;font-size:14px}th:nth-child(2),td:nth-child(2){text-align:left}td:first-child,th:first-child{text-align:left;width:28px;color:var(--mut)}td:last-child{font-weight:600}tr.yt{background:var(--ta);font-weight:600}
+td .d{font-size:15px}.sk{display:grid;grid-template-columns:54px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.sk>b{font-variant-numeric:tabular-nums}.sk small{display:block;color:var(--mut);font-size:14px}
+.tk{display:grid;grid-template-columns:60px 1fr 60px;padding:8px 0;border-top:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}.tk>:first-child{text-align:left}.tk>:last-child{text-align:right}
+.dh{display:grid;grid-template-columns:1fr 1fr;gap:20px}.dh p{margin:0;padding:4px 0;font-size:15px}.dh i{font-style:normal;color:var(--mut);display:inline-block;width:26px}
+.tb{color:var(--mut);padding:12px 0;margin:0}footer{color:var(--mut);font-size:14px;padding:24px 0 40px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ff9d2e;outline-offset:2px}
+</style></head><body>
+<header><div class="in"><a class="ve" href="./">Về bảng kèo</a><h1>Giải và đội yêu thích</h1><p id="cu" role="status">Đang tải…</p>
+<nav><a href="#ngay">Trận đấu</a><a href="#giai">Giải đấu</a><a href="#doi">Đội của tôi</a></nav></div></header>
+<main class="in"><div id="dau"></div><div id="m"></div></main>
+<footer class="in">Giờ Moscow. Trang tự đọc tỷ số từ ESPN, 10 giây một lần khi có trận đang đá. Tỷ số có thể chậm vài phút so với trên sân. Trang không phát video trận đấu.</footer>
+<script>{
+const $=i=>document.getElementById(i),E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const lg=n=>`https://a.espncdn.com/i/leaguelogos/soccer/500/${n}.png`;
+// id: mã giải trong uid của ESPN; slug: giải dùng để lấy lịch; them: các vòng loại gộp chung
+const GIAI=[
+ {ma:"c1",ten:"Champions League",id:[775],slug:["uefa.champions"],bxh:"uefa.champions",logo:2},
+ {ma:"anh",ten:"Ngoại hạng Anh",id:[700],slug:["eng.1"],bxh:"eng.1",logo:23},
+ {ma:"tbn",ten:"LaLiga",id:[740],slug:["esp.1"],bxh:"esp.1",logo:15},
+ {ma:"duc",ten:"Bundesliga",id:[720],slug:["ger.1"],bxh:"ger.1",logo:10},
+ {ma:"y",ten:"Serie A",id:[730],slug:["ita.1"],bxh:"ita.1",logo:12},
+ {ma:"phap",ten:"Ligue 1",id:[710],slug:["fra.1"],bxh:"fra.1",logo:9},
+ {ma:"c2",ten:"Europa League",id:[776],slug:["uefa.europa"],bxh:"uefa.europa",logo:2310},
+ {ma:"fa",ten:"Cúp FA",id:[3918],slug:["eng.fa"],logo:40},
+ {ma:"wc",ten:"World Cup",id:[606,786,787,788,789,790,792],slug:["fifa.world","fifa.worldq.uefa","fifa.worldq.afc","fifa.worldq.conmebol","fifa.worldq.concacaf","fifa.worldq.caf","fifa.worldq.ofc"],bxh:"fifa.world",logo:4,
+  thang:n=>n>"2026-07"&&n<"2027-09"?"2026-07":n,ghi:"Kỳ gần nhất là World Cup 2026. Kỳ tới là World Cup 2030, trận vòng loại sẽ hiện ở đây khi ESPN có lịch. Bảng xếp hạng là vòng bảng 2026."},
+ {ma:"euro",ten:"Euro",id:[781,3947],slug:["uefa.euro","uefa.euroq"],bxh:"uefa.euroq",logo:74,
+  thang:n=>n<"2027-03"?"2027-03":n,ghi:"Kỳ tới là Euro 2028. Lịch và bảng xếp hạng bên dưới là của vòng loại, bắt đầu cuối tháng 3/2027."}];
+const DOI=[
+ {ma:"mu",ten:"Manchester United",id:"360",logo:360,bxh:"eng.1",tenBxh:"Ngoại hạng Anh",cup:[]},
+ {ma:"vn",ten:"Đội tuyển Việt Nam",id:"7349",logo:0,bxh:"afc.asian.cup",tenBxh:"Bảng đấu Asian Cup",cup:["afc.asian.cup","aff.championship","fifa.friendly","afc.cupq","fifa.worldq.afc"]}];
+const YT=new Set(DOI.map(d=>d.id));
+const TENGIAI={20219:"Asian Cup",5672:"ASEAN Cup",3922:"Giao hữu quốc tế",5662:"Vòng loại Asian Cup",3947:"Vòng loại Euro","eng.league_cup":"Cúp Liên đoàn Anh","club.friendly":"Giao hữu CLB","afc.asian.cup":"Asian Cup","aff.championship":"ASEAN Cup","fifa.friendly":"Giao hữu quốc tế","afc.cupq":"Vòng loại Asian Cup"};
+const NUOC={"TBD":"Chưa xác định","USA":"Mỹ","N Ireland":"Bắc Ireland","Kyrgyz Rep.":"Kyrgyzstan","Taipei":"Đài Loan","Vietnam":"Việt Nam","South Korea":"Hàn Quốc","North Korea":"Triều Tiên","United Arab Emirates":"UAE","Japan":"Nhật Bản","China":"Trung Quốc","Thailand":"Thái Lan","Kyrgyz Republic":"Kyrgyzstan","Saudi Arabia":"Ả Rập Xê Út","Australia":"Úc","Germany":"Đức","France":"Pháp","England":"Anh","Spain":"Tây Ban Nha","Portugal":"Bồ Đào Nha","Italy":"Ý","Netherlands":"Hà Lan","Belgium":"Bỉ","Russia":"Nga","Greece":"Hy Lạp","Türkiye":"Thổ Nhĩ Kỳ","Poland":"Ba Lan","Sweden":"Thụy Điển","Norway":"Na Uy","Denmark":"Đan Mạch","Finland":"Phần Lan","Switzerland":"Thụy Sĩ","Austria":"Áo","Northern Ireland":"Bắc Ireland","Republic of Ireland":"CH Ireland","United States":"Mỹ","Ivory Coast":"Bờ Biển Ngà","South Africa":"Nam Phi","Morocco":"Ma Rốc","Egypt":"Ai Cập","Laos":"Lào","Cambodia":"Campuchia","Chinese Taipei":"Đài Loan","India":"Ấn Độ","Czechia":"CH Séc","Congo DR":"CHDC Congo"};
+const tenDoi=s=>NUOC[s]||s;
+const TZ={timeZone:"Europe/Moscow"},gio=s=>new Date(s).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit",...TZ}),khoa=s=>new Date(s).toLocaleDateString("en-CA",TZ);
+const nhanNgay=k=>{const h=khoa(Date.now()),t=new Date(k+"T12:00Z"),c=Math.round((t-new Date(h+"T12:00Z"))/864e5),n=k.slice(8)+"/"+k.slice(5,7);return[c===0?"Hôm nay":c===1?"Ngày mai":c===-1?"Hôm qua":["Chủ nhật","Thứ hai","Thứ ba","Thứ tư","Thứ năm","Thứ sáu","Thứ bảy"][t.getUTCDay()],k.slice(0,4)===h.slice(0,4)?n:n+"/"+k.slice(0,4)]};
+const cong=(k,n)=>new Date(+new Date(k+"T12:00Z")+n*864e5).toISOString().slice(0,10),congT=(t,n)=>{const d=new Date(t+"-15T12:00Z");d.setUTCMonth(d.getUTCMonth()+n);return d.toISOString().slice(0,7)};
+
+const MAY=["site.api.espn.com","site.web.api.espn.com"];
+async function api(p){let L=[];for(const m of[...MAY]){const c=new AbortController(),h=setTimeout(()=>c.abort(),12000);
+ try{const r=await fetch("https://"+m+"/apis/"+p,{signal:c.signal,cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const j=await r.json();if(m!==MAY[0])MAY.reverse();return j}
+ catch(x){L.push(c.signal.aborted?"quá 12 giây không trả lời":x.message||x.name)}finally{clearTimeout(h)}}throw Error(L[0])}
+const S="site/v2/sports/soccer/";
+const KHO=new Map(); // mọi trận đã đọc, khóa là mã ESPN; các màn hình đều vẽ từ đây
+function doc(e){const c=e.competitions&&e.competitions[0];if(!c)return null;const st=c.status||e.status,t=st.type,q={};
+ for(const x of c.competitors){const s=x.score;q[x.homeAway]={id:x.team.id,ten:tenDoi(x.team.shortDisplayName||x.team.displayName),logo:x.team.logo||x.team.logos&&x.team.logos[0]&&x.team.logos[0].href||"",s:s&&typeof s==="object"?s.displayValue:s,pen:x.shootoutScore}}
+ if(!q.home||!q.away)return null;const l=e.league||{},id=String(e.id),cu=KHO.get(id)||{};
+ const v={id,gio:e.date,ro:(c.timeValid??e.timeValid)!==false,lid:+((e.uid||"").match(/~l:(\d+)/)||[])[1]||+l.id||cu.lid,slug:l.slug||cu.slug,tenG:(c.altGameNote||"").split(",")[0]||cu.tenG||l.name||"",h:q.home,a:q.away,phut:st.displayClock||"",
+  tt:/POSTPON|CANCEL|ABANDON|SUSPEND/.test(t.name)?"hoan":t.completed?"xong":t.state==="in"?/HALFTIME/.test(t.name)?"nghi":"dang":t.state==="post"?"xong":"cho",pen:/SHOOTOUT|PEN/.test(t.name)&&!/SUSPEND/.test(t.name),hp:/AET/.test(t.name)};
+ KHO.set(id,v);return id}
+const docL=j=>(j.events||[]).map(doc).filter(Boolean);
+const dang=t=>t.tt==="dang"||t.tt==="nghi",giaiCua=t=>GIAI.find(g=>g.id.includes(t.lid)),tenG=t=>TENGIAI[t.lid]||TENGIAI[t.slug]||(giaiCua(t)||{}).ten||t.tenG;
+const cuaToi=t=>YT.has(t.h.id)||YT.has(t.a.id),theoGio=(a,b)=>new Date(a.gio)-new Date(b.gio)||a.h.ten.localeCompare(b.h.ten);
+
+// bộ nhớ các lượt tải: mỗi khóa giữ {ids|dl, luc, loi}; lỗi thì nhịp sau thử lại
+const TAI=new Map();
+function tai(k,f,han=3e5){let x=TAI.get(k);if(!x)TAI.set(k,x={luc:0,thu:0});
+ if(!x.chay&&Date.now()-x.luc>han&&Date.now()-x.thu>8000){x.chay=true;x.thu=Date.now();f().then(v=>{x.v=v;x.luc=Date.now();x.loi=""},e=>{x.loi=e.message||String(e)}).finally(()=>{x.chay=false;ve()})}return x}
+const taiNgay=k=>tai("n"+k,async()=>docL(await api(S+"all/scoreboard?limit=900&dates="+k.replace(/-/g,""))));
+const taiThang=(g,t)=>tai("t"+g.ma+t,async()=>(await Promise.all(g.slug.map(s=>api(S+s+"/scoreboard?limit=600&dates="+t.replace("-",""))))).flatMap(docL));
+const taiBxh=s=>tai("b"+s,async()=>((await api("v2/sports/soccer/"+s+"/standings")).children||[]).map(c=>({ten:c.name,d:c.standings.entries.map(e=>{const o={};for(const x of e.stats)o[x.name]=x.displayValue;return{id:e.team.id,ten:tenDoi(e.team.shortDisplayName||e.team.displayName),logo:(e.team.logos||[{}])[0].href,o}}).sort((a,b)=>a.o.rank-b.o.rank)})));
+const taiDoi=d=>tai("d"+d.ma,async()=>{const y=+khoa(Date.now()).slice(0,4),m=+khoa(Date.now()).slice(5,7),P=[S+"all/teams/"+d.id+"/schedule",S+"all/teams/"+d.id+"/schedule?fixture=true"];
+ for(const s of d.cup)for(const n of m>10?[y,y+1]:[y])P.push(S+s+"/scoreboard?limit=600&dates="+n);
+ const r=(await Promise.all(P.map(api))).flatMap(docL);return[...new Set(r)].filter(i=>{const t=KHO.get(i);return t.h.id===d.id||t.a.id===d.id})});
+const taiTran=id=>tai("x"+id,async()=>{const j=await api(S+"all/summary?event="+id),h=j.header;doc({...h,date:h.competitions[0].date,competitions:h.competitions});return j},dang(KHO.get(id)||{tt:"dang"})?14000:3e5);
+
+// Tỷ số: chỉ hỏi lại những trận đang đá hoặc vừa tới giờ
+let dangHoi=false,lucTS=0,loiTS="";
+async function hoi(){if(dangHoi||document.hidden)return;
+ const can=[...KHO.values()].filter(t=>dang(t)||t.tt==="cho"&&t.ro&&Date.now()>new Date(t.gio)-12e4&&Date.now()-new Date(t.gio)<108e5);
+ if(!can.length){loiTS="";return}dangHoi=true;
+ try{const moi=new Set(),n=new Map();for(const t of can){const g=giaiCua(t),i=g&&g.id.indexOf(t.lid);if(g&&g.slug.length<3){const k=g.slug[i]+"/scoreboard?limit=200&dates="+new Date(t.gio).toLocaleDateString("en-CA",{timeZone:"America/New_York"}).replace(/-/g,"");n.set(k,1)}}
+  await Promise.all([...n.keys()].map(async k=>{for(const i of docL(await api(S+k)))moi.add(i)}));
+  await Promise.all(can.filter(t=>!moi.has(t.id)).map(async t=>doc(await api(S+"all/scoreboard/"+t.id))));lucTS=Date.now();loiTS=""}
+ catch(e){loiTS=e.message||String(e)}dangHoi=false;ve()}
+
+const anh=(u,n=22)=>{const i=E("img");i.width=i.height=n;i.alt="";i.style.objectFit="contain";i.loading="lazy";i.onerror=()=>{i.onerror=()=>i.style.visibility="hidden";i.src=u};if(u)i.src=u.replace("https://a.espncdn.com/i/","https://a.espncdn.com/combiner/i?w=80&h=80&img=/i/");else i.style.visibility="hidden";return i};
+const doi=x=>{const d=E("div","d"+(YT.has(x.id)?" yt":""));d.append(anh(x.logo),E("span","",x.ten));return d};
+const ttChu=t=>t.tt==="xong"?t.pen?"Luân lưu":t.hp?"Hiệp phụ":"Hết giờ":t.tt==="hoan"?"Hoãn, hủy":t.tt==="nghi"?"Nghỉ":t.tt==="dang"?t.pen?"Luân lưu":"Phút "+t.phut.replace(/'/g,""):"";
+const coTS=t=>dang(t)||t.tt==="xong",diem=(t,x)=>coTS(t)?(x.s??"")+(x.pen!=null?" ("+x.pen+")":""):"";
+function hang(t,kem){const a=E("a","tr"+(dang(t)?" dang":""));a.href="#tran="+t.id;const g=E("div","g"),c=ttChu(t);
+ if(dang(t))g.append(E("b","",c));else g.append(E("b","",t.ro?gio(t.gio):"Chưa rõ giờ"),c);
+ a.append(g,doi(t.h),E("div","s",diem(t,t.h)),doi(t.a),E("div","s",diem(t,t.a)));if(kem)a.append(E("small","",kem));return a}
+const tieu=(x,l)=>{const h=E("h2");if(l)h.append(anh(l,28));h.append(x);return h},tb=x=>E("p","tb",x);
+const trangThai=(L,rong)=>L.some(x=>x.v)&&!L.some(x=>!x.v)?tb(rong):L.some(x=>x.loi)?tb("Chưa đọc được ESPN ("+L.find(x=>x.loi).loi+"). Trang đang tự thử lại."):tb("Đang tải…");
+function theoNgay(m,ds,kem){let k="";for(const t of ds){const n=khoa(t.gio);if(n!==k){k=n;m.append(E("h3","",nhanNgay(n).join(", ")))}m.append(hang(t,kem&&kem(t)))}}
+function bang(m,x,loc){if(!x.v||!x.v.length)return m.append(trangThai([x],"Chưa có bảng xếp hạng."));
+ for(const b of x.v){if(loc&&!b.d.some(d=>d.id===loc))continue;if(x.v.length>1)m.append(E("h3","",b.ten.replace("Group","Bảng")));
+  const t=E("table"),h=E("tr");for(const s of["","Đội","Trận","T-H-B","Hiệu số","Điểm"])h.append(E("th","",s));t.append(h);
+  b.d.forEach((d,i)=>{const r=E("tr",YT.has(d.id)?"yt":""),c=E("td"),v=E("div","d");v.append(anh(d.logo,20),E("span","",d.ten));c.append(v);r.append(E("td","",i+1),c);for(const s of[d.o.gamesPlayed,[d.o.wins,d.o.ties,d.o.losses].join("-"),d.o.pointDifferential,d.o.points])r.append(E("td","",s??""));t.append(r)});m.append(t)}}
+
+let ngayChon="",bangChon=false,thangChon={};
+const duong=()=>{const[a,b]=location.hash.slice(1).split("=");return[["giai","doi","tran"].includes(a)?a:"ngay",b||""]};
+const nut=(x,f,c)=>{const b=E("button",c||"",x);b.type="button";b.onclick=f;return b};
+function manNgay(d,m){const nay=khoa(Date.now()),k=ngayChon||nay,o=E("div","hang");
+ const A=[-2,-1,0,1,2,3,4,5,6,7].map(n=>cong(nay,n));if(!A.includes(k))A.push(k);
+ for(const n of A.sort()){const[x,y]=nhanNgay(n),b=nut(x+" "+y,()=>{ngayChon=n===nay?"":n;ve()});if(n===k)b.setAttribute("aria-current","date");o.append(b)}
+ const c=E("div","chon"),l=E("label","","Chọn ngày khác"),i=E("input");i.type="date";i.value=k;i.id="ng";l.htmlFor="ng";i.onchange=()=>{if(i.value){ngayChon=i.value===nay?"":i.value;ve()}};c.append(l,i);d.append(o,c);
+ const L=[taiNgay(cong(k,-1)),taiNgay(k)],ds=[...new Set(L.flatMap(x=>x.v||[]))].map(i=>KHO.get(i)).filter(t=>(khoa(t.gio)===k||k===nay&&dang(t))&&(giaiCua(t)||cuaToi(t))).sort(theoGio);
+ const nhom=(x,g,l,kem)=>{if(g.length)m.append(tieu(x,l),...g.map(t=>hang(t,kem&&tenG(t))))};
+ const toi=ds.filter(cuaToi),con=ds.filter(t=>!cuaToi(t));nhom("Đội của bạn",toi,"",true);nhom("Đang đá",con.filter(dang),"",true);
+ for(const g of GIAI)nhom(g.ten,con.filter(t=>!dang(t)&&giaiCua(t)===g),lg(g.logo));
+ if(!ds.length||L.some(x=>!x.v))m.append(trangThai(L,"Ngày này các giải và đội yêu thích không có trận."))}
+function manGiai(d,m,ma){const g=GIAI.find(g=>g.ma===ma)||GIAI[0],o=E("div","hang");for(const x of GIAI){const a=E("a");a.href="#giai="+x.ma;a.append(anh(lg(x.logo),24),x.ten);if(x===g)a.setAttribute("aria-current","page");o.append(a)}d.append(o);
+ const nay=khoa(Date.now()).slice(0,7),t=thangChon[g.ma]||(g.thang?g.thang(nay):nay),b=bangChon&&g.bxh;
+ if(g.bxh){const h=E("div","hang");for(const[x,v]of[["Lịch và kết quả",false],["Bảng xếp hạng",true]]){const n=nut(x,()=>{bangChon=v;ve()});if(!!b===v)n.setAttribute("aria-current","true");h.append(n)}d.append(h)}
+ if(g.ghi)m.append(tb(g.ghi));if(b)return bang(m,taiBxh(g.bxh));
+ const c=E("div","chon");c.append(nut("Tháng trước",()=>{thangChon[g.ma]=congT(t,-1);ve()},"nut"),E("b","","Tháng "+ +t.slice(5)+"/"+t.slice(0,4)),nut("Tháng sau",()=>{thangChon[g.ma]=congT(t,1);ve()},"nut"));m.append(c);
+ const x=taiThang(g,t),ds=[...new Set(x.v||[])].map(i=>KHO.get(i)).sort(theoGio);if(!ds.length)return m.append(trangThai([x],"Tháng này không có trận."));
+ const L=ds.filter(dang),T=ds.filter(t=>!dang(t)&&t.tt==="cho"),X=ds.filter(t=>t.tt==="xong").reverse(),H=ds.filter(t=>t.tt==="hoan");
+ if(L.length)m.append(tieu("Đang đá"),...L.map(t=>hang(t)));if(T.length){m.append(tieu("Sắp đá"));theoNgay(m,T)}if(H.length){m.append(tieu("Hoãn hoặc hủy"));theoNgay(m,H)}if(X.length){m.append(tieu("Đã đá"));theoNgay(m,X)}}
+function to(t,lk){const a=E(lk?"a":"div","to");if(lk)a.href="#tran="+t.id;const q=E("div","ts"),b=x=>{const d=E("div");d.append(anh(x.logo,52),x.ten);return d};
+ a.append(E("p","p",tenG(t)+" · "+nhanNgay(khoa(t.gio)).join(", ")+(t.ro?" · "+gio(t.gio):"")));q.append(b(t.h),E("b",dang(t)?"l":"",coTS(t)?t.h.s+" – "+t.a.s:t.ro?gio(t.gio):"–"),b(t.a));
+ const p=t.h.pen!=null&&t.a.pen!=null?". Luân lưu "+t.h.pen+" – "+t.a.pen:"";a.append(q,E("p","giua",t.tt==="cho"?conLai(t):ttChu(t)+p));return a}
+function conLai(t){const p=Math.round((new Date(t.gio)-Date.now())/6e4);return p<0?"Đã tới giờ đá, chờ tỷ số":p<60?"Còn "+p+" phút":p<2880?"Còn "+Math.floor(p/60)+" giờ "+p%60+" phút":"Còn "+Math.floor(p/1440)+" ngày"}
+function manDoi(d,m,ma){const o=E("div","hang"),x=DOI.find(x=>x.ma===ma)||DOI[0];for(const y of DOI){const a=E("a","",y.ten);a.href="#doi="+y.ma;if(y===x)a.setAttribute("aria-current","page");o.append(a)}d.append(o);
+ const r=taiDoi(x),ds=(r.v||[]).map(i=>KHO.get(i)).sort(theoGio);if(!ds.length)return m.append(trangThai([r],"ESPN chưa có lịch của đội này."));
+ const S=ds.filter(t=>dang(t)||t.tt==="cho"&&Date.now()-new Date(t.gio)<108e5),X=ds.filter(t=>t.tt==="xong").reverse(),H=ds.filter(t=>t.tt==="hoan"&&Date.now()-new Date(t.gio)<6048e5);
+ if(S.length)m.append(to(S[0],true));else m.append(tb("Chưa có lịch trận sắp tới."));if(S.length>1){m.append(tieu("Lịch sắp tới"));theoNgay(m,S.slice(1),tenG)}
+ if(H.length){m.append(tieu("Bị hoãn, chờ lịch mới"),tb("Ngày giờ bên dưới là lịch cũ. Trận tự chuyển lên lịch sắp tới khi ESPN có lịch mới."));theoNgay(m,H,tenG)}
+ m.append(tieu(x.tenBxh));bang(m,taiBxh(x.bxh),x.id);if(X.length){m.append(tieu("Kết quả gần đây"));theoNgay(m,X.slice(0,15),tenG)}}
+const SK=[[/own-goal/,"Phản lưới"],[/penalty---scored/,"Phạt đền vào"],[/penalty/,"Hỏng phạt đền"],[/yellow-red|second-yellow/,"Thẻ vàng thứ hai"],[/red-card/,"Thẻ đỏ"],[/yellow-card/,"Thẻ vàng"],[/substitution/,"Thay người"],[/goal/,"Bàn thắng"]];
+const TK=[["possessionPct","Kiểm soát bóng","%"],["totalShots","Sút"],["shotsOnTarget","Sút trúng đích"],["wonCorners","Phạt góc"],["foulsCommitted","Phạm lỗi"],["offsides","Việt vị"],["yellowCards","Thẻ vàng"],["redCards","Thẻ đỏ"],["saves","Cứu thua"]];
+function manTran(d,m,id){if(!/^\d+$/.test(id))return m.append(tb("Không tìm thấy trận này."));const x=taiTran(id),t=KHO.get(id);
+ const b=nut("Quay lại",()=>{if(coLui)history.back();else location.hash="ngay"},"nut");b.style.marginTop="14px";d.append(b);if(t)m.append(to(t));if(!x.v)return m.append(trangThai([x],""));const j=x.v;if(!t)return;
+ const v=j.gameInfo&&j.gameInfo.venue;if(v&&v.fullName)m.append(E("p","giua","Sân "+v.fullName));
+ const cua=i=>i===t.h.id?t.h.ten:i===t.a.id?t.a.ten:"",L=(j.keyEvents||[]).filter(k=>!k.shootout).map(k=>({k,n:(SK.find(s=>s[0].test(k.type.type)&&(s[1]!=="Bàn thắng"||k.scoringPlay))||[])[1]})).filter(x=>x.n);
+ m.append(tieu("Diễn biến"));if(!L.length)m.append(tb(t.tt==="cho"?"Trận chưa bắt đầu.":"Chưa có bàn thắng, thẻ phạt hoặc thay người."));
+ for(const{k,n}of L){const r=E("div","sk"),c=E("div"),p=(k.participants||[]).map(p=>p.athlete&&p.athlete.displayName).filter(Boolean);
+  c.append(E(k.scoringPlay?"b":"span","",n+(p[0]?": "+(n==="Thay người"&&p[1]?p[0]+" vào, "+p[1]+" ra":p[0]):"")),E("small","",cua(String((k.team||{}).id))+(k.scoringPlay&&n==="Bàn thắng"&&p[1]?", kiến tạo "+p[1]:"")));r.append(E("b","",k.clock&&k.clock.displayValue||""),c);m.append(r)}
+ const B=((j.boxscore||{}).teams||[]),sl=i=>{const o={};for(const s of(B.find(b=>b.team.id===i)||{}).statistics||[])o[s.name]=s.displayValue;return o},h=sl(t.h.id),a=sl(t.a.id);
+ if(coTS(t)&&h.totalShots!=null){m.append(tieu("Thống kê"));for(const[k,n,dv]of TK)if(h[k]!=null&&a[k]!=null){const r=E("div","tk");r.append(E("b","",h[k]+(dv||"")),E("span","",n),E("b","",a[k]+(dv||"")));m.append(r)}}
+ const R=(j.rosters||[]).filter(r=>(r.roster||[]).some(p=>p.starter));if(R.length){m.append(tieu("Đội hình ra sân"));const g=E("div","dh");for(const q of["home","away"]){const r=R.find(r=>r.homeAway===q),c=E("div");if(r){c.append(E("h3","",cua(r.team.id)+(r.formation?" ("+r.formation+")":"")));for(const p of r.roster.filter(p=>p.starter)){const l=E("p");l.append(E("i","",p.jersey||""),p.athlete.displayName);c.append(l)}}g.append(c)}m.append(g)}
+ else if(t.tt==="cho")m.append(tieu("Đội hình ra sân"),tb("Thường có khoảng một giờ trước trận."))}
+
+let chuKy="",manCu="",coLui=false;
+function ve(){const[a,b]=duong(),d=E("div"),m=E("div");({ngay:manNgay,giai:manGiai,doi:manDoi,tran:manTran})[a](d,m,b);
+ document.querySelectorAll("nav a").forEach(x=>x.getAttribute("href")==="#"+a?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));
+ // chỉ thay phần thật sự đổi, để không mất vị trí cuộn hay tiêu điểm
+ for(const[i,n]of[["dau",d],["m",m]]){const c=$(i);if(c.dataset.k!==n.innerHTML){const o=c.querySelectorAll(".hang"),s=[...o].map(x=>x.scrollLeft);c.dataset.k=n.innerHTML;c.replaceChildren(...n.childNodes);c.querySelectorAll(".hang").forEach((h,j)=>{h.scrollLeft=s[j]||0;const n=h.querySelector("[aria-current]");if(n){const l=n.offsetLeft-h.offsetLeft;if(l<h.scrollLeft||l+n.offsetWidth>h.scrollLeft+h.clientWidth)h.scrollLeft=l-16}})}}
+ const k=a+b;if(k!==manCu){if(manCu)scrollTo(0,0);manCu=k}
+ const n=[...KHO.values()].filter(t=>dang(t)&&(giaiCua(t)||cuaToi(t))).length,L=Math.max(lucTS,...[...TAI.values()].map(x=>x.luc));
+ $("cu").className=loiTS?"x":"";$("cu").textContent=loiTS?"Chưa đọc được tỷ số mới, đang thử lại. Lỗi: "+loiTS:L?(n?n+" trận đang đá. ":"")+"Cập nhật lúc "+gio(L):"Đang tải…"}
+addEventListener("hashchange",()=>{coLui=true;ve()});document.addEventListener("visibilitychange",()=>{if(!document.hidden){ve();hoi()}});
+setInterval(()=>{if(!document.hidden){ve();hoi()}},1e4);ve();
+}</script></body></html>
