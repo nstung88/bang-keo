@@ -1,5 +1,5 @@
 {
-"luc": "2027-01-02T20:43:31+03:00",
+"luc": "2027-01-02T20:47:15+03:00",
 "tran": {
 "401875057": {
 "gio": "2027-01-02T14:30:00+03:00",
@@ -1299,7 +1299,7 @@
 "t2.5": 0.5368,
 "x2.5": 0.4632
 },
-"luc": "2027-01-02T20:43:31+03:00",
+"luc": "2027-01-02T20:47:15+03:00",
 "keo": "Milan thắng",
 "cua": "a",
 "bang": [
@@ -1334,6 +1334,15 @@
 "gia": 1.77,
 "nguon_gia": "giá tốt nhất nhiều nhà cái",
 "toi_thieu": 1.95,
+"dc": {
+"muc": "nghieng",
+"th": 2,
+"so": 2,
+"xs": 0.522,
+"dk": 0.493,
+"tut": false,
+"ph": 0
+},
 "phong": {
 "home": "TBTTT",
 "away": "TTTHH"
@@ -1381,7 +1390,7 @@
 "t3.5": 0.586,
 "x3.5": 0.414
 },
-"luc": "2027-01-02T20:43:31+03:00",
+"luc": "2027-01-02T20:47:15+03:00",
 "keo": "Barcelona thắng",
 "cua": "a",
 "bang": [
@@ -1416,6 +1425,15 @@
 "gia": 1.2,
 "nguon_gia": "giá tốt nhất nhiều nhà cái",
 "toi_thieu": 1.3,
+"dc": {
+"muc": "thong",
+"th": 3,
+"so": 3,
+"xs": 0.784,
+"dk": 0.806,
+"tut": false,
+"ph": 1
+},
 "phong": {
 "home": "THHHT",
 "away": "TTTTT"
@@ -1464,7 +1482,7 @@
 "t2.5": 0.5776,
 "x2.5": 0.4224
 },
-"luc": "2027-01-02T20:43:31+03:00",
+"luc": "2027-01-02T20:47:15+03:00",
 "keo": "Monaco thắng",
 "cua": "h",
 "bang": [
@@ -1499,6 +1517,15 @@
 "gia": 1.98,
 "nguon_gia": "giá tốt nhất nhiều nhà cái",
 "toi_thieu": 2.18,
+"dc": {
+"muc": "nghieng",
+"th": 2,
+"so": 2,
+"xs": 0.468,
+"dk": 0.469,
+"tut": false,
+"ph": 1
+},
 "phong": {
 "home": "THBTT",
 "away": "BTBBT"
@@ -1540,7 +1567,7 @@
 "t2.5": 0.4694,
 "x2.5": 0.5306
 },
-"luc": "2027-01-02T20:43:31+03:00",
+"luc": "2027-01-02T20:47:15+03:00",
 "keo": "Lorient thắng",
 "cua": "h",
 "bang": [
@@ -1578,6 +1605,15 @@
 "chon": "bo",
 "canh": "Giá Fonbet tăng dần từ 1,63 lên 1,70, tức thị trường bớt tin Lorient; chưa thấy tin đội hình nào giải thích",
 "muc": "toi",
+"dc": {
+"muc": "nghieng",
+"th": 2,
+"so": 2,
+"xs": 0.545,
+"dk": 0.587,
+"tut": false,
+"ph": 1
+},
 "phong": {
 "home": "HBTTT",
 "away": "HBHHT"
@@ -1625,7 +1661,7 @@
 "t2.5": 0.5721,
 "x2.5": 0.4279
 },
-"luc": "2027-01-02T20:43:31+03:00",
+"luc": "2027-01-02T20:47:15+03:00",
 "keo": "Toulouse thắng",
 "cua": "h",
 "bang": [
@@ -1663,6 +1699,15 @@
 "chon": "chot",
 "canh": "",
 "muc": "giu",
+"dc": {
+"muc": "thong",
+"th": 3,
+"so": 3,
+"xs": 0.627,
+"dk": 0.623,
+"tut": false,
+"ph": 1
+},
 "phong": {
 "home": "HTBHB",
 "away": "BBBTB"
@@ -1709,7 +1754,7 @@
 "t3.5": 0.3933,
 "x3.5": 0.6067
 },
-"luc": "2027-01-02T20:43:31+03:00",
+"luc": "2027-01-02T20:47:15+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
@@ -1747,6 +1792,15 @@
 "chon": "chot",
 "canh": "",
 "muc": "giu",
+"dc": {
+"muc": "nghieng",
+"th": 2,
+"so": 2,
+"xs": 0.593,
+"dk": null,
+"tut": false,
+"ph": 1
+},
 "phong": {
 "home": "TBBTT",
 "away": "BTTTT"
@@ -1789,7 +1843,7 @@
 "t3.5": 0.5203,
 "x3.5": 0.4797
 },
-"luc": "2027-01-02T20:43:31+03:00",
+"luc": "2027-01-02T20:47:15+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
@@ -1824,6 +1878,15 @@
 "gia": 1.33,
 "nguon_gia": "giá tốt nhất nhiều nhà cái",
 "toi_thieu": 1.42,
+"dc": {
+"muc": "thong",
+"th": 4,
+"so": 4,
+"xs": 0.72,
+"dk": null,
+"tut": false,
+"ph": 1
+},
 "phong": {
 "home": "HBHTB",
 "away": "HBBTT"
@@ -1849,9 +1912,22 @@
 "url": "https://www.squawka.com/en/news/serie-a-predictions-tips-02-01-2027/",
 "ts": "3-1",
 "theo": true
+},
+{
+"ten": "Football Ground Guide",
+"url": "https://footballgroundguide.com/mrfixitstips/football/divisional-tips/sunday-serie-a-predictions-03-01-2027.html",
+"cua": "h+t2.5",
+"ghi": "Inter thắng và Tài 2,5",
+"theo": true
+},
+{
+"ten": "Sports Mole",
+"url": "https://www.sportsmole.co.uk/football/inter-milan/preview/inter-milan-vs-sassuolo-prediction-team-news-lineups_612295.html",
+"ts": "4-1",
+"theo": true
 }
 ],
-"luc": "2027-01-02T10:42:52+03:00"
+"luc": "2027-01-02T20:46:17+03:00"
 }
 },
 "401882747": {
@@ -1865,23 +1941,23 @@
 "t3.5": 0.3957,
 "x3.5": 0.6043
 },
-"luc": "2027-01-02T20:43:31+03:00",
+"luc": "2027-01-02T20:47:15+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
 {
 "keo": "Villarreal thắng",
-"xs": 0.494,
+"xs": 0.483,
 "gia": 1.95
 },
 {
 "keo": "Hòa",
-"xs": 0.248,
+"xs": 0.255,
 "gia": 3.9
 },
 {
 "keo": "Sevilla thắng",
-"xs": 0.258,
+"xs": 0.262,
 "gia": 3.75
 },
 {
@@ -1900,6 +1976,15 @@
 "gia": 1.62,
 "nguon_gia": "giá tốt nhất nhiều nhà cái",
 "toi_thieu": 1.72,
+"dc": {
+"muc": "thong",
+"th": 3,
+"so": 3,
+"xs": 0.593,
+"dk": null,
+"tut": false,
+"ph": 1
+},
 "phong": {
 "home": "TTTBT",
 "away": "TTHTT"
@@ -1924,9 +2009,16 @@
 "url": "https://www.squawka.com/en/news/la-liga-predictions-tips-02-01-2027/",
 "ts": "2-1",
 "theo": true
+},
+{
+"ten": "Football Ground Guide",
+"url": "https://footballgroundguide.com/mrfixitstips/football/divisional-tips/sunday-la-liga-predictions-03-01-2027.html",
+"cua": "t2.5",
+"ghi": "Tài 2,5 và cả hai đội ghi bàn",
+"theo": true
 }
 ],
-"luc": "2027-01-02T10:42:52+03:00"
+"luc": "2027-01-02T20:46:17+03:00"
 }
 },
 "401879183": {
@@ -1940,7 +2032,7 @@
 "t3.5": 0.3982,
 "x3.5": 0.6018
 },
-"luc": "2027-01-02T20:43:31+03:00",
+"luc": "2027-01-02T20:47:15+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
@@ -1975,6 +2067,15 @@
 "gia": 1.58,
 "nguon_gia": "giá tốt nhất nhiều nhà cái",
 "toi_thieu": 1.68,
+"dc": {
+"muc": "thong",
+"th": 4,
+"so": 4,
+"xs": 0.607,
+"dk": null,
+"tut": false,
+"ph": 1
+},
 "phong": {
 "home": "THBTT",
 "away": "BTTBH"
@@ -1999,9 +2100,29 @@
 "url": "https://www.squawka.com/en/news/premier-league-predictions-tips-01-01-2027/",
 "ts": "3-1",
 "theo": true
+},
+{
+"ten": "Football Ground Guide",
+"url": "https://footballgroundguide.com/mrfixitstips/football/divisional-tips/sundays-premier-league-tips-and-expert-betting-predictions-man-city-vs-tottenham-chelsea-vs-newcastle.html",
+"cua": "t3",
+"ghi": "Tài 3 (kèo châu Á)",
+"theo": true
+},
+{
+"ten": "Sports Mole",
+"url": "https://www.sportsmole.co.uk/football/chelsea/top-four-race/preview/chelsea-vs-newcastle-prediction-team-news-lineups_612326.html",
+"ts": "2-2",
+"theo": true
+},
+{
+"ten": "Football365",
+"url": "https://www.football365.com/match-preview/chelsea-vs-newcastle-prediction-joao-pedro-and-barnes-to-score-at-stamford-bridge",
+"cua": "d",
+"ghi": "Hòa và cả hai đội ghi bàn",
+"theo": null
 }
 ],
-"luc": "2027-01-02T10:42:52+03:00"
+"luc": "2027-01-02T20:46:17+03:00"
 }
 },
 "401874830": {
@@ -2015,7 +2136,7 @@
 "t3.5": 0.431,
 "x3.5": 0.569
 },
-"luc": "2027-01-02T20:43:31+03:00",
+"luc": "2027-01-02T20:47:15+03:00",
 "keo": "Como thắng",
 "cua": "h",
 "bang": [
@@ -2050,6 +2171,15 @@
 "gia": 1.29,
 "nguon_gia": "giá tốt nhất nhiều nhà cái",
 "toi_thieu": 1.36,
+"dc": {
+"muc": "thong",
+"th": 3,
+"so": 3,
+"xs": 0.752,
+"dk": 0.749,
+"tut": false,
+"ph": 1
+},
 "phong": {
 "home": "BBHTH",
 "away": "BBTBB"
@@ -2075,9 +2205,16 @@
 "url": "https://www.squawka.com/en/news/serie-a-predictions-tips-02-01-2027/",
 "ts": "3-0",
 "theo": true
+},
+{
+"ten": "Football Ground Guide",
+"url": "https://footballgroundguide.com/mrfixitstips/football/divisional-tips/sunday-serie-a-predictions-03-01-2027.html",
+"cua": "h",
+"ghi": "Como thắng và có từ 2 bàn",
+"theo": true
 }
 ],
-"luc": "2027-01-02T10:42:52+03:00"
+"luc": "2027-01-02T20:46:17+03:00"
 }
 },
 "401874770": {
@@ -2091,7 +2228,7 @@
 "t2.5": 0.5776,
 "x2.5": 0.4224
 },
-"luc": "2027-01-02T20:43:31+03:00",
+"luc": "2027-01-02T20:47:15+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
@@ -2126,6 +2263,15 @@
 "gia": 1.67,
 "nguon_gia": "giá tốt nhất nhiều nhà cái",
 "toi_thieu": 1.76,
+"dc": {
+"muc": "thong",
+"th": 3,
+"so": 3,
+"xs": 0.579,
+"dk": 0.578,
+"tut": false,
+"ph": 1
+},
 "phong": {
 "home": "HTBBT",
 "away": "HTTTH"
@@ -2151,9 +2297,16 @@
 "url": "https://www.squawka.com/en/news/serie-a-predictions-tips-02-01-2027/",
 "ts": "1-2",
 "theo": true
+},
+{
+"ten": "Football Ground Guide",
+"url": "https://footballgroundguide.com/mrfixitstips/football/divisional-tips/sunday-serie-a-predictions-03-01-2027.html",
+"cua": "t2.5",
+"ghi": "Tài 2,5 và Atalanta ghi từ 2 bàn",
+"theo": true
 }
 ],
-"luc": "2027-01-02T10:42:52+03:00"
+"luc": "2027-01-02T20:46:17+03:00"
 }
 },
 "401876366": {
@@ -2167,7 +2320,7 @@
 "t2.5": 0.4948,
 "x2.5": 0.5052
 },
-"luc": "2027-01-02T20:43:31+03:00",
+"luc": "2027-01-02T20:47:15+03:00",
 "keo": "Lyon thắng",
 "cua": "a",
 "bang": [
@@ -2202,6 +2355,15 @@
 "gia": 2.0,
 "nguon_gia": "giá tốt nhất nhiều nhà cái",
 "toi_thieu": 2.14,
+"dc": {
+"muc": "nghieng",
+"th": 3,
+"so": 4,
+"xs": 0.477,
+"dk": 0.479,
+"tut": false,
+"ph": -1
+},
 "phong": {
 "home": "TTHBT",
 "away": "BTHBT"
@@ -2227,9 +2389,28 @@
 "url": "https://www.squawka.com/en/news/previews/le-mans-vs-olympique-lyonnais-predictions-sunday-03-01-2027/",
 "ts": "1-2",
 "theo": true
+},
+{
+"ten": "Football Ground Guide",
+"url": "https://footballgroundguide.com/mrfixitstips/football/divisional-tips/sunday-ligue-1-predictions-03-01-2027.html",
+"cua": "btts",
+"ghi": "Cả hai đội ghi bàn",
+"theo": null
+},
+{
+"ten": "The Football Faithful",
+"url": "https://thefootballfaithful.com/le-mans-vs-olympique-lyonnais-prediction-odds-03-01-2027/",
+"ts": "1-2",
+"theo": true
+},
+{
+"ten": "Football Whispers",
+"url": "https://footballwhispers.com/blog/le-mans-vs-lyon-prediction-03-01-2027/",
+"ts": "1-1",
+"theo": false
 }
 ],
-"luc": "2027-01-02T10:42:52+03:00"
+"luc": "2027-01-02T20:46:17+03:00"
 }
 },
 "401882749": {
@@ -2243,7 +2424,7 @@
 "t3.5": 0.5157,
 "x3.5": 0.4843
 },
-"luc": "2027-01-02T20:43:31+03:00",
+"luc": "2027-01-02T20:47:15+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
@@ -2278,6 +2459,15 @@
 "gia": 1.33,
 "nguon_gia": "giá tốt nhất nhiều nhà cái",
 "toi_thieu": 1.41,
+"dc": {
+"muc": "nghieng",
+"th": 2,
+"so": 3,
+"xs": 0.721,
+"dk": null,
+"tut": false,
+"ph": 1
+},
 "phong": {
 "home": "HTTTT",
 "away": "BTBTT"
@@ -2289,7 +2479,7 @@
 ],
 "rui_ro": [
 "Giá thấp, gần như Real phải tự ghi đủ 3 bàn",
-"Huijsen và Rodrygo chưa chắc ra sân"
+"Real vắng Huijsen, Endrick, Asencio và Courtois"
 ],
 "chuyen_gia": [
 {
@@ -2303,9 +2493,22 @@
 "url": "https://www.squawka.com/en/news/la-liga-predictions-tips-02-01-2027/",
 "ts": "3-0",
 "theo": true
+},
+{
+"ten": "Football Ground Guide",
+"url": "https://footballgroundguide.com/mrfixitstips/football/divisional-tips/sunday-la-liga-predictions-03-01-2027.html",
+"cua": "h",
+"ghi": "Real Madrid thắng và giữ sạch lưới",
+"theo": null
+},
+{
+"ten": "Sports Mole",
+"url": "https://www.sportsmole.co.uk/football/real-madrid/race-for-the-la-liga-title/preview/real-madrid-vs-getafe-prediction-team-news-lineups_612303.html",
+"ts": "2-0",
+"theo": false
 }
 ],
-"luc": "2027-01-02T10:42:52+03:00"
+"luc": "2027-01-02T20:46:17+03:00"
 }
 },
 "401876365": {
@@ -2319,7 +2522,7 @@
 "t2.5": 0.5052,
 "x2.5": 0.4948
 },
-"luc": "2027-01-02T20:43:31+03:00",
+"luc": "2027-01-02T20:47:15+03:00",
 "keo": "Lille thắng",
 "cua": "h",
 "bang": [
@@ -2354,6 +2557,15 @@
 "gia": 1.95,
 "nguon_gia": "giá tốt nhất nhiều nhà cái",
 "toi_thieu": 2.09,
+"dc": {
+"muc": "nghieng",
+"th": 3,
+"so": 3,
+"xs": 0.489,
+"dk": 0.5,
+"tut": false,
+"ph": 0
+},
 "phong": {
 "home": "BHTBT",
 "away": "BTBBT"
@@ -2378,9 +2590,15 @@
 "url": "https://www.squawka.com/en/news/previews/lille-vs-strasbourg-predictions-sunday-03-01-2027/",
 "ts": "2-1",
 "theo": true
+},
+{
+"ten": "Football Ground Guide",
+"url": "https://footballgroundguide.com/mrfixitstips/football/divisional-tips/sunday-ligue-1-predictions-03-01-2027.html",
+"cua": "h",
+"theo": true
 }
 ],
-"luc": "2027-01-02T10:42:52+03:00"
+"luc": "2027-01-02T20:46:17+03:00"
 }
 },
 "401876362": {
@@ -2394,7 +2612,7 @@
 "t3.5": 0.4033,
 "x3.5": 0.5967
 },
-"luc": "2027-01-02T20:43:31+03:00",
+"luc": "2027-01-02T20:47:15+03:00",
 "keo": "Paris FC thắng",
 "cua": "h",
 "bang": [
@@ -2429,6 +2647,15 @@
 "gia": 1.36,
 "nguon_gia": "giá tốt nhất nhiều nhà cái",
 "toi_thieu": 1.45,
+"dc": {
+"muc": "nghieng",
+"th": 4,
+"so": 5,
+"xs": 0.705,
+"dk": 0.713,
+"tut": false,
+"ph": -1
+},
 "phong": {
 "home": "TBHBB",
 "away": "BBTTT"
@@ -2440,7 +2667,8 @@
 ],
 "rui_ro": [
 "Giá thấp, khó có lời",
-"Paris FC gần đây ghi ít, Le Havre vừa hai trận liền giữ sạch lưới"
+"Paris FC gần đây ghi ít, Le Havre vừa hai trận liền giữ sạch lưới",
+"Paris FC không thắng 4 trận gần nhất, 3 trận gần nhất ở giải không ghi bàn"
 ],
 "chuyen_gia": [
 {
@@ -2454,9 +2682,28 @@
 "url": "https://footballwhispers.com/blog/paris-fc-vs-le-havre-prediction-03-01-2027/",
 "ts": "2-0",
 "theo": true
+},
+{
+"ten": "Football Ground Guide",
+"url": "https://footballgroundguide.com/mrfixitstips/football/divisional-tips/sunday-ligue-1-predictions-03-01-2027.html",
+"cua": "h",
+"ghi": "Paris FC thắng và có từ 2 bàn",
+"theo": true
+},
+{
+"ten": "The Football Faithful",
+"url": "https://thefootballfaithful.com/paris-vs-le-havre-prediction-odds-03-01-2027/",
+"ts": "2-0",
+"theo": true
+},
+{
+"ten": "Sports Mole",
+"url": "https://www.sportsmole.co.uk/football/paris-fc/preview/paris-fc-vs-le-havre-prediction-team-news-lineups_612290.html",
+"ts": "1-1",
+"theo": false
 }
 ],
-"luc": "2027-01-02T10:42:52+03:00"
+"luc": "2027-01-02T20:46:17+03:00"
 }
 },
 "401879180": {
@@ -2470,7 +2717,7 @@
 "t2.5": 0.594,
 "x2.5": 0.406
 },
-"luc": "2027-01-02T20:43:31+03:00",
+"luc": "2027-01-02T20:47:15+03:00",
 "keo": "Man City thắng",
 "cua": "h",
 "bang": [
@@ -2505,6 +2752,15 @@
 "gia": 1.7,
 "nguon_gia": "giá tốt nhất nhiều nhà cái",
 "toi_thieu": 1.76,
+"dc": {
+"muc": "nghieng",
+"th": 2,
+"so": 3,
+"xs": 0.58,
+"dk": 0.573,
+"tut": false,
+"ph": 1
+},
 "phong": {
 "home": "HTTTH",
 "away": "HBBTH"
@@ -2515,8 +2771,8 @@
 "Tottenham mới ghi 6 bàn trong 8 trận sân khách, thua 2 trận gần nhất"
 ],
 "rui_ro": [
-"Chuyên gia chia đôi: Sports Illustrated nghĩ Tottenham sẽ thắng",
-"City vừa bị Everton cầm hòa"
+"City vừa bị Everton cầm hòa",
+"Sports Illustrated nghĩ Tottenham sẽ thắng"
 ],
 "chuyen_gia": [
 {
@@ -2530,9 +2786,16 @@
 "url": "https://www.squawka.com/en/news/premier-league-predictions-tips-01-01-2027/",
 "ts": "2-0",
 "theo": true
+},
+{
+"ten": "Football Ground Guide",
+"url": "https://footballgroundguide.com/mrfixitstips/football/divisional-tips/sundays-premier-league-tips-and-expert-betting-predictions-man-city-vs-tottenham-chelsea-vs-newcastle.html",
+"cua": "h",
+"ghi": "Man City thắng và không quá 4 bàn",
+"theo": true
 }
 ],
-"luc": "2027-01-02T10:42:52+03:00"
+"luc": "2027-01-02T20:46:17+03:00"
 }
 },
 "401875020": {
@@ -2546,7 +2809,7 @@
 "t2.5": 0.5721,
 "x2.5": 0.4279
 },
-"luc": "2027-01-02T20:43:31+03:00",
+"luc": "2027-01-02T20:47:15+03:00",
 "keo": "Napoli thắng",
 "cua": "a",
 "bang": [
@@ -2581,17 +2844,26 @@
 "gia": 1.44,
 "nguon_gia": "giá tốt nhất nhiều nhà cái",
 "toi_thieu": 1.51,
+"dc": {
+"muc": "thong",
+"th": 3,
+"so": 3,
+"xs": 0.675,
+"dk": 0.666,
+"tut": false,
+"ph": 1
+},
 "phong": {
 "home": "BBBTB",
 "away": "BTHBH"
 },
 "tin": {
 "ly_do": [
-"Parma cuối bảng, thua 5 trong 6 trận gần nhất",
-"Napoli có thể đón De Bruyne và Di Lorenzo trở lại"
+"Parma cuối bảng, thua 5 trong 6 trận gần nhất"
 ],
 "rui_ro": [
-"Napoli không thắng 4 trận gần nhất, hòa 3"
+"Napoli không thắng 4 trận gần nhất, hòa 3",
+"Các nguồn chưa thống nhất việc De Bruyne đã trở lại hay còn vắng"
 ],
 "chuyen_gia": [
 {
@@ -2605,9 +2877,22 @@
 "url": "https://www.squawka.com/en/news/serie-a-predictions-tips-02-01-2027/",
 "ts": "0-2",
 "theo": true
+},
+{
+"ten": "Football Ground Guide",
+"url": "https://footballgroundguide.com/mrfixitstips/football/divisional-tips/sunday-serie-a-predictions-03-01-2027.html",
+"cua": "x2.5",
+"ghi": "Xỉu 2,5",
+"theo": null
+},
+{
+"ten": "The Football Faithful",
+"url": "https://thefootballfaithful.com/parma-vs-napoli-prediction-odds-03-01-2027/",
+"ts": "1-2",
+"theo": true
 }
 ],
-"luc": "2027-01-02T10:42:52+03:00"
+"luc": "2027-01-02T20:46:17+03:00"
 }
 },
 "401882752": {
@@ -2621,7 +2906,7 @@
 "t2.5": 0.5506,
 "x2.5": 0.4494
 },
-"luc": "2027-01-02T20:43:31+03:00",
+"luc": "2027-01-02T20:47:15+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
@@ -2656,17 +2941,26 @@
 "gia": 1.73,
 "nguon_gia": "giá tốt nhất nhiều nhà cái",
 "toi_thieu": 1.85,
+"dc": {
+"muc": "trai",
+"th": 1,
+"so": 2,
+"xs": 0.552,
+"dk": 0.551,
+"tut": false,
+"ph": 0
+},
 "phong": {
 "home": "TBBBB",
 "away": "BBBHB"
 },
 "tin": {
 "ly_do": [
-"Málaga chưa thắng trận nào, thua 7 trận liền ở giải"
+"Málaga chưa thắng trận nào ở giải, thua 7 trận liền ở đó"
 ],
 "rui_ro": [
-"Hai chuyên gia trái nhau về số bàn",
-"Cả hai chọn Elche thắng, nhưng giá cửa đó trên 2,20, loại giá mà kiểm thử cho thấy nên tránh"
+"LiveScore, Squawka và Doc's Sports chọn Elche thắng, nhưng giá cửa đó trên 2,20, loại giá mà kiểm thử cho thấy nên tránh",
+"Elche không ghi bàn trong 3 trận gần nhất ở giải"
 ],
 "chuyen_gia": [
 {
@@ -2680,9 +2974,22 @@
 "url": "https://www.squawka.com/en/news/la-liga-predictions-tips-02-01-2027/",
 "ts": "1-2",
 "theo": true
+},
+{
+"ten": "Football Ground Guide",
+"url": "https://footballgroundguide.com/mrfixitstips/football/divisional-tips/sunday-la-liga-predictions-03-01-2027.html",
+"cua": "btts",
+"ghi": "Cả hai đội ghi bàn",
+"theo": null
+},
+{
+"ten": "Doc's Sports",
+"url": "https://www.docsports.com/free-picks/soccer/2026/malaga-cf-vs-elche-prediction-1-3-2027-soccer-pick-tips-and-odds.html",
+"cua": "a",
+"theo": null
 }
 ],
-"luc": "2027-01-02T10:42:52+03:00"
+"luc": "2027-01-02T20:46:17+03:00"
 }
 },
 "401882751": {
@@ -2696,7 +3003,7 @@
 "t3.5": 0.4632,
 "x3.5": 0.5368
 },
-"luc": "2027-01-02T20:43:31+03:00",
+"luc": "2027-01-02T20:47:15+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
@@ -2731,6 +3038,15 @@
 "gia": 1.48,
 "nguon_gia": "giá tốt nhất nhiều nhà cái",
 "toi_thieu": 1.56,
+"dc": {
+"muc": "thong",
+"th": 3,
+"so": 3,
+"xs": 0.655,
+"dk": null,
+"tut": false,
+"ph": 1
+},
 "phong": {
 "home": "TBBHB",
 "away": "HTHTT"
@@ -2756,9 +3072,16 @@
 "url": "https://footballwhispers.com/blog/racing-santander-vs-athletic-bilbao-prediction-03-01-2027/",
 "ts": "2-3",
 "theo": true
+},
+{
+"ten": "Football Ground Guide",
+"url": "https://footballgroundguide.com/mrfixitstips/football/divisional-tips/sunday-la-liga-predictions-03-01-2027.html",
+"cua": "t2.5",
+"ghi": "Tài 2,5 và cả hai đội ghi bàn",
+"theo": true
 }
 ],
-"luc": "2027-01-02T10:42:52+03:00"
+"luc": "2027-01-02T20:46:17+03:00"
 }
 },
 "401875000": {
@@ -2772,7 +3095,7 @@
 "t2.5": 0.4494,
 "x2.5": 0.5506
 },
-"luc": "2027-01-02T20:43:31+03:00",
+"luc": "2027-01-02T20:47:15+03:00",
 "keo": "Xỉu 2,5",
 "cua": "x2.5",
 "bang": [
@@ -2807,6 +3130,15 @@
 "gia": 1.73,
 "nguon_gia": "giá tốt nhất nhiều nhà cái",
 "toi_thieu": 1.84,
+"dc": {
+"muc": "nghieng",
+"th": 2,
+"so": 3,
+"xs": 0.553,
+"dk": 0.551,
+"tut": false,
+"ph": -1
+},
 "phong": {
 "home": "HTBTT",
 "away": "TTTBT"
@@ -2817,7 +3149,6 @@
 "Bologna thắng 2 trong 7 trận sân nhà"
 ],
 "rui_ro": [
-"Hai chuyên gia trái nhau",
 "6 trận gần nhất của Juventus ở giải đều có từ 3 bàn; Juventus vắng Locatelli và Thuram"
 ],
 "chuyen_gia": [
@@ -2832,9 +3163,23 @@
 "url": "https://www.squawka.com/en/news/serie-a-predictions-tips-02-01-2027/",
 "ts": "0-1",
 "theo": true
+},
+{
+"ten": "Football Ground Guide",
+"url": "https://footballgroundguide.com/mrfixitstips/football/divisional-tips/sunday-serie-a-predictions-03-01-2027.html",
+"cua": "btts",
+"ghi": "Cả hai đội ghi bàn",
+"theo": null
+},
+{
+"ten": "Sportsgambler",
+"url": "https://www.sportsgambler.com/betting-tips/football/bologna-vs-juventus-prediction-lineups-odds-2027-01-03/",
+"cua": "a+x2.5",
+"ghi": "Juventus thắng, Xỉu 2,5",
+"theo": true
 }
 ],
-"luc": "2027-01-02T10:42:52+03:00"
+"luc": "2027-01-02T20:46:17+03:00"
 }
 },
 "401876359": {
@@ -2848,7 +3193,7 @@
 "t3.5": 0.4843,
 "x3.5": 0.5157
 },
-"luc": "2027-01-02T20:43:31+03:00",
+"luc": "2027-01-02T20:47:15+03:00",
 "keo": "PSG thắng",
 "cua": "a",
 "bang": [
@@ -2883,6 +3228,15 @@
 "gia": 1.61,
 "nguon_gia": "giá tốt nhất nhiều nhà cái",
 "toi_thieu": 1.73,
+"dc": {
+"muc": "thong",
+"th": 4,
+"so": 4,
+"xs": 0.591,
+"dk": 0.607,
+"tut": false,
+"ph": 0
+},
 "phong": {
 "home": "TBTTT",
 "away": "THTTT"
@@ -2908,9 +3262,21 @@
 "url": "https://footballwhispers.com/blog/lens-vs-psg-prediction-03-01-2027/",
 "ts": "1-2",
 "theo": true
+},
+{
+"ten": "Football Ground Guide",
+"url": "https://footballgroundguide.com/mrfixitstips/football/divisional-tips/sunday-ligue-1-predictions-03-01-2027.html",
+"cua": "a",
+"theo": true
+},
+{
+"ten": "Sports Mole",
+"url": "https://www.sportsmole.co.uk/football/lens/preview/lens-vs-psg-prediction-team-news-lineups_612332.html",
+"ts": "1-2",
+"theo": true
 }
 ],
-"luc": "2027-01-02T10:42:52+03:00"
+"luc": "2027-01-02T20:46:17+03:00"
 }
 },
 "401882755": {
@@ -2924,7 +3290,7 @@
 "t2.5": 0.4632,
 "x2.5": 0.5368
 },
-"luc": "2027-01-02T20:43:31+03:00",
+"luc": "2027-01-02T20:47:15+03:00",
 "keo": "Xỉu 2,5",
 "cua": "x2.5",
 "bang": [
@@ -2959,6 +3325,15 @@
 "gia": 1.8,
 "nguon_gia": "giá tốt nhất nhiều nhà cái",
 "toi_thieu": 1.91,
+"dc": {
+"muc": "thong",
+"th": 3,
+"so": 3,
+"xs": 0.533,
+"dk": 0.537,
+"tut": false,
+"ph": 0
+},
 "phong": {
 "home": "BBHHB",
 "away": "TTHTB"
@@ -2969,7 +3344,8 @@
 "Celta vắng Iago Aspas, Borja Iglesias chưa chắc ra sân"
 ],
 "rui_ro": [
-"Đây là trận derby vùng Galicia, diễn biến khó đoán"
+"Đây là trận derby vùng Galicia, diễn biến khó đoán",
+"Cả hai đội đều không giữ sạch lưới trong 7 trận gần nhất"
 ],
 "chuyen_gia": [
 {
@@ -2983,9 +3359,22 @@
 "url": "https://www.squawka.com/en/news/la-liga-predictions-tips-02-01-2027/",
 "ts": "1-0",
 "theo": true
+},
+{
+"ten": "Football Ground Guide",
+"url": "https://footballgroundguide.com/mrfixitstips/football/divisional-tips/sunday-la-liga-predictions-03-01-2027.html",
+"cua": "",
+"ghi": "Aubameyang ghi bàn hoặc kiến tạo",
+"theo": null
+},
+{
+"ten": "Football Whispers",
+"url": "https://footballwhispers.com/blog/celta-vigo-vs-deportivo-la-coruna-prediction-03-01-2027/",
+"ts": "1-1",
+"theo": true
 }
 ],
-"luc": "2027-01-02T10:42:52+03:00"
+"luc": "2027-01-02T20:46:17+03:00"
 }
 }
 }
