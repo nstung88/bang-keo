@@ -1,0 +1,25 @@
+{
+ "luc": "2027-01-02T19:55:00+03:00",
+ "tran": {
+  "401882754": {
+   "ten": "Match TV",
+   "url": "https://matchtv.ru/video/channel/matchtv",
+   "ghi": "Kênh bắt đầu phát lúc 22:45"
+  },
+  "401882749": {
+   "ten": "Match TV",
+   "url": "https://matchtv.ru/video/channel/matchtv",
+   "ghi": "Kênh bắt đầu phát lúc 18:05"
+  },
+  "401882751": {
+   "ten": "Match TV",
+   "url": "https://matchtv.ru/video/channel/matchtv",
+   "ghi": "Kênh bắt đầu phát lúc 20:20"
+  },
+  "401875000": {
+   "ten": "Match TV",
+   "url": "https://matchtv.ru/video/channel/matchtv",
+   "ghi": "Kênh bắt đầu phát lúc 22:35"
+  }
+ }
+}
