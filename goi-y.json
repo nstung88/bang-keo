@@ -1,5 +1,5 @@
 {
-"luc": "2027-01-02T10:21:34+03:00",
+"luc": "2027-01-02T10:43:00+03:00",
 "tran": {
 "401875057": {
 "gio": "2027-01-02T14:30:00+03:00",
@@ -12,7 +12,7 @@
 "t2.5": 0.3957,
 "x2.5": 0.6043
 },
-"luc": "2027-01-02T10:21:34+03:00",
+"luc": "2027-01-02T10:43:00+03:00",
 "keo": "Xỉu 2,5",
 "cua": "x2.5",
 "bang": [
@@ -96,7 +96,7 @@
 "t3.5": 0.414,
 "x3.5": 0.586
 },
-"luc": "2027-01-02T10:21:34+03:00",
+"luc": "2027-01-02T10:43:00+03:00",
 "keo": "Brighton thắng",
 "cua": "h",
 "bang": [
@@ -143,8 +143,8 @@
 "Brighton đứng thứ ba, thắng 6 trong 8 trận sân nhà, ghi 21 bàn và chỉ thủng lưới 3"
 ],
 "rui_ro": [
-"Brighton vắng Lewis Dunk và Mitoma",
-"Man Utd vừa thắng 2 trận liền, nhưng vắng Mount, Yoro, Baleba, Sesko và Ugarte"
+"Brighton vắng Dunk, Mitoma và Tzimas",
+"Man Utd vừa thắng 2 trận liền, nhưng vắng Mount, Yoro, Sesko, De Ligt, Ugarte và Andrey Santos; Cunha chưa chắc ra sân"
 ],
 "chuyen_gia": [
 {
@@ -172,7 +172,7 @@
 "theo": true
 }
 ],
-"luc": "2027-01-02T01:46:00+03:00"
+"luc": "2027-01-02T10:42:52+03:00"
 }
 },
 "401882750": {
@@ -186,23 +186,23 @@
 "t2.5": 0.5468,
 "x2.5": 0.4532
 },
-"luc": "2027-01-02T10:21:34+03:00",
+"luc": "2027-01-02T10:43:00+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
 {
 "keo": "Rayo thắng",
-"xs": 0.192,
+"xs": 0.191,
 "gia": 5.0
 },
 {
 "keo": "Hòa",
-"xs": 0.239,
+"xs": 0.232,
 "gia": 4.0
 },
 {
 "keo": "Atlético thắng",
-"xs": 0.57,
+"xs": 0.576,
 "gia": 1.7
 },
 {
@@ -270,7 +270,7 @@
 "t2.5": 0.5967,
 "x2.5": 0.4033
 },
-"luc": "2027-01-02T10:21:34+03:00",
+"luc": "2027-01-02T10:43:00+03:00",
 "keo": "Lazio thắng",
 "cua": "a",
 "bang": [
@@ -355,7 +355,7 @@
 "t2.5": 0.4737,
 "x2.5": 0.5263
 },
-"luc": "2027-01-02T10:21:34+03:00",
+"luc": "2027-01-02T10:43:00+03:00",
 "keo": "Xỉu 2,5",
 "cua": "x2.5",
 "bang": [
@@ -437,7 +437,7 @@
 "t3.5": 0.4532,
 "x3.5": 0.5468
 },
-"luc": "2027-01-02T10:21:34+03:00",
+"luc": "2027-01-02T10:43:00+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
@@ -482,7 +482,7 @@
 "Ipswich cuối bảng, thủng lưới 23 bàn trong 9 trận sân khách"
 ],
 "rui_ro": [
-"Saka có thể vắng mặt",
+"Saka đã tập lại, chưa chắc đá chính",
 "Ipswich ít ghi bàn, nên gần như Arsenal phải tự ghi đủ 3 bàn"
 ],
 "chuyen_gia": [
@@ -512,7 +512,7 @@
 "theo": null
 }
 ],
-"luc": "2027-01-02T01:46:00+03:00"
+"luc": "2027-01-02T10:42:52+03:00"
 }
 },
 "401879184": {
@@ -526,7 +526,7 @@
 "t2.5": 0.5967,
 "x2.5": 0.4033
 },
-"luc": "2027-01-02T10:21:34+03:00",
+"luc": "2027-01-02T10:43:00+03:00",
 "keo": "Brentford thắng",
 "cua": "h",
 "bang": [
@@ -617,23 +617,23 @@
 "t3.5": 0.5108,
 "x3.5": 0.4892
 },
-"luc": "2027-01-02T10:21:34+03:00",
+"luc": "2027-01-02T10:43:00+03:00",
 "keo": "Liverpool thắng",
 "cua": "h",
 "bang": [
 {
 "keo": "Liverpool thắng",
-"xs": 0.772,
+"xs": 0.77,
 "gia": 1.25
 },
 {
 "keo": "Hòa",
-"xs": 0.141,
+"xs": 0.142,
 "gia": 7.0
 },
 {
 "keo": "Coventry thắng",
-"xs": 0.087,
+"xs": 0.088,
 "gia": 12.5
 },
 {
@@ -647,7 +647,7 @@
 "gia": 3.3
 }
 ],
-"xs": 0.768,
+"xs": 0.767,
 "gia": 1.25,
 "nguon_gia": "Fonbet (odds.ru)",
 "toi_thieu": 1.33,
@@ -665,8 +665,8 @@
 "Coventry không thắng 5 trận, thua 6 trong 8 trận sân khách"
 ],
 "rui_ro": [
-"Coventry mới ghi 5 bàn sân khách",
-"Liverpool vắng Ekitike, Van Dijk, Bradley và Endo"
+"Liverpool vắng Ekitike, Bradley, Endo; Van Dijk rất khó đá, Gravenberch và Gakpo chưa chắc ra sân",
+"Coventry mới ghi 5 bàn sân khách, Onyeka bị treo giò"
 ],
 "chuyen_gia": [
 {
@@ -695,7 +695,7 @@
 "theo": true
 }
 ],
-"luc": "2027-01-02T01:46:00+03:00"
+"luc": "2027-01-02T10:42:52+03:00"
 }
 },
 "401879179": {
@@ -709,7 +709,7 @@
 "t2.5": 0.4737,
 "x2.5": 0.5263
 },
-"luc": "2027-01-02T10:21:34+03:00",
+"luc": "2027-01-02T10:43:00+03:00",
 "keo": "Xỉu 2,5",
 "cua": "x2.5",
 "bang": [
@@ -800,7 +800,7 @@
 "t2.5": 0.3957,
 "x2.5": 0.6043
 },
-"luc": "2027-01-02T10:21:34+03:00",
+"luc": "2027-01-02T10:43:00+03:00",
 "keo": "Xỉu 2,5",
 "cua": "x2.5",
 "bang": [
@@ -887,7 +887,7 @@
 "t2.5": 0.4632,
 "x2.5": 0.5368
 },
-"luc": "2027-01-02T10:21:34+03:00",
+"luc": "2027-01-02T10:43:00+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
@@ -970,23 +970,23 @@
 "t2.5": 0.569,
 "x2.5": 0.431
 },
-"luc": "2027-01-02T10:21:34+03:00",
+"luc": "2027-01-02T10:43:00+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
 {
 "keo": "Brest thắng",
-"xs": 0.331,
+"xs": 0.35,
 "gia": 2.75
 },
 {
 "keo": "Hòa",
-"xs": 0.268,
+"xs": 0.265,
 "gia": 3.6
 },
 {
 "keo": "Marseille thắng",
-"xs": 0.401,
+"xs": 0.386,
 "gia": 2.54
 },
 {
@@ -1046,7 +1046,7 @@
 "t4.5": 0.4632,
 "x4.5": 0.5368
 },
-"luc": "2027-01-02T10:21:34+03:00",
+"luc": "2027-01-02T10:43:00+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
@@ -1128,7 +1128,7 @@
 "t2.5": 0.6043,
 "x2.5": 0.3957
 },
-"luc": "2027-01-02T10:21:34+03:00",
+"luc": "2027-01-02T10:43:00+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
@@ -1217,7 +1217,7 @@
 "t2.5": 0.6018,
 "x2.5": 0.3982
 },
-"luc": "2027-01-02T10:21:34+03:00",
+"luc": "2027-01-02T10:43:00+03:00",
 "keo": "Real Sociedad thắng",
 "cua": "h",
 "bang": [
@@ -1299,7 +1299,7 @@
 "t2.5": 0.5368,
 "x2.5": 0.4632
 },
-"luc": "2027-01-02T10:21:34+03:00",
+"luc": "2027-01-02T10:43:00+03:00",
 "keo": "Milan thắng",
 "cua": "a",
 "bang": [
@@ -1381,7 +1381,7 @@
 "t3.5": 0.586,
 "x3.5": 0.414
 },
-"luc": "2027-01-02T10:21:34+03:00",
+"luc": "2027-01-02T10:43:00+03:00",
 "keo": "Barcelona thắng",
 "cua": "a",
 "bang": [
@@ -1464,7 +1464,7 @@
 "t2.5": 0.5776,
 "x2.5": 0.4224
 },
-"luc": "2027-01-02T10:21:34+03:00",
+"luc": "2027-01-02T10:43:00+03:00",
 "keo": "Monaco thắng",
 "cua": "h",
 "bang": [
@@ -1540,7 +1540,7 @@
 "t2.5": 0.4694,
 "x2.5": 0.5306
 },
-"luc": "2027-01-02T10:21:34+03:00",
+"luc": "2027-01-02T10:43:00+03:00",
 "keo": "Lorient thắng",
 "cua": "h",
 "bang": [
@@ -1625,7 +1625,7 @@
 "t2.5": 0.5721,
 "x2.5": 0.4279
 },
-"luc": "2027-01-02T10:21:34+03:00",
+"luc": "2027-01-02T10:43:00+03:00",
 "keo": "Toulouse thắng",
 "cua": "h",
 "bang": [
@@ -1709,7 +1709,7 @@
 "t3.5": 0.3933,
 "x3.5": 0.6067
 },
-"luc": "2027-01-02T10:21:34+03:00",
+"luc": "2027-01-02T10:43:00+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
@@ -1789,7 +1789,7 @@
 "t3.5": 0.5203,
 "x3.5": 0.4797
 },
-"luc": "2027-01-02T10:21:34+03:00",
+"luc": "2027-01-02T10:43:00+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
@@ -1819,7 +1819,7 @@
 "gia": 3.5
 }
 ],
-"tu": "gia",
+"tu": "tin",
 "xs": 0.72,
 "gia": 1.33,
 "nguon_gia": "giá tốt nhất nhiều nhà cái",
@@ -1827,6 +1827,31 @@
 "phong": {
 "home": "HBHTB",
 "away": "HBBTT"
+},
+"tin": {
+"ly_do": [
+"Inter ghi 20 bàn trong 5 trận gần nhất ở giải",
+"Sassuolo chỉ 4 trận không ghi bàn cả mùa"
+],
+"rui_ro": [
+"Giá thấp, khó có lời",
+"Inter vắng Dimarco, Sassuolo vắng Berardi vì treo giò"
+],
+"chuyen_gia": [
+{
+"ten": "LiveScore",
+"url": "https://www.livescore.com/en/news/football/serie-a/predictions/serie-a-predictions-all-10-matchday-17-games/",
+"ts": "3-1",
+"theo": true
+},
+{
+"ten": "Squawka",
+"url": "https://www.squawka.com/en/news/serie-a-predictions-tips-02-01-2027/",
+"ts": "3-1",
+"theo": true
+}
+],
+"luc": "2027-01-02T10:42:52+03:00"
 }
 },
 "401882747": {
@@ -1840,7 +1865,7 @@
 "t3.5": 0.3957,
 "x3.5": 0.6043
 },
-"luc": "2027-01-02T10:21:34+03:00",
+"luc": "2027-01-02T10:43:00+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
@@ -1870,7 +1895,7 @@
 "gia": 2.38
 }
 ],
-"tu": "gia",
+"tu": "tin",
 "xs": 0.593,
 "gia": 1.62,
 "nguon_gia": "giá tốt nhất nhiều nhà cái",
@@ -1878,6 +1903,30 @@
 "phong": {
 "home": "TTTBT",
 "away": "TTHTT"
+},
+"tin": {
+"ly_do": [
+"Villarreal thắng 4 trận liền",
+"Sevilla bất bại 8 trận, ghi 14 bàn trong 4 trận gần nhất ở giải"
+],
+"rui_ro": [
+"Villarreal vắng Comesana, Sevilla vắng Agoume, đều bị treo giò"
+],
+"chuyen_gia": [
+{
+"ten": "LiveScore",
+"url": "https://www.livescore.com/en/news/football/laliga/predictions/la-liga-predictions-all-10-matchday-18-games/",
+"ts": "2-2",
+"theo": true
+},
+{
+"ten": "Squawka",
+"url": "https://www.squawka.com/en/news/la-liga-predictions-tips-02-01-2027/",
+"ts": "2-1",
+"theo": true
+}
+],
+"luc": "2027-01-02T10:42:52+03:00"
 }
 }
 }
