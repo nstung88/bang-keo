@@ -1,5 +1,5 @@
 {
-"luc": "2027-01-02T10:44:14+03:00",
+"luc": "2027-01-02T11:21:12+03:00",
 "tran": {
 "401875057": {
 "gio": "2027-01-02T14:30:00+03:00",
@@ -12,7 +12,7 @@
 "t2.5": 0.3957,
 "x2.5": 0.6043
 },
-"luc": "2027-01-02T10:44:14+03:00",
+"luc": "2027-01-02T11:21:12+03:00",
 "keo": "Xỉu 2,5",
 "cua": "x2.5",
 "bang": [
@@ -96,23 +96,23 @@
 "t3.5": 0.414,
 "x3.5": 0.586
 },
-"luc": "2027-01-02T10:44:14+03:00",
+"luc": "2027-01-02T11:21:12+03:00",
 "keo": "Brighton thắng",
 "cua": "h",
 "bang": [
 {
 "keo": "Brighton thắng",
-"xs": 0.521,
+"xs": 0.514,
 "gia": 1.84
 },
 {
 "keo": "Hòa",
-"xs": 0.236,
+"xs": 0.237,
 "gia": 4.1
 },
 {
 "keo": "Man Utd thắng",
-"xs": 0.242,
+"xs": 0.249,
 "gia": 4.1
 },
 {
@@ -126,10 +126,10 @@
 "gia": 2.6
 }
 ],
-"xs": 0.521,
+"xs": 0.514,
 "gia": 1.8,
 "nguon_gia": "Giá trung bình nhiều nhà cái (football-data)",
-"toi_thieu": 1.96,
+"toi_thieu": 1.99,
 "tu": "so",
 "chon": "bo",
 "canh": "",
@@ -186,7 +186,7 @@
 "t2.5": 0.5468,
 "x2.5": 0.4532
 },
-"luc": "2027-01-02T10:44:14+03:00",
+"luc": "2027-01-02T11:21:12+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
@@ -270,23 +270,23 @@
 "t2.5": 0.5967,
 "x2.5": 0.4033
 },
-"luc": "2027-01-02T10:44:14+03:00",
+"luc": "2027-01-02T11:21:12+03:00",
 "keo": "Lazio thắng",
 "cua": "a",
 "bang": [
 {
 "keo": "Fiorentina thắng",
-"xs": 0.263,
+"xs": 0.268,
 "gia": 3.65
 },
 {
 "keo": "Hòa",
-"xs": 0.24,
+"xs": 0.244,
 "gia": 4.0
 },
 {
 "keo": "Lazio thắng",
-"xs": 0.497,
+"xs": 0.488,
 "gia": 1.95
 },
 {
@@ -300,10 +300,10 @@
 "gia": 2.4
 }
 ],
-"xs": 0.482,
+"xs": 0.472,
 "gia": 2.0,
 "nguon_gia": "Fonbet (odds.ru)",
-"toi_thieu": 2.12,
+"toi_thieu": 2.16,
 "tu": "so",
 "chon": "chot",
 "canh": "",
@@ -355,7 +355,7 @@
 "t2.5": 0.4737,
 "x2.5": 0.5263
 },
-"luc": "2027-01-02T10:44:14+03:00",
+"luc": "2027-01-02T11:21:12+03:00",
 "keo": "Xỉu 2,5",
 "cua": "x2.5",
 "bang": [
@@ -376,20 +376,20 @@
 },
 {
 "keo": "Tài 2,5",
-"xs": 0.47,
+"xs": 0.475,
 "gia": 2.0
 },
 {
 "keo": "Xỉu 2,5",
-"xs": 0.53,
+"xs": 0.525,
 "gia": 1.8
 }
 ],
 "tu": "tin",
-"xs": 0.53,
+"xs": 0.525,
 "gia": 1.8,
 "nguon_gia": "giá tốt nhất nhiều nhà cái",
-"toi_thieu": 1.93,
+"toi_thieu": 1.94,
 "phong": {
 "home": "BBHHT",
 "away": "BHTHB"
@@ -437,7 +437,7 @@
 "t3.5": 0.4532,
 "x3.5": 0.5468
 },
-"luc": "2027-01-02T10:44:14+03:00",
+"luc": "2027-01-02T11:21:12+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
@@ -526,7 +526,7 @@
 "t2.5": 0.5967,
 "x2.5": 0.4033
 },
-"luc": "2027-01-02T10:44:14+03:00",
+"luc": "2027-01-02T11:21:12+03:00",
 "keo": "Brentford thắng",
 "cua": "h",
 "bang": [
@@ -617,7 +617,7 @@
 "t3.5": 0.5108,
 "x3.5": 0.4892
 },
-"luc": "2027-01-02T10:44:14+03:00",
+"luc": "2027-01-02T11:21:12+03:00",
 "keo": "Liverpool thắng",
 "cua": "h",
 "bang": [
@@ -709,7 +709,7 @@
 "t2.5": 0.4737,
 "x2.5": 0.5263
 },
-"luc": "2027-01-02T10:44:14+03:00",
+"luc": "2027-01-02T11:21:12+03:00",
 "keo": "Xỉu 2,5",
 "cua": "x2.5",
 "bang": [
@@ -730,19 +730,19 @@
 },
 {
 "keo": "Tài 2,5",
-"xs": 0.472,
+"xs": 0.468,
 "gia": 2.0
 },
 {
 "keo": "Xỉu 2,5",
-"xs": 0.528,
+"xs": 0.532,
 "gia": 1.85
 }
 ],
-"xs": 0.538,
+"xs": 0.542,
 "gia": 1.79,
 "nguon_gia": "Giá trung bình nhiều nhà cái (football-data)",
-"toi_thieu": 1.9,
+"toi_thieu": 1.88,
 "tu": "so",
 "chon": "bo",
 "canh": "2 trên 3 chuyên gia đoán trận có 3 bàn (Sports Illustrated 3-0, Squawka 2-1), giá 1,79 thấp hơn mức tối thiểu 1,96",
@@ -800,7 +800,7 @@
 "t2.5": 0.3957,
 "x2.5": 0.6043
 },
-"luc": "2027-01-02T10:44:14+03:00",
+"luc": "2027-01-02T11:21:12+03:00",
 "keo": "Xỉu 2,5",
 "cua": "x2.5",
 "bang": [
@@ -887,7 +887,7 @@
 "t2.5": 0.4632,
 "x2.5": 0.5368
 },
-"luc": "2027-01-02T10:44:14+03:00",
+"luc": "2027-01-02T11:21:12+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
@@ -970,7 +970,7 @@
 "t2.5": 0.569,
 "x2.5": 0.431
 },
-"luc": "2027-01-02T10:44:14+03:00",
+"luc": "2027-01-02T11:21:12+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
@@ -1046,7 +1046,7 @@
 "t4.5": 0.4632,
 "x4.5": 0.5368
 },
-"luc": "2027-01-02T10:44:14+03:00",
+"luc": "2027-01-02T11:21:12+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
@@ -1128,23 +1128,23 @@
 "t2.5": 0.6043,
 "x2.5": 0.3957
 },
-"luc": "2027-01-02T10:44:14+03:00",
+"luc": "2027-01-02T11:21:12+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
 {
 "keo": "Bournemouth thắng",
-"xs": 0.415,
+"xs": 0.437,
 "gia": 2.3
 },
 {
 "keo": "Hòa",
-"xs": 0.259,
+"xs": 0.255,
 "gia": 3.75
 },
 {
 "keo": "Aston Villa thắng",
-"xs": 0.326,
+"xs": 0.308,
 "gia": 3.0
 },
 {
@@ -1217,7 +1217,7 @@
 "t2.5": 0.6018,
 "x2.5": 0.3982
 },
-"luc": "2027-01-02T10:44:14+03:00",
+"luc": "2027-01-02T11:21:12+03:00",
 "keo": "Real Sociedad thắng",
 "cua": "h",
 "bang": [
@@ -1238,12 +1238,12 @@
 },
 {
 "keo": "Tài 2,5",
-"xs": 0.586,
+"xs": 0.578,
 "gia": 1.62
 },
 {
 "keo": "Xỉu 2,5",
-"xs": 0.414,
+"xs": 0.422,
 "gia": 2.3
 }
 ],
@@ -1299,7 +1299,7 @@
 "t2.5": 0.5368,
 "x2.5": 0.4632
 },
-"luc": "2027-01-02T10:44:14+03:00",
+"luc": "2027-01-02T11:21:12+03:00",
 "keo": "Milan thắng",
 "cua": "a",
 "bang": [
@@ -1381,7 +1381,7 @@
 "t3.5": 0.586,
 "x3.5": 0.414
 },
-"luc": "2027-01-02T10:44:14+03:00",
+"luc": "2027-01-02T11:21:12+03:00",
 "keo": "Barcelona thắng",
 "cua": "a",
 "bang": [
@@ -1464,41 +1464,41 @@
 "t2.5": 0.5776,
 "x2.5": 0.4224
 },
-"luc": "2027-01-02T10:44:14+03:00",
+"luc": "2027-01-02T11:21:12+03:00",
 "keo": "Monaco thắng",
 "cua": "h",
 "bang": [
 {
 "keo": "Monaco thắng",
-"xs": 0.478,
+"xs": 0.485,
 "gia": 1.98
 },
 {
 "keo": "Hòa",
-"xs": 0.261,
+"xs": 0.262,
 "gia": 3.8
 },
 {
 "keo": "Nice thắng",
-"xs": 0.262,
+"xs": 0.253,
 "gia": 3.9
 },
 {
 "keo": "Tài 2,5",
-"xs": 0.54,
+"xs": 0.536,
 "gia": 1.67
 },
 {
 "keo": "Xỉu 2,5",
-"xs": 0.46,
+"xs": 0.464,
 "gia": 2.3
 }
 ],
 "tu": "tin",
-"xs": 0.478,
+"xs": 0.485,
 "gia": 1.98,
 "nguon_gia": "giá tốt nhất nhiều nhà cái",
-"toi_thieu": 2.14,
+"toi_thieu": 2.1,
 "phong": {
 "home": "THBTT",
 "away": "BTBBT"
@@ -1540,23 +1540,23 @@
 "t2.5": 0.4694,
 "x2.5": 0.5306
 },
-"luc": "2027-01-02T10:44:14+03:00",
+"luc": "2027-01-02T11:21:12+03:00",
 "keo": "Lorient thắng",
 "cua": "h",
 "bang": [
 {
 "keo": "Lorient thắng",
-"xs": 0.523,
+"xs": 0.533,
 "gia": 1.73
 },
 {
 "keo": "Hòa",
-"xs": 0.269,
+"xs": 0.266,
 "gia": 3.75
 },
 {
 "keo": "Auxerre thắng",
-"xs": 0.208,
+"xs": 0.201,
 "gia": 5.5
 },
 {
@@ -1570,13 +1570,13 @@
 "gia": 1.8
 }
 ],
-"xs": 0.553,
+"xs": 0.563,
 "gia": 1.63,
 "nguon_gia": "Fonbet (odds.ru)",
-"toi_thieu": 1.84,
+"toi_thieu": 1.81,
 "tu": "so",
-"chon": "chot",
-"canh": "Giá Fonbet tăng dần từ 1,63 lên 1,70, tức thị trường bớt tin Lorient; chưa thấy tin đội hình nào giải thích. Theo giá DraftKings, xác suất giảm 3,3% so với lần rà đầu",
+"chon": "bo",
+"canh": "Giá Fonbet tăng dần từ 1,63 lên 1,70, tức thị trường bớt tin Lorient; chưa thấy tin đội hình nào giải thích",
 "muc": "toi",
 "phong": {
 "home": "HBTTT",
@@ -1625,7 +1625,7 @@
 "t2.5": 0.5721,
 "x2.5": 0.4279
 },
-"luc": "2027-01-02T10:44:14+03:00",
+"luc": "2027-01-02T11:21:12+03:00",
 "keo": "Toulouse thắng",
 "cua": "h",
 "bang": [
@@ -1709,7 +1709,7 @@
 "t3.5": 0.3933,
 "x3.5": 0.6067
 },
-"luc": "2027-01-02T10:44:14+03:00",
+"luc": "2027-01-02T11:21:12+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
@@ -1789,7 +1789,7 @@
 "t3.5": 0.5203,
 "x3.5": 0.4797
 },
-"luc": "2027-01-02T10:44:14+03:00",
+"luc": "2027-01-02T11:21:12+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
@@ -1865,7 +1865,7 @@
 "t3.5": 0.3957,
 "x3.5": 0.6043
 },
-"luc": "2027-01-02T10:44:14+03:00",
+"luc": "2027-01-02T11:21:12+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
@@ -1923,6 +1923,309 @@
 "ten": "Squawka",
 "url": "https://www.squawka.com/en/news/la-liga-predictions-tips-02-01-2027/",
 "ts": "2-1",
+"theo": true
+}
+],
+"luc": "2027-01-02T10:42:52+03:00"
+}
+},
+"401879183": {
+"gio": "2027-01-03T17:00:00+03:00",
+"h": "Chelsea",
+"a": "Newcastle",
+"goc": {
+"h": 0.5397,
+"d": 0.2329,
+"a": 0.2274,
+"t3.5": 0.3982,
+"x3.5": 0.6018
+},
+"luc": "2027-01-02T11:21:12+03:00",
+"keo": "Tài 2,5",
+"cua": "t2.5",
+"bang": [
+{
+"keo": "Chelsea thắng",
+"xs": 0.534,
+"gia": 1.8
+},
+{
+"keo": "Hòa",
+"xs": 0.237,
+"gia": 4.1
+},
+{
+"keo": "Newcastle thắng",
+"xs": 0.229,
+"gia": 4.3
+},
+{
+"keo": "Tài 2,5",
+"xs": 0.607,
+"gia": 1.58
+},
+{
+"keo": "Xỉu 2,5",
+"xs": 0.393,
+"gia": 2.4
+}
+],
+"tu": "tin",
+"xs": 0.607,
+"gia": 1.58,
+"nguon_gia": "giá tốt nhất nhiều nhà cái",
+"toi_thieu": 1.68,
+"phong": {
+"home": "THBTT",
+"away": "BTTBH"
+},
+"tin": {
+"ly_do": [
+"Chelsea thắng 2 trận gần nhất, João Pedro đã trở lại",
+"Newcastle thắng 5 trong 8 trận sân khách, ghi 15 bàn"
+],
+"rui_ro": [
+"Newcastle vắng Dan Burn vì treo giò"
+],
+"chuyen_gia": [
+{
+"ten": "Sports Illustrated",
+"url": "https://www.si.com/soccer/premier-league-predictions-gameweek-19-2026-27",
+"ts": "2-2",
+"theo": true
+},
+{
+"ten": "Squawka",
+"url": "https://www.squawka.com/en/news/premier-league-predictions-tips-01-01-2027/",
+"ts": "3-1",
+"theo": true
+}
+],
+"luc": "2027-01-02T10:42:52+03:00"
+}
+},
+"401874830": {
+"gio": "2027-01-03T17:00:00+03:00",
+"h": "Como",
+"a": "Lecce",
+"goc": {
+"h": 0.7486,
+"d": 0.1541,
+"a": 0.0973,
+"t3.5": 0.431,
+"x3.5": 0.569
+},
+"luc": "2027-01-02T11:21:12+03:00",
+"keo": "Como thắng",
+"cua": "h",
+"bang": [
+{
+"keo": "Como thắng",
+"xs": 0.752,
+"gia": 1.29
+},
+{
+"keo": "Hòa",
+"xs": 0.154,
+"gia": 6.5
+},
+{
+"keo": "Lecce thắng",
+"xs": 0.094,
+"gia": 11.0
+},
+{
+"keo": "Tài 2,5",
+"xs": 0.641,
+"gia": 1.5
+},
+{
+"keo": "Xỉu 2,5",
+"xs": 0.359,
+"gia": 2.7
+}
+],
+"tu": "tin",
+"xs": 0.752,
+"gia": 1.29,
+"nguon_gia": "giá tốt nhất nhiều nhà cái",
+"toi_thieu": 1.36,
+"phong": {
+"home": "BBHTH",
+"away": "BBTBB"
+},
+"tin": {
+"ly_do": [
+"Como thắng 5 trận sân nhà gần nhất, 7 trận sân nhà mới thủng lưới 2",
+"Lecce thua 7 trong 9 trận gần nhất"
+],
+"rui_ro": [
+"Giá thấp, khó có lời",
+"Lecce có thể đón bốn người trở lại"
+],
+"chuyen_gia": [
+{
+"ten": "LiveScore",
+"url": "https://www.livescore.com/en/news/football/serie-a/predictions/serie-a-predictions-all-10-matchday-17-games/",
+"ts": "2-0",
+"theo": true
+},
+{
+"ten": "Squawka",
+"url": "https://www.squawka.com/en/news/serie-a-predictions-tips-02-01-2027/",
+"ts": "3-0",
+"theo": true
+}
+],
+"luc": "2027-01-02T10:42:52+03:00"
+}
+},
+"401874770": {
+"gio": "2027-01-03T17:00:00+03:00",
+"h": "Udinese",
+"a": "Atalanta",
+"goc": {
+"h": 0.2856,
+"d": 0.2615,
+"a": 0.4529,
+"t2.5": 0.5776,
+"x2.5": 0.4224
+},
+"luc": "2027-01-02T11:21:12+03:00",
+"keo": "Tài 2,5",
+"cua": "t2.5",
+"bang": [
+{
+"keo": "Udinese thắng",
+"xs": 0.285,
+"gia": 3.55
+},
+{
+"keo": "Hòa",
+"xs": 0.259,
+"gia": 3.7
+},
+{
+"keo": "Atalanta thắng",
+"xs": 0.456,
+"gia": 2.1
+},
+{
+"keo": "Tài 2,5",
+"xs": 0.579,
+"gia": 1.67
+},
+{
+"keo": "Xỉu 2,5",
+"xs": 0.421,
+"gia": 2.3
+}
+],
+"tu": "tin",
+"xs": 0.579,
+"gia": 1.67,
+"nguon_gia": "giá tốt nhất nhiều nhà cái",
+"toi_thieu": 1.76,
+"phong": {
+"home": "HTBBT",
+"away": "HTTTH"
+},
+"tin": {
+"ly_do": [
+"5 trận gần nhất của Atalanta ở giải đều có từ 3 bàn",
+"Udinese thắng 2 trong 14 trận gần nhất"
+],
+"rui_ro": [
+"Udinese mới ghi 7 bàn trong 8 trận sân nhà",
+"Isak Hien của Atalanta đang đau gân kheo"
+],
+"chuyen_gia": [
+{
+"ten": "LiveScore",
+"url": "https://www.livescore.com/en/news/football/serie-a/predictions/serie-a-predictions-all-10-matchday-17-games/",
+"ts": "1-3",
+"theo": true
+},
+{
+"ten": "Squawka",
+"url": "https://www.squawka.com/en/news/serie-a-predictions-tips-02-01-2027/",
+"ts": "1-2",
+"theo": true
+}
+],
+"luc": "2027-01-02T10:42:52+03:00"
+}
+},
+"401876366": {
+"gio": "2027-01-03T17:00:00+03:00",
+"h": "Le Mans",
+"a": "Lyon",
+"goc": {
+"h": 0.2519,
+"d": 0.2696,
+"a": 0.4785,
+"t2.5": 0.4948,
+"x2.5": 0.5052
+},
+"luc": "2027-01-02T11:21:12+03:00",
+"keo": "Lyon thắng",
+"cua": "a",
+"bang": [
+{
+"keo": "Le Mans thắng",
+"xs": 0.253,
+"gia": 4.1
+},
+{
+"keo": "Hòa",
+"xs": 0.27,
+"gia": 3.55
+},
+{
+"keo": "Lyon thắng",
+"xs": 0.477,
+"gia": 2.0
+},
+{
+"keo": "Tài 2,5",
+"xs": 0.496,
+"gia": 1.91
+},
+{
+"keo": "Xỉu 2,5",
+"xs": 0.504,
+"gia": 1.91
+}
+],
+"tu": "tin",
+"xs": 0.477,
+"gia": 2.0,
+"nguon_gia": "giá tốt nhất nhiều nhà cái",
+"toi_thieu": 2.14,
+"phong": {
+"home": "TTHBT",
+"away": "BTHBT"
+},
+"tin": {
+"ly_do": [
+"Lyon thứ tư, hơn Le Mans 8 điểm",
+"Le Mans mới giữ sạch lưới 1 trong 14 trận"
+],
+"rui_ro": [
+"Lyon thua 3 trong 5 trận gần nhất, mới ghi 6 bàn sân khách",
+"Cả hai đội đều vắng nhiều người, Lyon có Šulc, Mata và Openda"
+],
+"chuyen_gia": [
+{
+"ten": "Sports Mole",
+"url": "https://www.sportsmole.co.uk/football/le-mans/preview/le-mans-vs-lyon-prediction-team-news-lineups_612255.html",
+"ts": "1-2",
+"theo": true
+},
+{
+"ten": "Squawka",
+"url": "https://www.squawka.com/en/news/previews/le-mans-vs-olympique-lyonnais-predictions-sunday-03-01-2027/",
+"ts": "1-2",
 "theo": true
 }
 ],
