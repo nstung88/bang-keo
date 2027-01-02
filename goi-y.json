@@ -1,5 +1,5 @@
 {
-"luc": "2027-01-02T07:23:55+03:00",
+"luc": "2027-01-02T07:26:29+03:00",
 "tran": {
 "401875057": {
 "gio": "2027-01-02T14:30:00+03:00",
@@ -12,7 +12,7 @@
 "t2.5": 0.3957,
 "x2.5": 0.6043
 },
-"luc": "2027-01-02T07:23:55+03:00",
+"luc": "2027-01-02T07:26:29+03:00",
 "keo": "Xỉu 2,5",
 "cua": "x2.5",
 "bang": [
@@ -42,11 +42,14 @@
 "gia": 1.53
 }
 ],
-"tu": "tin",
 "xs": 0.622,
-"gia": 1.53,
-"nguon_gia": "giá tốt nhất nhiều nhà cái",
+"gia": 1.51,
+"nguon_gia": "Giá trung bình nhiều nhà cái (football-data)",
 "toi_thieu": 1.64,
+"tu": "so",
+"chon": "",
+"canh": "",
+"muc": "giu",
 "phong": {
 "home": "BBBHB",
 "away": "BBHBB"
@@ -93,7 +96,7 @@
 "t3.5": 0.414,
 "x3.5": 0.586
 },
-"luc": "2027-01-02T07:23:55+03:00",
+"luc": "2027-01-02T07:26:29+03:00",
 "keo": "Brighton thắng",
 "cua": "h",
 "bang": [
@@ -183,7 +186,7 @@
 "t2.5": 0.5468,
 "x2.5": 0.4532
 },
-"luc": "2027-01-02T07:23:55+03:00",
+"luc": "2027-01-02T07:26:29+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
@@ -213,11 +216,14 @@
 "gia": 2.15
 }
 ],
-"tu": "tin",
 "xs": 0.556,
-"gia": 1.73,
-"nguon_gia": "giá tốt nhất nhiều nhà cái",
-"toi_thieu": 1.84,
+"gia": 1.68,
+"nguon_gia": "Giá trung bình nhiều nhà cái (football-data)",
+"toi_thieu": 1.83,
+"tu": "so",
+"chon": "",
+"canh": "",
+"muc": "giu",
 "phong": {
 "home": "BTBBT",
 "away": "BHHTT"
@@ -264,7 +270,7 @@
 "t2.5": 0.5967,
 "x2.5": 0.4033
 },
-"luc": "2027-01-02T07:23:55+03:00",
+"luc": "2027-01-02T07:26:29+03:00",
 "keo": "Lazio thắng",
 "cua": "a",
 "bang": [
@@ -294,11 +300,14 @@
 "gia": 2.4
 }
 ],
-"tu": "tin",
-"xs": 0.488,
-"gia": 1.95,
-"nguon_gia": "giá tốt nhất nhiều nhà cái",
-"toi_thieu": 2.09,
+"xs": 0.472,
+"gia": 2.0,
+"nguon_gia": "Fonbet (odds.ru)",
+"toi_thieu": 2.16,
+"tu": "so",
+"chon": "",
+"canh": "",
+"muc": "giu",
 "phong": {
 "home": "BTBTB",
 "away": "THTTT"
@@ -346,7 +355,7 @@
 "t2.5": 0.4737,
 "x2.5": 0.5263
 },
-"luc": "2027-01-02T07:23:55+03:00",
+"luc": "2027-01-02T07:26:29+03:00",
 "keo": "Xỉu 2,5",
 "cua": "x2.5",
 "bang": [
@@ -428,7 +437,7 @@
 "t3.5": 0.4532,
 "x3.5": 0.5468
 },
-"luc": "2027-01-02T07:23:55+03:00",
+"luc": "2027-01-02T07:26:29+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
@@ -517,7 +526,7 @@
 "t2.5": 0.5967,
 "x2.5": 0.4033
 },
-"luc": "2027-01-02T07:23:55+03:00",
+"luc": "2027-01-02T07:26:29+03:00",
 "keo": "Brentford thắng",
 "cua": "h",
 "bang": [
@@ -547,11 +556,14 @@
 "gia": 2.4
 }
 ],
-"tu": "tin",
-"xs": 0.595,
-"gia": 1.61,
-"nguon_gia": "giá tốt nhất nhiều nhà cái",
-"toi_thieu": 1.71,
+"xs": 0.614,
+"gia": 1.55,
+"nguon_gia": "Fonbet (odds.ru)",
+"toi_thieu": 1.66,
+"tu": "so",
+"chon": "",
+"canh": "",
+"muc": "giu",
 "phong": {
 "home": "HTBHT",
 "away": "TTHHB"
@@ -605,9 +617,9 @@
 "t3.5": 0.5108,
 "x3.5": 0.4892
 },
-"luc": "2027-01-02T07:23:55+03:00",
-"keo": "Tài 2,5",
-"cua": "t2.5",
+"luc": "2027-01-02T07:26:29+03:00",
+"keo": "Liverpool thắng",
+"cua": "h",
 "bang": [
 {
 "keo": "Liverpool thắng",
@@ -635,11 +647,14 @@
 "gia": 3.3
 }
 ],
-"tu": "tin",
-"xs": 0.707,
-"gia": 1.36,
-"nguon_gia": "giá tốt nhất nhiều nhà cái",
-"toi_thieu": 1.44,
+"xs": 0.774,
+"gia": 1.25,
+"nguon_gia": "Fonbet (odds.ru)",
+"toi_thieu": 1.32,
+"tu": "so",
+"chon": "",
+"canh": "",
+"muc": "giu",
 "phong": {
 "home": "HTTHT",
 "away": "BBHBB"
@@ -664,7 +679,7 @@
 "ten": "Last Word on Sports",
 "url": "https://lastwordonsports.com/football/2027/01/01/premier-league-predictions-leeds-liverpool/",
 "ts": "2-0",
-"theo": false
+"theo": true
 },
 {
 "ten": "Squawka",
@@ -677,7 +692,7 @@
 "url": "https://footballgroundguide.com/mrfixitstips/football/divisional-tips/saturday-premier-league-predictions-02-01-2027.html",
 "cua": "h",
 "ghi": "Liverpool thắng, không quá 4 bàn",
-"theo": null
+"theo": true
 }
 ],
 "luc": "2027-01-02T01:46:00+03:00"
@@ -694,7 +709,7 @@
 "t2.5": 0.4737,
 "x2.5": 0.5263
 },
-"luc": "2027-01-02T07:23:55+03:00",
+"luc": "2027-01-02T07:26:29+03:00",
 "keo": "Xỉu 2,5",
 "cua": "x2.5",
 "bang": [
@@ -785,7 +800,7 @@
 "t2.5": 0.3957,
 "x2.5": 0.6043
 },
-"luc": "2027-01-02T07:23:55+03:00",
+"luc": "2027-01-02T07:26:29+03:00",
 "keo": "Xỉu 2,5",
 "cua": "x2.5",
 "bang": [
@@ -872,7 +887,7 @@
 "t2.5": 0.4632,
 "x2.5": 0.5368
 },
-"luc": "2027-01-02T07:23:55+03:00",
+"luc": "2027-01-02T07:26:29+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
@@ -955,7 +970,7 @@
 "t2.5": 0.569,
 "x2.5": 0.431
 },
-"luc": "2027-01-02T07:23:55+03:00",
+"luc": "2027-01-02T07:26:29+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
@@ -1031,7 +1046,7 @@
 "t4.5": 0.4632,
 "x4.5": 0.5368
 },
-"luc": "2027-01-02T07:23:55+03:00",
+"luc": "2027-01-02T07:26:29+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
@@ -1113,7 +1128,7 @@
 "t2.5": 0.6043,
 "x2.5": 0.3957
 },
-"luc": "2027-01-02T07:23:55+03:00",
+"luc": "2027-01-02T07:26:29+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
@@ -1202,7 +1217,7 @@
 "t2.5": 0.6018,
 "x2.5": 0.3982
 },
-"luc": "2027-01-02T07:23:55+03:00",
+"luc": "2027-01-02T07:26:29+03:00",
 "keo": "Real Sociedad thắng",
 "cua": "h",
 "bang": [
@@ -1284,7 +1299,7 @@
 "t2.5": 0.5368,
 "x2.5": 0.4632
 },
-"luc": "2027-01-02T07:23:55+03:00",
+"luc": "2027-01-02T07:26:29+03:00",
 "keo": "Milan thắng",
 "cua": "a",
 "bang": [
@@ -1366,7 +1381,7 @@
 "t3.5": 0.586,
 "x3.5": 0.414
 },
-"luc": "2027-01-02T07:23:55+03:00",
+"luc": "2027-01-02T07:26:29+03:00",
 "keo": "Barcelona thắng",
 "cua": "a",
 "bang": [
@@ -1449,7 +1464,7 @@
 "t2.5": 0.5776,
 "x2.5": 0.4224
 },
-"luc": "2027-01-02T07:23:55+03:00",
+"luc": "2027-01-02T07:26:29+03:00",
 "keo": "Monaco thắng",
 "cua": "h",
 "bang": [
@@ -1525,7 +1540,7 @@
 "t2.5": 0.4694,
 "x2.5": 0.5306
 },
-"luc": "2027-01-02T07:23:55+03:00",
+"luc": "2027-01-02T07:26:29+03:00",
 "keo": "Lorient thắng",
 "cua": "h",
 "bang": [
@@ -1555,11 +1570,14 @@
 "gia": 1.8
 }
 ],
-"tu": "tin",
-"xs": 0.556,
-"gia": 1.73,
-"nguon_gia": "giá tốt nhất nhiều nhà cái",
-"toi_thieu": 1.84,
+"xs": 0.586,
+"gia": 1.63,
+"nguon_gia": "Fonbet (odds.ru)",
+"toi_thieu": 1.74,
+"tu": "so",
+"chon": "",
+"canh": "",
+"muc": "giu",
 "phong": {
 "home": "HBTTT",
 "away": "HBHHT"
@@ -1607,7 +1625,7 @@
 "t2.5": 0.5721,
 "x2.5": 0.4279
 },
-"luc": "2027-01-02T07:23:55+03:00",
+"luc": "2027-01-02T07:26:29+03:00",
 "keo": "Toulouse thắng",
 "cua": "h",
 "bang": [
@@ -1637,11 +1655,14 @@
 "gia": 2.35
 }
 ],
-"tu": "tin",
-"xs": 0.639,
+"xs": 0.643,
 "gia": 1.5,
-"nguon_gia": "giá tốt nhất nhiều nhà cái",
-"toi_thieu": 1.6,
+"nguon_gia": "Fonbet (odds.ru)",
+"toi_thieu": 1.59,
+"tu": "so",
+"chon": "",
+"canh": "",
+"muc": "giu",
 "phong": {
 "home": "HTBHB",
 "away": "BBBTB"
@@ -1688,7 +1709,7 @@
 "t3.5": 0.3933,
 "x3.5": 0.6067
 },
-"luc": "2027-01-02T07:23:55+03:00",
+"luc": "2027-01-02T07:26:29+03:00",
 "keo": "Tài 2,5",
 "cua": "t2.5",
 "bang": [
@@ -1718,11 +1739,14 @@
 "gia": 2.38
 }
 ],
-"tu": "tin",
 "xs": 0.593,
-"gia": 1.62,
-"nguon_gia": "giá tốt nhất nhiều nhà cái",
+"gia": 1.57,
+"nguon_gia": "Giá trung bình nhiều nhà cái (football-data)",
 "toi_thieu": 1.72,
+"tu": "so",
+"chon": "",
+"canh": "",
+"muc": "giu",
 "phong": {
 "home": "TBBTT",
 "away": "BTTTT"
