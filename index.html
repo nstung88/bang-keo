@@ -105,8 +105,8 @@ async function docChon(){if(!NGOAI||typeof docIssue!=="function"||Date.now()-luc
  try{const r=await fetch("keo.json?t="+Date.now(),{cache:"no-cache"});if(!r.ok)return;const k=await r.json();K=k;const g=await docIssue(k);if(g)G=g}catch{}}
 function ghep(x){if(!G)return x;for(const k of K.ds){if(!(k.id in G))continue;const gia=GIA[k.id]||k.gia;
   let t=x.tran.find(t=>t.tran===k.tran&&+new Date(t.gio)===+new Date(k.gio));const co=t&&t.keo.some(q=>q.keo===k.keo);
-  if(G[k.id]==="chot"&&!co){if(!t){t={tran:k.tran,giai:k.giai,gio:k.gio,tt:"cho",nguon:k.espn,keo:[]};x.tran.push(t)}t.keo.push({keo:k.keo,gia,tien:k.tien,kq:"",chac:false,lai:null});x.dem.tong++}
-  if(G[k.id]==="chot"&&co&&GIA[k.id])t.keo.find(q=>q.keo===k.keo).gia=gia;
+  if(G[k.id]==="chot"&&!co){if(!t){t={tran:k.tran,giai:k.giai,gio:k.gio,tt:"cho",nguon:k.espn,keo:[]};x.tran.push(t)}t.keo.push({keo:k.keo,gia,tien:TIEN[k.id]||k.tien,kq:"",chac:false,lai:null});x.dem.tong++}
+  if(G[k.id]==="chot"&&co){const q=t.keo.find(q=>q.keo===k.keo);if(GIA[k.id])q.gia=gia;if(TIEN[k.id])q.tien=TIEN[k.id]}
   if(G[k.id]!=="chot"&&co){t.keo=t.keo.filter(q=>q.keo!==k.keo);x.dem.tong--;if(!t.keo.length)x.tran=x.tran.filter(q=>q!==t)}}
  x.tran.sort((a,b)=>new Date(a.gio)-new Date(b.gio));return x}
 const docTep=()=>{if(document.hidden)return;
