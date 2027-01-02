@@ -21,7 +21,8 @@ const con=k=>new Date(k.gio)>Date.now();
 function tinh(){const danh=[],chon=[],huy=[],g0=T||{},co=new Set();let cho=0;
  const o=(k,nhan,dong,nut)=>({ma:nhan+k.id,gio:k.gio,ten:k.keo,tran:k.tran+" · "+gio(k.gio)+" "+ngay(k.gio),dong,nut});
  const D=(K?K.ds:[]).filter(con),ten=k=>k.id in g0?g0[k.id]:k.so||"",con2=[];
- for(const k of D){const c=ten(k),r=k.ra||{},tt=r.toi_thieu_moi||k.toi_thieu,nhap=k.id in g0?GIA[k.id]:k.nhap?k.gia:null,g=nhap||r.gia_fonbet||k.gia;if(!c)cho++;co.add(k.tran+k.keo);
+ for(const k of D){const c=ten(k),r=k.ra||{},tt=r.toi_thieu_moi||k.toi_thieu,nhap=k.id in g0?GIA[k.id]:k.nhap?k.gia:null,g=nhap||r.gia_fonbet||k.gia;if(k.loai==="yt"&&!c&&(g<tt||k.dc?.muc==="trai"))continue; // kèo giải yêu thích chưa chọn: chỉ báo khi đủ giá và nguồn không mâu thuẫn
+  if(!c)cho++;co.add(k.tran+k.keo);
   if(r.muc==="toi"){if(c!=="bo")huy.push(o(k,"h",[r.ly_do,c==="chot"?"Bạn đang chốt kèo này. Nên bấm Bỏ trước giờ đá.":"Bạn chưa chọn kèo này. Không nên chọn."],true));continue}
   if(g>=tt&&c!=="bo"){danh.push(o(k,"d",[k.loai==="ngon"&&!nhap?k.giai+". Chỉ đánh nếu Fonbet còn trả từ "+S(tt)+" trở lên. Lúc quét có nơi trả "+S(g)+". Khả năng thắng khoảng "+Math.round((r.xs_moi||k.xs)*100)+"%.":(nhap?"Giá bạn nhập ":r.gia_fonbet?"Giá Fonbet ":"Giá ghi nhận ")+S(g)+", cao hơn mức tối thiểu "+S(tt)+".",c==="chot"?"Bạn đã chốt kèo này.":"Bạn chưa chốt kèo này.",r.muc==="sang"?r.ly_do:""],true));continue}
   if(!c){if(r.muc==="sang")chon.push(o(k,"c",["Sáng hơn lúc ra kèo. "+(r.ly_do||""),"Chỉ đáng đánh tiền thật khi giá từ "+S(tt)+"."],true));else con2.push([g/tt,k,tt,g])}}
